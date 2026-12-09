@@ -265,8 +265,37 @@
     .c3d-legend,.c3d-stat,.c3d-hint{display:none}
     .c3d-brand{top:12px;left:12px}
     .topbar{padding:12px 16px}
-  }
+   }
+<!-- ===== Карточка ===== -->
+.ann { display: grid; gap: 18px; }
+.ann-head { display: grid; gap: 6px; }
+.ann-kicker { margin: 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .65; }
+.ann-head h2 { margin: 0; font-size: clamp(20px, 3vw, 28px); }
+.ann-lead { margin: 0; max-width: 70ch; opacity: .8; line-height: 1.55; }
+
+.ann-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.ann-field { display: grid; gap: 6px; font-size: 12px; }
+.ann-field > span { letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.ann-field input, .ann-field select {
+  width: 100%; padding: 10px 12px; border-radius: 10px; font: inherit; color: inherit;
+  border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04);
+}
+.ann-field input:focus, .ann-field select:focus { outline: 2px solid rgba(255,255,255,.35); outline-offset: 1px; }
+
+.ann-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ann-btn { padding: 10px 16px; border-radius: 10px; border: 1px solid transparent; font: inherit; cursor: pointer; }
+.ann-btn--solid { background: #e9e9ea; color: #0b0c0e; }
+.ann-btn--ghost { background: transparent; border-color: rgba(255,255,255,.2); color: inherit; }
+.ann-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.ann-status { font-size: 12px; opacity: .75; }
+
+.ann-list { display: grid; gap: 14px; }
+.ann-card { display: grid; gap: 12px; padding: 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,.12); }
+.ann-card__title { margin: 0; font-size: 15px; }
+.ann-card__body { white-space: pre-wrap; line-height: 1.55; }
+.ann-card__foot { display: flex; justify-content: flex-end; }
 </style>
+
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -463,6 +492,33 @@
   .pt-row__del{grid-column:2;grid-row:1;align-self:start}
   .pt-row__phone,.pt-row__role{grid-column:1;font-size:12px}
 }
+.ann { display: grid; gap: 18px; }
+.ann-head { display: grid; gap: 6px; }
+.ann-kicker { margin: 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .65; }
+.ann-head h2 { margin: 0; font-size: clamp(20px, 3vw, 28px); }
+.ann-lead { margin: 0; max-width: 70ch; opacity: .8; line-height: 1.55; }
+
+.ann-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.ann-field { display: grid; gap: 6px; font-size: 12px; }
+.ann-field > span { letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.ann-field input, .ann-field select {
+  width: 100%; padding: 10px 12px; border-radius: 10px; font: inherit; color: inherit;
+  border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04);
+}
+.ann-field input:focus, .ann-field select:focus { outline: 2px solid rgba(255,255,255,.35); outline-offset: 1px; }
+
+.ann-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ann-btn { padding: 10px 16px; border-radius: 10px; border: 1px solid transparent; font: inherit; cursor: pointer; }
+.ann-btn--solid { background: #e9e9ea; color: #0b0c0e; }
+.ann-btn--ghost { background: transparent; border-color: rgba(255,255,255,.2); color: inherit; }
+.ann-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.ann-status { font-size: 12px; opacity: .75; }
+
+.ann-list { display: grid; gap: 14px; }
+.ann-card { display: grid; gap: 12px; padding: 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,.12); }
+.ann-card__title { margin: 0; font-size: 15px; }
+.ann-card__body { white-space: pre-wrap; line-height: 1.55; }
+.ann-card__foot { display: flex; justify-content: flex-end; }
 
   </style>
 
@@ -525,61 +581,6 @@
   })();
   </script>
 </div>
-<!-- ===== КОНЕЦ БЛОКА ===== -->
-<section class="usss-emp no-print" aria-label="Карточка сотрудника">
-  <div class="usss-emp__head">
-    <h2>Служебная карточка</h2>
-    <p>Заполняется один раз. Данные подставляются в шаблоны вместо <code>{{name}}</code>, <code>{{position}}</code> и сохраняются в браузере.</p>
-  </div>
-</header>
-
-<dialog id="employee">
-  <form method="dialog">
-    <h2>Карточка сотрудника</h2>
-    <label>ФИО <input data-bind="employee.name" maxlength="60"></label>
-    <label>Статик <input data-bind="employee.statik" inputmode="numeric"></label>
-    <label>Ранг <input data-bind="employee.rank"></label>
-    <label>Отдел
-      <select data-bind="employee.unit">
-        <option>DSA</option><option>CAT</option><option>USMS</option>
-      </select>
-    </label>
-    <label>Позывной <input data-bind="employee.callsign"></label>
-    <label>Должность <input data-bind="employee.position"></label>
-    <menu><button value="cancel">Закрыть</button><button value="save">Сохранить</button></menu>
-  </form>
-</dialog>
-
-<!-- дальше первый блок 01 -->
-  <div class="usss-emp__grid">
-    <label>ФИО<input id="emp-name" type="text" placeholder="Иван Петров" autocomplete="off"></label>
-    <label>Статик<input id="emp-static" type="text" inputmode="numeric" placeholder="123456" autocomplete="off"></label>
-    <label>Позывной<input id="emp-callsign" type="text" placeholder="A-01" autocomplete="off"></label>
-    <label>Должность<input id="emp-position" type="text" placeholder="Заместитель директора" autocomplete="off"></label>
-    <label>Отдел
-      <select id="emp-dept">
-        <option value="">— выберите —</option>
-        <option>DSA</option>
-        <option>CAT</option>
-        <option>USMS</option>
-        <option>USSS</option>	
-        <option>Министерство Безопасности</option>				
-      </select>
-    </label>
-    <label>Ранг<input id="emp-rank" type="number" min="1" max="10" value="1"></label>
-    <label>Дата приёма<input id="emp-hired" type="date"></label>
-    <label>Последнее повышение<input id="emp-promo" type="date"></label>
-  </div>
-
-  <p class="usss-emp__preview">
-    {{position}} · {{name}} · {{dept}} · ранг {{rank}} · позывной {{callsign}}
-  </p>
-
-  <div class="usss-emp__actions">
-    <button type="button" id="emp-reset">Очистить карточку</button>
-    <span id="emp-status" role="status" aria-live="polite"></span>
-  </div>
-</section>
 
 <section id="s01">
   <div class="sec-head">
@@ -1205,7 +1206,6 @@
   <div class="pt-list" id="pt-list"></div>
 </div>
 
-
 <section id="s08">
   <div class="sec-head">
     <div class="sec-num">08</div>
@@ -1304,25 +1304,84 @@
     </div>
   </div>  
 
-  <div class="card msgcard">
-    <h3>Набор / приглашение на собеседование</h3>
-    <div class="codebox">
-      <button class="copy" data-copy="tplSet">Копировать</button>
-      <pre id="tplSet">/gnews Уважаемые жители штата! Открыт набор в Правительство San-Andreas на ключевые позиции: Секретная служба (USSS), Офис Генерального прокурора и Адвокатура, а также в Секретариат и Министерство Культуры. Требования: проживание в штате от 2 лет, действующая медицинская карта и водительские права категории Drive:D. Военный билет не обязателен. Собеседования проходят в холле Капитолия. Вас ждут стабильный доход, премии, дружный коллектив и карьерный рост. С уважением,Должность Имя Фамилия!</pre>
-    </div>
-    <p class="msgwhen">Отправляется через /gnews при открытии набора. Подпись — свою должность и имя.</p>
-  </div>
+<!-- ===== 09.2 КОНСТРУКТОР ОБЪЯВЛЕНИЙ (единственный экземпляр) ===== -->
+<section class="ann" id="ann">
+  <header class="ann-head">
+    <p class="ann-kicker">09.2 · Инструмент</p>
+    <h2>Конструктор объявлений</h2>
+    <p class="ann-lead">
+      Заполните данные один раз — они подставятся в оба шаблона вместо
+      {{position}} и {{name}}. Данные хранятся только в браузере
+      и никуда не отправляются.
+    </p>
+  </header>
 
-  <div class="card msgcard">
-    <h3>День открытых дверей (День Блата)</h3>
-    <div class="codebox">
-      <button class="copy" data-copy="tplBlat">Копировать</button>
-      <pre id="tplBlat">/gnews Уважаемые жители штата, в данный момент проходит день открытых дверей в мэрии. Только сегодня вы можете вступить к нам не проходя стажировку, получив высокие ранги в такие отделы как: Секретная служба (USSS), Офис Генерального прокурора и Адвокатура, а также в Секретариат и Министерство Культуры. Требования: проживание в штате от 2 лет, действующая медицинская карта и водительские права категории Drive:D. Мы предлагаем высокий доход, премии, дружный коллектив, мероприятия и карьерный рост. С уважением, Должность Имя Фамилия!</pre>
+  <form class="ann-form" id="annForm" autocomplete="off">
+    <label class="ann-field">
+      <span>ФИО</span>
+      <input type="text" name="name" placeholder="Ernest Phoenix">
+    </label>
+
+    <label class="ann-field">
+      <span>Должность</span>
+      <input type="text" name="position" placeholder="Director USSS">
+    </label>
+
+    <label class="ann-field">
+      <span>Отдел</span>
+      <select name="dept">
+        <option value="">— выберите —</option>
+        <option value="DSA">DSA</option>
+        <option value="CAT">CAT</option>
+        <option value="USMS">USMS</option>
+        <option value="USSS">USSS</option>
+      </select>
+    </label>
+
+    <label class="ann-field">
+      <span>Ранг</span>
+      <input type="text" name="rank" inputmode="numeric" placeholder="7">
+    </label>
+
+    <label class="ann-field">
+      <span>Позывной</span>
+      <input type="text" name="callsign" placeholder="Alpha-1">
+    </label>
+
+    <div class="ann-actions">
+      <button type="button" class="ann-btn ann-btn--solid" id="annSave">Сохранить</button>
+      <button type="button" class="ann-btn ann-btn--ghost" id="annClear">Очистить</button>
+      <span class="ann-status" id="annStatus" role="status" aria-live="polite"></span>
     </div>
-    <p class="msgwhen">Перед отправкой замените «Должность Имя Фамилия» на свои данные.</p>
+  </form>
+
+  <div class="ann-list" id="annList">
+
+    <article class="ann-card">
+      <h3 class="ann-card__title">Набор / приглашение на собеседование</h3>
+      <div class="ann-card__body" data-ann-body></div>
+      <div class="ann-card__foot">
+        <button type="button" class="ann-btn ann-btn--ghost" data-ann-copy>Копировать</button>
+      </div>
+      <template data-ann-src>/gnews Уважаемые жители штата! Открыт набор в Правительство San-Andreas на ключевые позиции: Секретная служба (USSS), Офис Генерального прокурора и Адвокатура, а также в Секретариат и Министерство Культуры. Требования: проживание в штате от 2 лет, действующая медицинская карта и водительские права категории Drive:D. Военный билет не обязателен. Собеседования проходят в холле Капитолия. Вас ждут стабильный доход, премии, дружный коллектив и карьерный рост. С уважением, {{position}} {{name}}!</template>
+    </article>
+
+    <article class="ann-card">
+      <h3 class="ann-card__title">День открытых дверей</h3>
+      <div class="ann-card__body" data-ann-body></div>
+      <div class="ann-card__foot">
+        <button type="button" class="ann-btn ann-btn--ghost" data-ann-copy>Копировать</button>
+      </div>
+      <template data-ann-src>/gnews Уважаемые жители штата, в данный момент проходит день открытых дверей в мэрии. Только сегодня вы можете вступить к нам не проходя стажировку, получив высокие ранги в такие отделы как: Секретная служба (USSS), Офис Генерального прокурора и Адвокатура, а также в Секретариат и Министерство Культуры. Требования: проживание в штате от 2 лет, действующая медицинская карта и водительские права категории Drive:D. Мы предлагаем высокий доход, премии, дружный коллектив, мероприятия и карьерный рост. С уважением, {{position}} {{name}}!</template>
+    </article>
+
   </div>
 </section>
 
+
+
+  </div>
+</section>
 <section id="s10">
   <div class="sec-head">
     <div class="sec-num">10</div>
@@ -2271,141 +2330,6 @@ function build(container){
 }
 </script>
 <script>
-/* Карточка сотрудника: хранение в браузере + подстановка {{token}} */
-(function () {
-  'use strict';
-
-  const KEY = 'usss-emp';        // ключ в localStorage
-  const EMPTY = '—';             // чем заменять незаполненное поле
-  const AUTO_FILL = true;        // обходить страницу и подставлять значения
-
-  /* токен -> id поля. Нужны другие имена в шаблонах — добавьте алиас:
-     fio: 'emp-name', agent: 'emp-name' */
-  const FIELDS = {
-    name:     'emp-name',
-    static:   'emp-static',
-    callsign: 'emp-callsign',
-    position: 'emp-position',
-    dept:     'emp-dept',
-    rank:     'emp-rank',
-    hired:    'emp-hired',
-    promo:    'emp-promo'
-  };
-
-  const inputs = {};
-  for (const [token, id] of Object.entries(FIELDS)) {
-    const el = document.getElementById(id);
-    if (el) inputs[token] = el;
-  }
-  if (!Object.keys(inputs).length) return;
-
-  const statusEl  = document.getElementById('emp-status');
-  const previewEl = document.querySelector('.usss-emp__preview');
-
-  function read() {
-    const data = {};
-    for (const [token, el] of Object.entries(inputs)) {
-      data[token] = (el.value || '').trim();
-    }
-    return data;
-  }
-
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(read())); } catch (e) {}
-  }
-
-  function restore() {
-    let saved = {};
-    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
-    for (const [token, el] of Object.entries(inputs)) {
-      if (typeof saved[token] === 'string' && saved[token]) el.value = saved[token];
-    }
-  }
-
-  /* Публичная функция: usssFill('{{position}} {{name}}') */
-  window.usssFill = function (text, fallback) {
-    const data  = read();
-    const empty = fallback === undefined ? EMPTY : fallback;
-    return String(text == null ? '' : text).replace(
-      /\{\{\s*([\w-]+)\s*\}\}/g,
-      (m, key) => (key in data && data[key]) ? data[key] : empty
-    );
-  };
-
-  const TOKEN = /\{\{\s*[\w-]+\s*\}\}/;
-  const SKIP  = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'INPUT', 'OPTION', 'TEXTAREA']);
-
-  function fillNode(root) {
-    const host = root || document.body;
-    if (!host) return;
-
-    const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT, {
-      acceptNode(node) {
-        if (!TOKEN.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
-        const p = node.parentElement;
-        if (!p || SKIP.has(p.tagName)) return NodeFilter.FILTER_REJECT;
-        return NodeFilter.FILTER_ACCEPT;
-      }
-    });
-
-    const nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
-    for (const n of nodes) n.nodeValue = window.usssFill(n.nodeValue);
-
-    host.querySelectorAll('textarea').forEach(ta => {
-      const next = window.usssFill(ta.value);
-      if (next !== ta.value) ta.value = next;
-    });
-  }
-
-  function refresh() {
-    if (AUTO_FILL) fillNode(document.body);
-    if (previewEl) previewEl.hidden = !(read().name || read().position);
-  }
-
-  let statusTimer = 0;
-  function flash(text) {
-    if (!statusEl) return;
-    statusEl.textContent = text;
-    clearTimeout(statusTimer);
-    statusTimer = setTimeout(() => { statusEl.textContent = ''; }, 1600);
-  }
-
-  function onChange() { save(); flash('Сохранено'); refresh(); }
-
-  for (const el of Object.values(inputs)) {
-    el.addEventListener('input', onChange);
-    el.addEventListener('change', onChange);
-  }
-
-  const resetBtn = document.getElementById('emp-reset');
-  if (resetBtn) resetBtn.addEventListener('click', () => {
-    for (const el of Object.values(inputs)) {
-      el.value = el.tagName === 'SELECT' ? '' : (el.type === 'number' ? '1' : '');
-    }
-    try { localStorage.removeItem(KEY); } catch (e) {}
-    refresh();
-    flash('Карточка очищена');
-  });
-
-  if (AUTO_FILL) {
-    let timer = 0;
-    new MutationObserver(list => {
-      if (!list.some(m => m.addedNodes.length || m.type === 'characterData')) return;
-      clearTimeout(timer);
-      timer = setTimeout(() => fillNode(document.body), 50);
-    }).observe(document.body, { childList: true, subtree: true, characterData: true });
-  }
-
-  function init() { restore(); refresh(); }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
-})();
-</script>
-<script>
 /* 07 · Участники дела */
 (function () {
   'use strict';
@@ -2655,6 +2579,265 @@ function build(container){
   render();
 })();
 </script>
+<script>
+(function () {
+  'use strict';
 
+  var KEY    = 'usss_signature_v1';
+  var FIELDS = ['name', 'position', 'dept', 'rank', 'callsign'];
+
+  var form   = document.getElementById('annForm');
+  var list   = document.getElementById('annList');
+  var status = document.getElementById('annStatus');
+  if (!form || !list) return;
+
+  var PLACEHOLDER = /\{\{\s*([^{}\s]+)\s*\}\}/g;
+
+  function load() {
+    try {
+      var data = JSON.parse(localStorage.getItem(KEY) || '{}');
+      return data && typeof data === 'object' ? data : {};
+    } catch (err) { return {}; }
+  }
+
+  function save(data) {
+    try { localStorage.setItem(KEY, JSON.stringify(data)); return true; }
+    catch (err) { return false; }
+  }
+
+  function filled(value) {
+    return value !== undefined && value !== null && String(value).trim() !== '';
+  }
+
+  function esc(text) {
+    return String(text).replace(/[&<>"]/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch];
+    });
+  }
+
+  function fromForm() {
+    var data = {};
+    FIELDS.forEach(function (key) {
+      var field = form.elements[key];
+      data[key] = field ? String(field.value).trim() : '';
+    });
+    return data;
+  }
+
+  function toForm(data) {
+    FIELDS.forEach(function (key) {
+      var field = form.elements[key];
+      if (field) field.value = filled(data[key]) ? data[key] : '';
+    });
+  }
+
+  function renderHtml(template, data) {
+    var html = '', last = 0, match;
+    PLACEHOLDER.lastIndex = 0;
+    while ((match = PLACEHOLDER.exec(template)) !== null) {
+      html += esc(template.slice(last, match.index));
+      var value = data[match[1]];
+      html += filled(value)
+        ? '<span class="ann-val">' + esc(value) + '</span>'
+        : '<mark class="ann-hole">⟨' + esc(match[1]) + '⟩</mark>';
+      last = match.index + match[0].length;
+    }
+    return html + esc(template.slice(last));
+  }
+
+  function renderText(template, data) {
+    return template.replace(PLACEHOLDER, function (whole, key) {
+      return filled(data[key]) ? String(data[key]).trim() : '⟨' + key + '⟩';
+    });
+  }
+
+  function templateOf(card) {
+    var src = card.querySelector('[data-ann-src]');
+    if (!src) return '';
+    return src.content ? src.content.textContent : src.textContent;
+  }
+
+  function renderAll() {
+    var data = load();
+    Array.prototype.forEach.call(list.querySelectorAll('.ann-card'), function (card) {
+      var body = card.querySelector('[data-ann-body]');
+      if (body) body.innerHTML = renderHtml(templateOf(card), data);
+    });
+  }
+
+  function legacyCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '-1000px';
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0, area.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text)
+        .then(function () { return true; })
+        .catch(function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  var statusTimer = null;
+  function flash(message) {
+    if (!status) return;
+    status.textContent = message;
+    status.classList.add('is-visible');
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(function () {
+      status.textContent = '';
+      status.classList.remove('is-visible');
+    }, 2200);
+  }
+
+  function commit() {
+    var ok = save(fromForm());
+    renderAll();
+    flash(ok ? 'Сохранено' : 'Браузер не разрешил сохранение');
+  }
+
+  var saveTimer = null;
+  form.addEventListener('input', function () {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () { save(fromForm()); renderAll(); }, 250);
+  });
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    commit();
+  });
+
+  var saveBtn = document.getElementById('annSave');
+  if (saveBtn) saveBtn.addEventListener('click', commit);
+
+  var clearBtn = document.getElementById('annClear');
+  if (clearBtn) clearBtn.addEventListener('click', function () {
+    if (!window.confirm('Очистить данные сотрудника?')) return;
+    try { localStorage.removeItem(KEY); } catch (err) {}
+    form.reset();
+    renderAll();
+    flash('Данные очищены');
+  });
+
+  list.addEventListener('click', function (event) {
+    var btn = event.target.closest('[data-ann-copy]');
+    if (!btn) return;
+    var card = btn.closest('.ann-card');
+    copyText(renderText(templateOf(card), load())).then(function (ok) {
+      flash(ok ? 'Скопировано' : 'Не удалось скопировать — выделите текст вручную');
+    });
+  });
+
+  window.addEventListener('storage', function (event) {
+    if (event.key !== KEY) return;
+    toForm(load());
+    renderAll();
+  });
+
+  toForm(load());
+  renderAll();
+})();
+</script>
+<script>
+(() => {
+  const KEY = 'usss.ann.v1';
+  const form = document.getElementById('annForm');
+  const list = document.getElementById('annList');
+  const statusEl = document.getElementById('annStatus');
+  if (!form || !list) return;
+
+  const FIELDS = ['name', 'position', 'dept', 'rank', 'callsign'];
+  const read = () => Object.fromEntries(
+    FIELDS.map(f => [f, (form.elements[f]?.value || '').trim()])
+  );
+
+  function fill(template, data) {
+    let out = template;
+    for (const f of FIELDS) out = out.split('{{' + f + '}}').join(data[f]);
+    return out
+      .replace(/С уважением,\s*!/g, 'С уважением!')
+      .replace(/[ \t]{2,}/g, ' ')
+      .trim();
+  }
+
+  function render() {
+    const data = read();
+    list.querySelectorAll('.ann-card').forEach(card => {
+      const src = card.querySelector('template[data-ann-src]');
+      const body = card.querySelector('[data-ann-body]');
+      if (!src || !body) return;
+      body.textContent = fill(src.content.textContent.trim(), data);
+    });
+  }
+
+  function say(msg) {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    clearTimeout(say.t);
+    say.t = setTimeout(() => { statusEl.textContent = ''; }, 2500);
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(read())); } catch (e) {}
+    render(); say('Сохранено');
+  }
+
+  function clear() {
+    form.reset();
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    render(); say('Очищено');
+  }
+
+  function load() {
+    try {
+      const d = JSON.parse(localStorage.getItem(KEY) || '{}');
+      FIELDS.forEach(f => {
+        if (form.elements[f] && typeof d[f] === 'string') form.elements[f].value = d[f];
+      });
+    } catch (e) {}
+    render();
+  }
+
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (_) {}
+      ta.remove(); return ok;
+    }
+  }
+
+  form.addEventListener('input', render);
+  document.getElementById('annSave')?.addEventListener('click', save);
+  document.getElementById('annClear')?.addEventListener('click', clear);
+
+  list.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-ann-copy]');
+    if (!btn) return;
+    const body = btn.closest('.ann-card')?.querySelector('[data-ann-body]');
+    if (!body) return;
+    const ok = await copy(body.textContent.trim());
+    btn.textContent = ok ? 'Скопировано' : 'Не удалось';
+    setTimeout(() => { btn.textContent = 'Копировать'; }, 1600);
+  });
+
+  load();
+})();
+</script>
 </body>
 </html>
