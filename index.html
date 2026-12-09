@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USSS · San Andreas — Washington</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#0b0f14;--bg2:#10161f;--card:#141c26;
+    --line:rgba(255,255,255,.09);--txt:#e8edf5;--dim:#8b98ad;
+    --accent:#ffd166;--accent2:#c9a227;--red:#e5484d;--blue:#4d8dff;--green:#3ecf7e;
+    --radius:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased;
+    padding-left:96px;
+  }
+  ::selection{background:rgba(255,209,102,.28)}
+
+  .topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:14px 32px;background:rgba(11,15,20,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo b{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;
+    background:linear-gradient(160deg,var(--accent),var(--accent2));color:#0b0f14;font-size:13px;font-weight:800}
+  .logo span{display:block;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  .logo small{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-top:1px}
+  .topnav{display:flex;gap:6px;flex-wrap:wrap}
+  .topnav a{font-size:11.5px;letter-spacing:.05em;color:var(--dim);text-decoration:none;padding:6px 10px;border-radius:8px;transition:.18s}
+  .topnav a:hover{color:var(--txt);background:rgba(255,255,255,.05)}
+
+  .side{position:fixed;left:0;top:0;bottom:0;width:96px;z-index:70;display:flex;flex-direction:column;
+    align-items:center;gap:6px;padding:20px 0;background:rgba(8,12,17,.96);border-right:1px solid var(--line)}
+  .side .mark{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+  .side a{width:64px;padding:9px 0;border-radius:10px;text-align:center;text-decoration:none;color:var(--dim);
+    font-size:10.5px;letter-spacing:.08em;transition:.18s;border:1px solid transparent}
+  .side a b{display:block;font-size:15px;font-weight:700;color:var(--txt);margin-bottom:1px}
+  .side a:hover{border-color:var(--line);color:var(--txt)}
+  .side a.active{background:rgba(255,209,102,.1);border-color:rgba(255,209,102,.4);color:var(--accent)}
+  .side a.active b{color:var(--accent)}
+
+  main{max-width:1200px;margin:0 auto;padding:34px 32px 90px}
+  section{margin-bottom:72px;scroll-margin-top:80px}
+  .sec-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:26px}
+  .sec-num{flex:0 0 auto;font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--accent);
+    border:1px solid rgba(255,209,102,.35);border-radius:8px;padding:5px 10px;margin-top:4px}
+  h2{font-size:26px;line-height:1.2;letter-spacing:-.01em;font-weight:700}
+  .lead{color:var(--dim);font-size:14px;margin-top:8px;max-width:820px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+  .card h3{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:700;margin-bottom:12px}
+  .card ul{list-style:none;display:grid;gap:9px}
+  .card li{position:relative;padding-left:16px;font-size:13.5px;color:#cfd8e6}
+  .card li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.75}
+  .card.ib li::before{background:var(--blue)}
+  .card.gn li::before{background:var(--green)}
+  .card.rd li::before{background:var(--red)}
+
+  .feature{display:flex;gap:12px;align-items:flex-start}
+  .feature i{flex:0 0 auto;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
+    background:rgba(255,209,102,.1);color:var(--accent);font-size:13px;font-style:normal}
+  .feature strong{display:block;font-size:13.5px;margin-bottom:2px}
+  .feature span{font-size:12.5px;color:var(--dim)}
+
+  .check{display:grid;gap:8px;margin-bottom:14px}
+  .check label{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;color:#d3dbe8;
+    padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;
+    background:rgba(255,255,255,.015);transition:.16s}
+  .check label:hover{border-color:rgba(255,209,102,.28)}
+  .check input{appearance:none;flex:0 0 auto;width:17px;height:17px;margin-top:2px;
+    border:1px solid rgba(255,255,255,.28);border-radius:5px;background:transparent;cursor:pointer;position:relative;transition:.16s}
+  .check input:checked{background:var(--accent);border-color:var(--accent)}
+  .check input:checked::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#0b0f14;font-size:12px;font-weight:800}
+  .check input:checked + span{color:var(--dim);text-decoration:line-through}
+  .counter{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:100px;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--txt);cursor:pointer;
+    font:inherit;font-size:12px;letter-spacing:.08em;text-transform:uppercase;transition:.2s}
+  .btn:hover{background:var(--accent);color:#0b0f14;border-color:var(--accent)}
+  .btn.ghost:hover{background:rgba(255,255,255,.08);color:var(--txt);border-color:rgba(255,255,255,.24)}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .field{display:grid;gap:6px;margin-bottom:12px}
+  .field label{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:600}
+  input[type=text],textarea,select{width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);
+    background:rgba(255,255,255,.03);color:var(--txt);font:inherit;font-size:13px;outline:none;transition:.16s}
+  input:focus,textarea:focus,select:focus{border-color:rgba(255,209,102,.55);background:rgba(255,255,255,.05)}
+  select option{background:#141c26}
+  textarea{resize:vertical;min-height:120px;line-height:1.65;font-family:var(--mono);font-size:12.5px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+    padding:10px 12px;border-bottom:1px solid var(--line);font-weight:700}
+  td{padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:top;color:#d3dbe8}
+  tr:last-child td{border-bottom:none}
+  .tblwrap{overflow-x:auto}
+
+  .sched{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .sched div{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.015)}
+  .sched span{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+  .sched b{font-size:14px;font-weight:600}
+
+  .steps{display:grid;gap:10px}
+  .step{display:flex;gap:14px;padding:13px 15px;border:1px solid var(--line);border-radius:11px;
+    background:rgba(255,255,255,.015);cursor:pointer;transition:.16s}
+  .step:hover{border-color:rgba(255,209,102,.3)}
+  .step.done{background:rgba(62,207,126,.06);border-color:rgba(62,207,126,.28)}
+  .step .no{flex:0 0 auto;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;
+    background:rgba(255,255,255,.05);color:var(--dim);font-size:11px;font-weight:700}
+  .step.done .no{background:var(--green);color:#07130c}
+  .step strong{display:block;font-size:13.5px;margin-bottom:2px}
+  .step p{font-size:12.5px;color:var(--dim)}
+
+  .hall{display:grid;gap:10px;background:rgba(255,255,255,.015);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .hall-row{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hall-row.r2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .seat{text-align:center;padding:14px 8px;border-radius:9px;border:1px dashed rgba(255,255,255,.14);background:rgba(255,255,255,.02)}
+  .seat b{display:block;font-size:12px;letter-spacing:.1em}
+  .seat span{font-size:10.5px;color:var(--dim);letter-spacing:.06em}
+  .seat.judge{background:rgba(255,209,102,.1);border-color:rgba(255,209,102,.4)}
+  .seat.judge b{color:var(--accent)}
+  .seat.usss{background:rgba(77,141,255,.08);border-color:rgba(77,141,255,.35)}
+  .seat.usss b{color:var(--blue)}
+
+  .depttabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .depttab{padding:11px 18px;border-radius:100px;border:1px solid var(--line);cursor:pointer;
+    background:rgba(255,255,255,.02);color:var(--dim);font:inherit;font-size:11.5px;
+    letter-spacing:.12em;text-transform:uppercase;transition:.2s}
+  .depttab:hover{color:var(--txt);border-color:rgba(255,209,102,.35)}
+  .depttab.active{background:rgba(255,209,102,.1);border-color:var(--accent);color:var(--accent)}
+  .dept{display:none}
+  .dept.active{display:block;animation:fade .28s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .dept-title{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+  .dept-sub{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-top:6px}
+
+  #convoy3d{position:relative;height:min(72vh,720px);min-height:460px;border-radius:16px;overflow:hidden;
+    border:1px solid var(--line);background:#0e141f}
+  #convoy3d canvas{display:block;width:100%;height:100%}
+  .c3d-hud{position:absolute;inset:0;pointer-events:none;z-index:5}
+  .c3d-hud > *{pointer-events:auto}
+  .c3d-brand{position:absolute;top:16px;left:18px;display:flex;align-items:center;gap:9px;
+    font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#e8edf5}
+  .c3d-brand i{width:8px;height:8px;border-radius:50%;background:#ffd166;box-shadow:0 0 12px #ffd166;display:block}
+  .c3d-panel{position:absolute;top:16px;right:16px;width:246px;background:rgba(10,15,24,.86);
+    backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px}
+  .c3d-kicker{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#8b98ad;margin-bottom:10px}
+  .c3d-tabs{display:flex;gap:6px;margin-bottom:12px}
+  .c3d-tab{flex:1;padding:9px 2px;border:1px solid rgba(255,255,255,.1);border-radius:8px;
+    background:rgba(255,255,255,.02);color:#8b98ad;cursor:pointer;font:inherit;font-size:10.5px;
+    letter-spacing:.05em;transition:.2s;text-align:center}
+  .c3d-tab b{display:block;font-size:16px;color:#e8edf5;font-weight:600;margin-bottom:1px}
+  .c3d-tab:hover{border-color:rgba(255,209,102,.4);color:#e8edf5}
+  .c3d-tab.active{background:rgba(255,209,102,.1);border-color:#ffd166;color:#ffd166}
+  .c3d-tab.active b{color:#ffd166}
+  .c3d-schema{font-size:11.5px;line-height:1.8;color:#8b98ad;border-left:2px solid rgba(255,255,255,.1);padding-left:11px;margin-bottom:12px}
+  .c3d-schema .n{color:#e8edf5}
+  .c3d-legend{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:7px;
+    font-size:10.5px;letter-spacing:.05em;color:#8b98ad}
+  .c3d-legend div{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+  .c3d-legend i{width:9px;height:9px;border-radius:2px;display:block}
+  .c3d-l-vip{background:#ffd166}.c3d-l-cat{background:#e5484d}.c3d-l-usms{background:#4d8dff}.c3d-l-dsa{background:#3ecf7e}
+  .c3d-stat{position:absolute;left:18px;bottom:16px}
+  .c3d-stat .num{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1}
+  .c3d-stat .lbl{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#8b98ad;margin-top:4px}
+  .c3d-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:9.5px;
+    letter-spacing:.14em;text-transform:uppercase;color:rgba(139,152,173,.72);white-space:nowrap}
+
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{padding:5px 11px;border-radius:100px;border:1px solid var(--line);font-size:10.5px;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:rgba(255,255,255,.02);
+    cursor:pointer;transition:.16s}
+  .chip:hover{color:var(--txt);border-color:rgba(255,209,102,.35)}
+  .chip.on{background:rgba(255,209,102,.12);border-color:var(--accent);color:var(--accent);font-weight:600}
+
+  .msgcat{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .msgcat button{border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--dim);
+    padding:8px 13px;border-radius:9px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+    cursor:pointer;transition:.15s;font-family:inherit}
+  .msgcat button:hover{color:var(--txt);border-color:rgba(255,209,102,.35)}
+  .msgcat button.on{background:rgba(255,209,102,.1);border-color:var(--accent);color:var(--accent);font-weight:700}
+  .tpl-list{display:grid;gap:7px;max-height:430px;overflow-y:auto;padding-right:4px}
+  .tpl-list::-webkit-scrollbar{width:6px}
+  .tpl-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:9px}
+  .tpl-btn{text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.015);color:var(--dim);
+    padding:10px 13px;border-radius:9px;font-size:12.5px;cursor:pointer;transition:.15s;font-family:inherit;
+    display:flex;gap:9px;align-items:flex-start;line-height:1.45}
+  .tpl-btn:hover{border-color:rgba(255,209,102,.32);background:rgba(255,255,255,.04);color:var(--txt)}
+  .tpl-btn.on{border-color:var(--accent);background:rgba(255,209,102,.08);color:#fff}
+  .tpl-btn i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--accent);flex:0 0 auto;margin-top:2px}
+  .preview{border:1px solid var(--line);border-radius:12px;padding:16px;background:rgba(0,0,0,.25);
+    font-family:var(--mono);font-size:12.5px;line-height:1.75;color:#dce6f4;min-height:170px;
+    white-space:pre-wrap;word-break:break-word}
+  .preview .ph{color:var(--accent);background:rgba(255,209,102,.14);border-radius:3px;padding:0 3px}
+  .preview .warnph{color:#ffd9a0;background:rgba(232,161,58,.18);border-radius:3px;padding:0 3px}
+  .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--dim);margin-top:10px;font-family:var(--mono)}
+  .meta b{color:var(--green)}
+  .meta b.over{color:var(--red)}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:rgba(255,209,102,.95);
+    color:#0b0f14;padding:11px 22px;border-radius:100px;font-size:12px;font-weight:700;letter-spacing:.06em;
+    opacity:0;pointer-events:none;transition:.26s;z-index:200}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  footer{border-top:1px solid var(--line);padding:26px 0 0;color:var(--dim);font-size:11.5px;letter-spacing:.04em}
+
+  /* ── 08 · БАЗА: ссылки на законодательство ── */
+  a.law{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:inherit;
+    background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);
+    border-radius:var(--radius);padding:16px 18px;transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
+  a.law:hover{transform:translateY(-2px);border-color:rgba(255,209,102,.5);background:linear-gradient(180deg,#18212d,#10161f);
+    box-shadow:0 10px 28px rgba(0,0,0,.35)}
+  a.law:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  a.law:active{transform:translateY(0)}
+  a.law i{flex:0 0 auto;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
+    background:rgba(255,209,102,.1);color:var(--accent);font-size:12px;font-style:normal;font-weight:700}
+  a.law strong{display:block;font-size:13.5px;margin-bottom:2px;color:var(--txt)}
+  a.law span{font-size:12.5px;color:var(--dim);display:block}
+  a.law em{font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+    display:block;margin-top:10px;opacity:.85}
+  a.law:hover em{opacity:1}
+  .law-hint{font-size:12px;color:var(--dim);margin-top:14px}
+
+  /* ── 09 · НАБОР ── */
+  .codebox{position:relative;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.28);padding:14px 16px 12px}
+  .codebox pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--mono);
+    font-size:12.5px;line-height:1.7;color:#dce6f4}
+  .codebox .copy{position:absolute;top:8px;right:8px;padding:6px 11px;border-radius:8px;border:1px solid var(--line);
+    background:rgba(20,28,38,.92);color:var(--dim);cursor:pointer;font:inherit;font-size:10px;
+    letter-spacing:.12em;text-transform:uppercase;transition:.16s}
+  .codebox .copy:hover{background:var(--accent);color:#0b0f14;border-color:var(--accent)}
+  .msgcard{margin-bottom:14px}
+  .msgcard h3{margin-bottom:14px}
+  .msgwhen{font-size:11.5px;letter-spacing:.05em;color:var(--dim);margin-top:10px}
+
+  .c3d-fallback{position:absolute;inset:0;display:none;place-items:center;text-align:center;
+    color:#8b98ad;font-size:12.5px;padding:30px}
+
+  @media(max-width:1080px){
+    .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .topnav{display:none}
+  }
+  @media(max-width:860px){
+    body{padding-left:0;padding-bottom:70px}
+    .side{top:auto;left:0;right:0;bottom:0;width:auto;height:62px;flex-direction:row;
+      justify-content:space-around;padding:6px 8px;border-right:none;border-top:1px solid var(--line)}
+    .side .mark{display:none}
+    .side a{width:auto;flex:1;padding:6px 0;font-size:9px}
+    .side a b{font-size:13px}
+    main{padding:24px 16px 60px}
+    .g2,.g3,.row2,.hall-row,.hall-row.r2,.sched{grid-template-columns:1fr}
+    h2{font-size:21px}
+    #convoy3d{height:560px;min-height:520px}
+    .c3d-panel{left:10px;right:10px;width:auto;top:auto;bottom:64px}
+    .c3d-legend,.c3d-stat,.c3d-hint{display:none}
+    .c3d-brand{top:12px;left:12px}
+    .topbar{padding:12px 16px}
+  }
+</style>
+</head>
+<body>
+
+<nav class="side">
+  <div class="mark">USSS</div>
+  <a href="#s01" data-nav><b>01</b>Служба</a>
+  <a href="#s02" data-nav><b>02</b>Охрана</a>
+  <a href="#s03" data-nav><b>03</b>Задержание</a>
+  <a href="#s04" data-nav><b>04</b>Суд</a>
+  <a href="#s05" data-nav><b>05</b>Отделы</a>
+  <a href="#s06" data-nav><b>06</b>Схемы</a>
+  <a href="#s07" data-nav><b>07</b>СМС</a>
+  <a href="#s08" data-nav><b>08</b>База</a>
+  <a href="#s09" data-nav><b>09</b>Набор</a>
+  <a href="#s10" data-nav><b>10</b>Тех.раздел</a>  
+</nav>
+
+<div class="topbar">
+  <div class="logo">
+    <b>US</b>
+    <div><span>USSS</span><small>San Andreas · Washington</small></div>
+  </div>
+  <div class="topnav">
+    <a href="#s01">Служба</a>
+    <a href="#s02">Полномочия</a>
+    <a href="#s03">Задержание</a>
+    <a href="#s04">Суд</a>
+    <a href="#s05">Отделы</a>
+    <a href="#s06">Колонна</a>
+    <a href="#s07">СМС</a>
+    <a href="#s08">Дисциплина</a>
+    <a href="#s09">Набор</a>
+    <a href="#s10">Тех.раздел</a>	
+  </div>
+</div>
+
+<main>
+<!-- ===== НАЧАЛО БЛОКА: USSS · версия / дата / время ===== -->
+<!-- Вставить перед главой s01. Стили и скрипт изолированы внутри #usss-meta. -->
+<div id="usss-meta" data-version="v0.1 бэта" role="group" aria-label="Версия сайта, дата и время">
+  <style>
+    #usss-meta{
+      --um-gold:#c9a75f;
+      --um-line:rgba(255,255,255,.09);
+      --um-text:#e9e7e2;
+      --um-dim:#8b8781;
+      position:relative;
+      box-sizing:border-box;
+      width:100%;
+      max-width:1100px;
+      margin:0 auto 30px;
+      padding:20px 24px;
+      background:linear-gradient(180deg,rgba(20,21,25,.97),rgba(9,10,12,.97));
+      border:1px solid var(--um-line);
+      border-radius:14px;
+      color:var(--um-text);
+      font-family:ui-monospace,SFMono-Regular,"JetBrains Mono",Consolas,monospace;
+      text-align:left;
+      overflow:hidden;
+    }
+    #usss-meta::before{
+      content:"";position:absolute;left:0;right:0;top:0;height:2px;
+      background:linear-gradient(90deg,transparent,var(--um-gold),transparent);
+      opacity:.85;
+    }
+    #usss-meta *,#usss-meta *::before,#usss-meta *::after{box-sizing:border-box;}
+    #usss-meta .um-top{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      margin:0 0 16px;padding:0 0 12px;
+      border-bottom:1px solid var(--um-line);
+    }
+    #usss-meta .um-title{
+      font-size:10px;line-height:1.4;letter-spacing:.22em;text-transform:uppercase;
+      color:var(--um-gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    #usss-meta .um-state{
+      display:inline-flex;align-items:center;gap:8px;
+      font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--um-dim);
+      white-space:nowrap;
+    }
+    #usss-meta .um-dot{
+      display:block;width:6px;height:6px;border-radius:50%;background:#4bd07a;
+      box-shadow:0 0 0 0 rgba(75,208,122,.55);
+      animation:um-pulse 2.4s infinite;
+    }
+    @keyframes um-pulse{
+      0%{box-shadow:0 0 0 0 rgba(75,208,122,.55)}
+      70%{box-shadow:0 0 0 7px rgba(75,208,122,0)}
+      100%{box-shadow:0 0 0 0 rgba(75,208,122,0)}
+    }
+    #usss-meta .um-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}
+    #usss-meta .um-cell{padding:0 20px;border-left:1px solid var(--um-line);min-width:0;}
+    #usss-meta .um-cell:first-child{border-left:0;padding-left:0;}
+    #usss-meta .um-label{
+      display:block;margin:0 0 6px;
+      font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--um-dim);
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    #usss-meta .um-value{
+      display:block;
+      font-size:15px;line-height:1.35;letter-spacing:.05em;
+      font-variant-numeric:tabular-nums;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    #usss-meta .um-value--gold{color:var(--um-gold);}
+    #usss-meta .um-sub{
+      display:block;margin:4px 0 0;
+      font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--um-dim);
+    }
+    @media (max-width:760px){
+      #usss-meta{padding:16px 18px;margin-bottom:22px;}
+      #usss-meta .um-grid{grid-template-columns:1fr 1fr;}
+      #usss-meta .um-cell{padding:0 0 14px 0;border-left:0;}
+      #usss-meta .um-cell:nth-child(even){padding-left:16px;border-left:1px solid var(--um-line);}
+      #usss-meta .um-cell:nth-child(n+3){padding-top:14px;padding-bottom:0;border-top:1px solid var(--um-line);}
+      #usss-meta .um-value{font-size:14px;}
+    }
+    @media (max-width:420px){
+      #usss-meta .um-title{white-space:normal;letter-spacing:.16em;}
+      #usss-meta .um-grid{grid-template-columns:1fr;}
+      #usss-meta .um-cell{padding:12px 0 0 0 !important;border-left:0 !important;border-top:1px solid var(--um-line);}
+      #usss-meta .um-cell:first-child{padding-top:0;border-top:0;}
+      #usss-meta .um-value{white-space:normal;}
+    }
+  </style>
+
+  <div class="um-top">
+    <span class="um-title">Секретная служба · служебная информация</span>
+    <span class="um-state"><i class="um-dot"></i>Онлайн</span>
+  </div>
+
+  <div class="um-grid">
+    <div class="um-cell">
+      <span class="um-label">Версия сайта</span>
+      <span class="um-value um-value--gold" data-um="version">v0.1,бэта</span>
+    </div>
+    <div class="um-cell">
+      <span class="um-label">Дата</span>
+      <span class="um-value" data-um="date">—</span>
+      <span class="um-sub" data-um="weekday"></span>
+    </div>
+    <div class="um-cell">
+      <span class="um-label">Время</span>
+      <span class="um-value um-value--gold" data-um="time">—</span>
+    </div>
+    <div class="um-cell">
+      <span class="um-label">Часовой пояс</span>
+      <span class="um-value" data-um="zone">—</span>
+    </div>
+  </div>
+
+<script>
+  (function () {
+    var root = document.getElementById('usss-meta');
+    if (!root) return;
+    function q(n) { return root.querySelector('[data-um="' + n + '"]'); }
+    var elVersion = q('version'), elDate = q('date'), elWeek = q('weekday'),
+        elTime = q('time'), elZone = q('zone');
+
+    if (elVersion) elVersion.textContent = root.getAttribute('data-version') || 'v0.1beta';
+
+    var DAYS = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+    var MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+    function render() {
+      var d = new Date();
+      if (elDate) elDate.textContent = pad(d.getDate()) + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+      if (elWeek) elWeek.textContent = DAYS[d.getDay()];
+      if (elTime) elTime.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    }
+    render();
+    setInterval(render, 1000);
+
+    if (elZone) {
+      try {
+        var parts = new Intl.DateTimeFormat('ru-RU', { timeZoneName: 'short' }).formatToParts(new Date());
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].type === 'timeZoneName') { elZone.textContent = parts[i].value; break; }
+        }
+      } catch (e) { elZone.textContent = '—'; }
+    }
+  })();
+  </script>
+</div>
+<!-- ===== КОНЕЦ БЛОКА ===== -->
+
+<section id="s01">
+  <div class="sec-head">
+    <div class="sec-num">01</div>
+    <div>
+      <h2>Чем занимается служба</h2>
+      <p class="lead">USSS — подразделение Правительства в составе Министерства безопасности. Деятельностью руководит Директор совместно с Министром безопасности.</p>
+    </div>
+  </div>
+
+  <div class="grid g3" style="margin-bottom:14px">
+    <div class="card"><div class="feature"><i>◆</i><div><strong>Защита первых лиц</strong><span>Охрана высших должностных лиц и правительственных объектов штата.</span></div></div></div>
+    <div class="card"><div class="feature"><i>◆</i><div><strong>Экономическая безопасность</strong><span>Противодействие экономическим преступлениям и фальшивомонетничеству.</span></div></div></div>
+    <div class="card"><div class="feature"><i>◆</i><div><strong>Государственная тайна</strong><span>Защита государственной тайны и сведений ограниченного доступа.</span></div></div></div>
+    <div class="card"><div class="feature"><i>◆</i><div><strong>Расследования</strong><span>Должностные преступления и посягательства на охраняемые объекты.</span></div></div></div>
+    <div class="card"><div class="feature"><i>◆</i><div><strong>Поручения</strong><span>Выполнение специальных правительственных поручений и судебных решений.</span></div></div></div>
+    <div class="card" style="border-color:rgba(255,209,102,.3)">
+      <div class="feature"><i>!</i><div><strong>Капитолий</strong><span>Охрана Капитолия входит в обязанности USSS. При входе и выходе закрывай двери Капитолия, кроме предусмотренного Уставом случая. Вход в холл Капитолия категорически запрещён.</span></div></div>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>Перед выходом и в течение дня</h3>
+      <div class="counter" id="c1count">0 / 5</div>
+      <div class="check" data-count="c1count">
+        <label><input type="checkbox"><span>Опознавательные знаки и служебное удостоверение при себе</span></label>
+        <label><input type="checkbox"><span>Дресс-код соблюдён, рация включена и на нужной частоте</span></label>
+        <label><input type="checkbox"><span>Помню про двери Капитолия и запрет входа в холл</span></label>
+        <label><input type="checkbox"><span>С 4 ранга — еженедельный отчёт Директору и Министерству</span></label>
+        <label><input type="checkbox"><span>Отпуск согласован с руководством заранее</span></label>
+      </div>
+      <button class="btn ghost" data-reset="c1count">Сбросить</button>
+    </div>
+
+    <div class="card">
+      <h3>Распорядок</h3>
+      <div class="sched">
+        <div><span>Начало смены</span><b>10:00</b></div>
+        <div><span>Обед</span><b>1 час, с отчётом</b></div>
+        <div><span>Конец смены</span><b>01:00 следующего дня</b></div>
+        <div><span>Обед не назначается</span><b>В 1-й и последний час</b></div>
+      </div>
+      <p class="lead" style="margin-top:14px;font-size:12.5px">Отчётность: с 4 ранга — еженедельный отчёт Директору и Министерству безопасности (примечание по решению Министра безопасности).</p>
+    </div>
+  </div>
+</section>
+
+<section id="s02">
+  <div class="sec-head">
+    <div class="sec-num">02</div>
+    <div>
+      <h2>Охрана и сопровождение</h2>
+      <p class="lead">Полномочия привязаны к предусмотренным законом задачам и условиям — они не дают права досматривать любого человека где угодно.</p>
+    </div>
+  </div>
+
+  <div class="card tblwrap" style="margin-bottom:14px">
+    <table>
+      <thead><tr><th>Что вправе</th><th>Условие</th><th>Норма</th></tr></thead>
+      <tbody>
+        <tr><td>Требовать дистанцию не менее 20 метров от объекта защитной миссии</td><td>При охране объекта миссии</td><td>пп. «б»–«в» ч. 1 ст. 1 гл. IV</td></tr>
+        <tr><td>Проверять документы и проводить личный досмотр посетителей правительственных зданий</td><td>Кроме неприкосновенных лиц</td><td>пп. «б»–«в» ч. 1 ст. 1 гл. IV</td></tr>
+        <tr><td>Контролировать пронос предметов на охраняемые объекты</td><td>На объектах охраны</td><td>пп. «б»–«в» ч. 1 ст. 1 гл. IV</td></tr>
+        <tr><td>Временно ограничивать движение транспорта и пешеходов</td><td>На маршруте проезда охраняемых лиц</td><td>пп. «б»–«в» ч. 1 ст. 1 гл. IV</td></tr>
+        <tr><td>Привлекать силы других силовых структур</td><td>Охранные, следственные, розыскные мероприятия</td><td>пп. «б»–«в» ч. 1 ст. 1 гл. IV</td></tr>
+        <tr><td>Задерживать подозреваемых и доставлять в служебные помещения</td><td>С обязательной передачей задержанных</td><td>Закон о USSS</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid g3">
+    <div class="card"><h3>Допуск на ЗОТ</h3><ul>
+      <li>Не более 2 сотрудников на одного сопровождающего</li>
+      <li>Не более 6 метров до сопровождаемого</li>
+    </ul><p class="lead" style="margin-top:12px;font-size:11.5px">ст. 2 гл. II Закона «О закрытых и охраняемых территориях»</p></div>
+    <div class="card"><h3>Передача задержанных</h3><ul>
+      <li>Закон обязывает передавать задержанных региональным правоохранительным органам или ФРБ</li>
+      <li>Держать задержанного у себя «до выяснения» — не предусмотрено</li>
+    </ul></div>
+    <div class="card"><h3>Применение силы</h3><ul>
+      <li>Шаг 01 — слово: законное требование, разъяснение прав и оснований</li>
+      <li>Шаг 02 — физическая сила: если несиловые способы не работают</li>
+      <li>Шаг 03 — спецсредства и оружие: только по основаниям закона</li>
+    </ul></div>
+    <div class="card rd"><h3>Пределы</h3><ul>
+      <li>Отказ отойти на 20 метров — не основание для стрельбы</li>
+      <li>Огонь без предупреждения — только при непосредственной угрозе жизни охраняемого лица, с исключением для его законного задержания</li>
+    </ul></div>
+    <div class="card ib"><h3>Общение и тайна</h3><ul>
+      <li>Уважительно, с разъяснением прав и свобод</li>
+      <li>Ограничение прав прекращается при достижении цели</li>
+      <li>Не разглашать данные о сотрудниках, объектах и операциях</li>
+      <li>Незаконный приказ не оправдывает незаконные действия</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="s03">
+  <div class="sec-head">
+    <div class="sec-num">03</div>
+    <div>
+      <h2>Задержание и передача процессуальных действий</h2>
+      <p class="lead">Сотрудник USSS не арестовывает игрока, а передаёт сотрудникам LSPD / LSCSD / FIB. За нарушение — DM 50–90 минут / WARN (ПГО 4.3).</p>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>Порядок действий</h3>
+      <div class="counter" id="c3count">0 / 9</div>
+      <div class="steps" id="steps3">
+        <div class="step"><div class="no">01</div><div><strong>Боди-камера включена</strong><p>Запись с самого начала, хранение 48 часов (ПГО 8.4).</p></div></div>
+        <div class="step"><div class="no">02</div><div><strong>Наручники и представление</strong><p>Назвать службу, показать удостоверение.</p></div></div>
+        <div class="step"><div class="no">03</div><div><strong>Причина задержания</strong><p>Назвать статью и расшифровать её.</p></div></div>
+        <div class="step"><div class="no">04</div><div><strong>Первичный обыск</strong><p>Ст. 17 ПК; озвучить найденные запрещённые предметы и дополнительные статьи.</p></div></div>
+        <div class="step"><div class="no">05</div><div><strong>Правила НЕ читал/а Миранды!</strong><p>После приезда в LSPD/LSCSD/FIB переда.</p></div></div>
+        <div class="step"><div class="no">06</div><div><strong>Документы и трудоустройство</strong><p>Досмотр документов, проверка на госслужбу.</p></div></div>
+        <div class="step"><div class="no">07</div><div><strong>Доставка в КПЗ</strong><p>Без затягивания (ПГО 1.24: DM 35 минут / WARN).</p></div></div>
+        <div class="step"><div class="no">08</div><div><strong>Вызов PD в департаментский чат</strong><p>«to LSPD: Сотрудника в допросную для передачи процессуальных действий». Через 3–5 минут — повтор с пометкой «Повторяя».</p></div></div>
+        <div class="step"><div class="no">09</div><div><strong>Передача</strong><p>Представиться, назвать статьи, Миранду и обыск; РП-отыгровка флешки из боди-камеры; показать видео в Discord-канале State; ответить «Передаю».</p></div></div>
+      </div>
+      <button class="btn ghost" data-reset="c3count" style="margin-top:14px">Сбросить</button>
+    </div>
+
+    <div>
+      <div class="card" style="margin-bottom:14px">
+        <h3>Данные задержания</h3>
+        <div class="row2">
+          <div class="field"><label>Задержанный</label><input type="text" id="pName" placeholder="Имя Фамилия"></div>
+          <div class="field"><label>Статья (основание)</label><input type="text" id="pArt" placeholder="например, ст. 17 ПК"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Время</label><input type="text" id="pTime" placeholder="00:00"></div>
+          <div class="field"><label>Место</label><input type="text" id="pPlace" placeholder="Капитолий"></div>
+        </div>
+        <div class="field"><label>Агент</label><input type="text" id="pAgent" placeholder="Имя Фамилия, ранг"></div>
+        <div class="btnrow">
+          <button class="btn" id="pBuild">Собрать протокол</button>
+          <button class="btn ghost" id="pCopy">Копировать протокол</button>
+        </div>
+        <textarea id="pOut" style="margin-top:14px" placeholder="Текст протокола появится здесь…"></textarea>
+      </div>
+
+      <div class="grid" style="gap:14px">
+        <div class="card gn"><h3>Разрешено</h3><ul>
+          <li>Дистанция 20 метров от охраняемого лица</li>
+          <li>Проверка документов в районе объекта охраны</li>
+          <li>Ограничение движения на маршруте проезда</li>
+          <li>Привлечение других силовых структур</li>
+          <li>Задержание с передачей правоохранителям или ФРБ</li>
+        </ul></div>
+        <div class="card rd"><h3>Запрещено</h3><ul>
+          <li>Досматривать любого человека где угодно</li>
+          <li>Досматривать неприкосновенных лиц</li>
+          <li>Стрелять из-за отказа отойти на 20 метров</li>
+          <li>Разглашать данные о сотрудниках и операциях</li>
+          <li>Использовать госимущество в личных целях</li>
+          <li>Ссылаться на незаконный приказ</li>
+        </ul></div>
+        <div class="card"><h3>Типичные нарушения</h3><ul>
+          <li>Не представился, не показал удостоверение</li>
+          <li>Не назвал статью и причину задержания</li>
+          <li>Не зачитал Миранду, проигнорировал вопрос о правах</li>
+          <li>Запись не с начала, обрезана, удалена раньше 48 часов</li>
+          <li>Обыск без РП-отыгровки, неозвученные предметы</li>
+          <li>Затягивание доставки, оставление без присмотра</li>
+          <li>OOC-информация в IC-ситуации</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s04">
+  <div class="sec-head">
+    <div class="sec-num">04</div>
+    <div>
+      <h2>Судебное заседание</h2>
+      <p class="lead">На заседании от 4 до 8 сотрудников USSS; по решению руководства — больше. Сотрудники подчиняются судье и старшему составу.</p>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>Схема зала</h3>
+      <div class="hall">
+        <div class="hall-row">
+          <div class="seat usss"><b>USSS</b><span>левый фланг</span></div>
+          <div class="seat judge"><b>СУДЬЯ</b><span>трибуна</span></div>
+          <div class="seat"><b>ПРОКУРАТУРА</b><span>право</span></div>
+        </div>
+        <div class="hall-row r2">
+          <div class="seat"><b>ТРИБУНА</b><span>истец / свидетели</span></div>
+          <div class="seat"><b>ОТВЕТЧИК</b><span>адвокат</span></div>
+        </div>
+        <div class="hall-row">
+          <div class="seat usss"><b>USSS</b><span>у выхода</span></div>
+          <div class="seat"><b>СЛУШАТЕЛИ</b><span>зал</span></div>
+          <div class="seat usss"><b>USSS</b><span>у выхода</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="gap:14px">
+      <div class="card"><h3>Обязанности</h3><ul>
+        <li>Обеспечение порядка и контроль поведения участников</li>
+        <li>Все участники выступают стоя</li>
+        <li>Не впускать опоздавших — кроме участников, предупредивших судью</li>
+        <li>Досмотр всех лиц, кроме Судьи и сотрудника Прокуратуры</li>
+        <li>Запрещены маска и мотоциклетный шлем в зале</li>
+      </ul></div>
+      <div class="card rd"><h3>Запрещено сотруднику USSS</h3><ul>
+        <li>Говорить в «IC», использовать игровой чат — кроме работы с нарушителем и ответа старшему составу по рации</li>
+        <li>Ходить по залу, когда встал на охрану — кроме работы с нарушителем и требования судьи</li>
+        <li>Использовать анимации — кроме «позы охранника» и «скрестить руки»</li>
+      </ul></div>
+      <div class="card rd"><h3>Запрещено участникам</h3><ul>
+        <li>Неуважительное поведение, крики, перебивание</li>
+        <li>Разговоры и перемещения без разрешения суда</li>
+        <li>Вмешательство слушателей в ход дела при открытом слушании</li>
+        <li>Проносить оружие, боеприпасы, гранаты, дубинки — кроме сотрудников при исполнении</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="s05">
+  <div class="sec-head">
+    <div class="sec-num">05</div>
+    <div>
+      <h2>Отделы: DSA · CAT · USMS</h2>
+      <p class="lead">У каждого подразделения своя зона ответственности и свой рабочий инструмент. Выберите отдел.</p>
+    </div>
+  </div>
+
+  <div class="depttabs">
+    <button class="depttab active" data-dept="dsa">DSA · Кадры</button>
+    <button class="depttab" data-dept="cat">CAT · Тактика</button>
+    <button class="depttab" data-dept="usms">USMS · Суд</button>
+  </div>
+
+  <div class="dept active" id="dept-dsa">
+    <div style="margin-bottom:18px">
+      <div class="dept-title">DSA</div>
+      <div class="dept-sub">Кадровая подготовка и дисциплина · отдел набора и обучения · новостное вещание гос. волны</div>
+    </div>
+    <div class="grid g2" style="margin-bottom:14px">
+      <div class="card"><h3>Обязанности</h3><ul>
+        <li>Рекрутинг через гос. волну и организация собеседований</li>
+        <li>Проверка и подготовка стажёров до Agent USSS</li>
+        <li>Экзамены для повышения квалификации</li>
+        <li>Лекции, тренировки и боевая подготовка</li>
+        <li>Подготовка по законодательной базе штата</li>
+        <li>Проверка отчётной части стажёров и младшего состава</li>
+        <li>Беседы со стажёрами, контроль дисциплины</li>
+        <li>Помощь гражданам по вопросам службы и по запросу Dir. / D.Dir.</li>
+      </ul></div>
+      <div>
+        <div class="card" style="margin-bottom:14px"><h3>Права старшего состава</h3><ul>
+          <li>Инструктора в старший состав DSA не входят</li>
+          <li>Отклонять проверенные инструкторами отчёты при веской причине в рамках закона</li>
+          <li>Отзывать повышения при веской причине</li>
+          <li>Выдавать взыскания младшим по должности</li>
+        </ul></div>
+        <div class="card"><h3>Стажировка</h3>
+          <p style="font-size:13px;color:#cfd8e6">5 дней максимум · 24 ч между повышениями · 1 ранг за раз. Trainee не обладает всеми полномочиями агента. Повышение строго по отчётам; исключение — назначение через Указ. Отчёт можно сделать в тот же день, но повышение — только по 00 по местному времени. Цель — Agent USSS; не повысился — может быть уволен.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-bottom:14px">
+      <div class="card tblwrap"><h3>Порядок приёма · документы</h3>
+        <table>
+          <thead><tr><th>Документ</th><th>Проверка</th></tr></thead>
+          <tbody>
+            <tr><td>ID Card</td><td>Базовая проверка</td></tr>
+            <tr><td>Мед. справка</td><td>Действующая</td></tr>
+            <tr><td>Лицензия на авто и оружие</td><td>Наличие и срок</td></tr>
+          </tbody>
+        </table>
+        <p class="lead" style="margin-top:12px;font-size:12px">После теста: Discord и роли → G → фракционное → «Пригласить игрока». Обязательно сказать получить удостоверение и выдать отдел USSS.</p>
+      </div>
+      <div class="card"><h3>Логические вопросы на собеседовании</h3><ul>
+        <li>IC: «Сколько сейчас времени?» — найти РП-часы или достать телефон и назвать время</li>
+        <li>IC: «Что такое ДМ?» — строго РП: «Дядя Дима», «Дом Марго» и т. п.</li>
+        <li>IC: пистолет с номерами LSPD — сдать в LSPD / LSCSD как находку или улику</li>
+        <li>IC: пистолет с номерами амуниции (A9…): без лицензии — сдать; с лицензией — можно оставить</li>
+        <li>OOC: один вопрос в /b (ДМ, МГ и т. д.), ответ тоже в /b — не в войс и не в обычный чат</li>
+      </ul></div>
+    </div>
+
+    <div class="card">
+      <h3>Генератор отчёта по стажёру</h3>
+      <div class="row2">
+        <div class="field"><label>Стажёр</label><input type="text" id="dName" placeholder="Имя Фамилия"></div>
+        <div class="field"><label>Инструктор</label><input type="text" id="dInstr" placeholder="Имя Фамилия"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>ID Card</label><select id="dId"><option>Подтверждено</option><option>Не подтверждено</option></select></div>
+        <div class="field"><label>Мед. справка</label><select id="dMed"><option>Действующая</option><option>Просрочена</option></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Лицензии</label><select id="dLic"><option>Авто + оружие — есть</option><option>Частично</option><option>Нет</option></select></div>
+        <div class="field"><label>IC-тест</label><select id="dIc"><option>Сдан</option><option>Не сдан</option></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>OOC-тест (/b)</label><select id="dOoc"><option>Сдан</option><option>Не сдан</option></select></div>
+        <div class="field"><label>Итог</label><select id="dRes"><option>Допущен к службе</option><option>Отказ</option></select></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn" id="dBuild">Собрать отчёт</button>
+        <button class="btn ghost" id="dCopy">Копировать</button>
+        <button class="btn ghost" id="dClear">Очистить</button>
+      </div>
+      <textarea id="dOut" style="margin-top:14px" placeholder="Текст отчёта появится здесь…"></textarea>
+    </div>
+  </div>
+
+  <div class="dept" id="dept-cat">
+    <div style="margin-bottom:18px">
+      <div class="dept-title">CAT</div>
+      <div class="dept-sub">Тактическая группа усиления · элитное тактическое подразделение</div>
+    </div>
+    <div class="grid g2" style="margin-bottom:14px">
+      <div class="card"><h3>Обязанности</h3><ul>
+        <li>Безопасность первых лиц штата и защита Капитолия</li>
+        <li>Освобождение первых лиц при захвате в заложники</li>
+        <li>Срочный выезд на подкрепление гос. структурам в LS</li>
+        <li>Поставки и пополнение склада организации</li>
+        <li>Противодействие митингам, шествиям, пикетам</li>
+        <li>Антиснайперская деятельность</li>
+        <li>Помощь силовым структурам против оргпреступности</li>
+        <li>Противодиверсионные мероприятия на объектах USSS</li>
+        <li>Безопасность на судебных заседаниях</li>
+        <li>Помощь по запросу Dir. / D.Dir.</li>
+      </ul></div>
+      <div>
+        <div class="card" style="margin-bottom:14px"><h3>Подготовка и нормативная база</h3><ul>
+          <li>Боевые учения на стрельбище, обмен знаниями с FIB / LSPD / LSCSD</li>
+          <li>Подготовка по законодательной базе штата</li>
+          <li>Тренинг по задержанию и специализациям</li>
+          <li>Контртеррористические действия и контроль разведданных</li>
+          <li>Устранение угроз власти и первым лицам</li>
+        </ul>
+        <p class="lead" style="margin-top:12px;font-size:12px">Уголовный, Процессуальный, Этический, Судебный кодексы · Конституция · Правила гос. организаций · Список одобренной одежды · Памятка по гос. процессуалке (АК, ДК, УК) · Законы о Секретной службе и о Маршалах · Об обороте оружия. Ссылки — в разделе «База и дисциплина».</p>
+        </div>
+        <div class="card">
+          <h3>Чек-лист выезда</h3>
+          <div class="counter" id="c4count">0 / 6</div>
+          <div class="check" data-count="c4count">
+            <label><input type="checkbox"><span>Бронежилет, рация, боеприпасы по норме</span></label>
+            <label><input type="checkbox"><span>Связь с LSPD / LSCSD / FIB установлена</span></label>
+            <label><input type="checkbox"><span>Цель и маршрут подтверждены старшим составом</span></label>
+            <label><input type="checkbox"><span>Снайперские позиции определены</span></label>
+            <label><input type="checkbox"><span>Эвакуационный коридор для первых лиц готов</span></label>
+            <label><input type="checkbox"><span>Боди-камера включена (48 часов хранения)</span></label>
+          </div>
+          <button class="btn ghost" data-reset="c4count">Сбросить</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Оперативная сводка</h3>
+      <div class="row2">
+        <div class="field"><label>Командир группы</label><input type="text" id="oCom" placeholder="Имя Фамилия"></div>
+        <div class="field"><label>Тип операции</label><select id="oType">
+          <option>Защита первого лица</option><option>Освобождение заложников</option>
+          <option>Усиление гос. структуры в LS</option><option>Противодействие митингу</option>
+          <option>Антиснайперская операция</option><option>Противодиверсионные мероприятия</option>
+          <option>Безопасность судебного заседания</option>
+        </select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Объект / место</label><input type="text" id="oPlace" placeholder="Капитолий"></div>
+        <div class="field"><label>Численность</label><input type="text" id="oNum" placeholder="6"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Время</label><input type="text" id="oTime" placeholder="00:00"></div>
+        <div class="field"><label>Статус</label><select id="oStat">
+          <option>Готовность</option><option>Выдвижение</option><option>На позиции</option><option>Завершено</option>
+        </select></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn" id="oBuild">Собрать сводку</button>
+        <button class="btn ghost" id="oCopy">Копировать сводку</button>
+      </div>
+      <textarea id="oOut" style="margin-top:14px" placeholder="Текст сводки появится здесь…"></textarea>
+    </div>
+  </div>
+
+  <div class="dept" id="dept-usms">
+    <div style="margin-bottom:18px">
+      <div class="dept-title">USMS</div>
+      <div class="dept-sub">Федеральная служба маршалов · работа совместно с судом</div>
+    </div>
+    <div class="grid g3" style="margin-bottom:14px">
+      <div class="card"><h3>Обязанности</h3><ul>
+        <li>Исполнение судебных постановлений, решений и указаний</li>
+        <li>Уведомление и передача прокурорских постановлений</li>
+        <li>Защита интересов общества в экономической сфере</li>
+        <li>Противодействие экономическим преступлениям и фальшивомонетничеству</li>
+        <li>Защита государственной тайны и документации</li>
+        <li>Досудебные разбирательства с передачей материалов в надзор</li>
+        <li>Взыскание задолженностей и налогов с организаций</li>
+        <li>Участие в борьбе с коррупцией и оргпреступностью</li>
+        <li>Сбор и анализ информации о преступности в экономике</li>
+      </ul></div>
+      <div class="card"><h3>Перед исполнением постановления</h3><ul>
+        <li>Проверить орган: Окружной суд, Верховный суд или Офис Генпрокурора</li>
+        <li>Сверить адресата: о поданном иске — только ответчику</li>
+        <li>Убедиться, что указаны основание и номер дела</li>
+        <li>Апелляция и кассация — указывать тот суд, которым вынесено решение</li>
+        <li>Не путать Окружной суд с Верховным</li>
+      </ul></div>
+      <div class="card" style="border-color:rgba(255,209,102,.3)"><h3>Важно</h3>
+        <p style="font-size:13px;color:#cfd8e6">Если имя изменилось и это не отражено в базе — берём статик: «База данных» → штрафы → C. UID.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Реестр исполнительных действий</h3>
+      <div class="row2">
+        <div class="field"><label>Номер дела</label><input type="text" id="mNum" placeholder="№"></div>
+        <div class="field"><label>Дата дела</label><input type="text" id="mDate" placeholder="дд.мм.гггг"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Должник / адресат</label><input type="text" id="mDebt" placeholder="Имя Фамилия"></div>
+        <div class="field"><label>Сумма (штраф / иск)</label><input type="text" id="mSum" placeholder="$"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Орган</label><select id="mOrg">
+          <option>Окружной суд</option><option>Верховный суд</option><option>Офис Генерального прокурора</option>
+        </select></div>
+        <div class="field"><label>Статус</label><select id="mStat">
+          <option>Открыто</option><option>В работе</option><option>Исполнено</option><option>Передано в надзор</option>
+        </select></div>
+      </div>
+      <div class="field"><label>Предмет</label><select id="mSubj">
+        <option>Взыскание задолженности</option><option>Взыскание налогов</option>
+        <option>Исполнение судебного постановления</option><option>Передача прокурорского постановления</option>
+        <option>Досудебное разбирательство</option>
+      </select></div>
+      <div class="btnrow">
+        <button class="btn" id="mBuild">Собрать карточку</button>
+        <button class="btn ghost" id="mCopy">Копировать карточку</button>
+        <button class="btn ghost" id="mClear">Очистить</button>
+      </div>
+      <textarea id="mOut" style="margin-top:14px" placeholder="Текст карточки появится здесь…"></textarea>
+    </div>
+  </div>
+</section>
+
+<section id="s06">
+  <div class="sec-head">
+    <div class="sec-num">06</div>
+    <div>
+      <h2>Схемы построения колонны</h2>
+      <p class="lead">Выберите число машин штата WA — схема перестроится. VIP в центре, CAT и USMS по флангам, DSA замыкает. Сделано Ernest Phoenix.</p>
+    </div>
+  </div>
+
+  <div id="convoy3d">
+    <div class="c3d-fallback" id="convoyFallback">3D-сцена недоступна в этом браузере.<br>Проверьте WebGL и подключение к интернету (библиотека Three.js загружается по сети).</div>
+    <div class="c3d-hud">
+      <div class="c3d-brand"><i></i>Кортеж · Конфигуратор</div>
+
+      <div class="c3d-panel">
+        <div class="c3d-kicker">Схема построения колонны сопровождения</div>
+        <div class="c3d-tabs" id="tabs">
+          <button class="c3d-tab" data-n="3"><b>3</b>машины</button>
+          <button class="c3d-tab" data-n="5"><b>5</b>машины</button>
+          <button class="c3d-tab" data-n="7"><b>7</b>машины</button>
+        </div>
+        <div class="c3d-schema" id="schema"></div>
+        <button class="c3d-tab" id="rotate" style="width:100%;padding:10px 6px;font-size:10px;letter-spacing:.1em;text-transform:uppercase">Вращать камеру →</button>
+      </div>
+
+      <div class="c3d-stat">
+        <div class="num" id="statNum">5</div>
+        <div class="lbl">машин в колонне</div>
+      </div>
+
+      <div class="c3d-legend">
+        <div>VIP · машина с неприкосновенной личностью <i class="c3d-l-vip"></i></div>
+        <div>CAT · сопровождение <i class="c3d-l-cat"></i></div>
+        <div>USMS · прикрытие <i class="c3d-l-usms"></i></div>
+        <div>DSA · замыкание <i class="c3d-l-dsa"></i></div>
+      </div>
+
+      <div class="c3d-hint">Перетащите мышью — повернуть сцену</div>
+    </div>
+  </div>
+
+  <p class="lead" style="margin-top:14px">Схема носит учебный характер и не заменяет порядок, установленный Уставом USSS.</p>
+</section>
+
+<section id="s07">
+  <div class="sec-head">
+    <div class="sec-num">07</div>
+    <div>
+      <h2>Уведомления гражданам</h2>
+      <p class="lead">Планшет → «База данных» → гражданин → номер телефона → отправка СМС. Заполните данные один раз — шаблоны подставят их сами. Ничего не отправляется: текст формируется только на странице.</p>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:14px">
+    <div class="card">
+      <h3>Порядок</h3>
+      <p style="font-size:13px;color:#cfd8e6">1. Открой планшет → «База данных». 2. Найди нужного гражданина. 3. Посмотри номер телефона. 4. Выбери шаблон, нажми «Копировать» и отправь СМС.</p>
+      <p class="lead" style="margin-top:12px;font-size:12px">Если имя сменилось и это не отражено в базе — берём статик: «База данных» → штрафы → <b style="color:#e8edf5">C. UID</b>.</p>
+    </div>
+    <div class="card">
+      <h3>Данные дела</h3>
+      <div class="row2">
+        <div class="field"><label>Орган</label><select id="n_court">
+          <option>Окружной суд</option>
+          <option>Верховный суд</option>
+          <option>Окружной / Верховный суд</option>
+          <option>Офис Генерального прокурора</option>
+        </select></div>
+        <div class="field"><label>Название дела / номер</label><input type="text" id="n_case" placeholder="№ 1042"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Дата дела</label><input type="text" id="n_date" placeholder="03.11.2026"></div>
+        <div class="field"><label>Адресат</label><input type="text" id="n_to" placeholder="Имя Фамилия"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Число заседания</label><input type="text" id="n_day" placeholder="12.11.2026"></div>
+        <div class="field"><label>Время</label><input type="text" id="n_hm" placeholder="18:00"></div>
+      </div>
+      <div class="field"><label>Роль в допросе</label>
+        <div class="chips" id="n_role">
+          <span class="chip on" data-v="подозреваемого">подозреваемого</span>
+          <span class="chip" data-v="свидетеля">свидетеля</span>
+          <span class="chip" data-v="потерпевшего">потерпевшего</span>
+        </div>
+      </div>
+      <p class="lead" style="font-size:12px;margin-top:8px">Жёлтым выделены заглушки — впишите нужные данные. Кавычки-заглушки убираем.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Предпросмотр сообщения</h3>
+    <div class="msgcat" id="msgcat">
+      <button class="on" data-cat="isk">Иски и приём</button>
+      <button data-cat="seat">Заседание</button>
+      <button data-cat="proc">Прокуратура</button>
+      <button data-cat="app">Апелляция и кассация</button>
+      <button data-cat="hod">Ходатайства</button>
+    </div>
+    <div class="grid g2">
+      <div>
+        <div class="tpl-list" id="tplList"></div>
+      </div>
+      <div>
+        <div class="preview" id="msgOut">Выберите шаблон слева.</div>
+        <div class="meta" id="msgMeta"></div>
+        <div class="btnrow">
+          <button class="btn" id="msgCopy">Копировать текст</button>
+          <button class="btn ghost" id="msgClear">Очистить поля</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="lead" style="margin-top:14px;font-size:12.5px"><b style="color:var(--accent)">Не путайте:</b> Окружной суд — с Верховным: в каждом документе указано, от какого суда идут решения. Кавычки-заглушки убираем и вписываем нужные данные. Уведомлять только ответчика (о поданном иске).</p>
+</section>
+
+<section id="s08">
+  <div class="sec-head">
+    <div class="sec-num">08</div>
+    <div>
+      <h2>База и дисциплина</h2>
+      <p class="lead">Источник — Устав USSS, разделы II–VI. Последняя указанная правка 29.12.2025.</p>
+    </div>
+  </div>
+
+  <div class="card tblwrap" style="margin-bottom:14px">
+    <h3>Дисциплинарная часть</h3>
+    <table>
+      <tbody>
+        <tr><td>Протокол безопасности</td><td>Только старший или руководящий состав</td></tr>
+        <tr><td>Строгий выговор</td><td>Блокирует повышение и премирование</td></tr>
+        <tr><td>Отработка устного</td><td>48 часов</td></tr>
+        <tr><td>Отработка строгого</td><td>48 часов</td></tr>
+        <tr><td>Подача обжалования</td><td>24 часа</td></tr>
+        <tr><td>Рассмотрение</td><td>24 часа</td></tr>
+      </tbody>
+    </table>
+    <p class="lead" style="margin-top:12px;font-size:12.5px">Обжалование — фото, видео или иные убедительные доказательства. Обжалование строгого выговора требует одобрения Директора. Запрещено: использование государственного имущества в личных целях, злоупотребление положением, разглашение личных данных коллег.</p>
+  </div>
+
+  <h3 style="font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:700;margin-bottom:14px">Нормативная база · нажмите на карточку, чтобы открыть документ</h3>
+
+  <div class="grid g3">
+    <a class="law" href="https://forum.majestic-rp.ru/threads/ugolovnyi-kodeks-shtata-san-andreas.2545153/" target="_blank" rel="noopener noreferrer"><i>01</i><div><strong>Уголовный кодекс</strong><span>Квалификация деяний, статьи, наказания.</span><em>Открыть</em></div></a>
+    <a class="law" href="https://forum.majestic-rp.ru/threads/protsessual-nyi-kodeks-shtata-san-andreas.2297980/" target="_blank" rel="noopener noreferrer"><i>02</i><div><strong>Процессуальный кодекс</strong><span>Задержание, обыск (ст. 17 ПК), передача процессуальных действий.</span><em>Открыть</em></div></a>
+    <a class="law" href="https://forum.majestic-rp.ru/threads/eticheskii-kodeks-shtata-san-andreas.1595991/" target="_blank" rel="noopener noreferrer"><i>03</i><div><strong>Этический кодекс</strong><span>Поведение сотрудников, деловой стиль общения, недопущение конфликтов.</span><em>Открыть</em></div></a>
+    <a class="law" href="https://docs.google.com/spreadsheets/d/1stAYfYFKxYv0s23jKCXZDfMYcxnsCSYefubI_ZrvNac/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer"><i>04</i><div><strong>Памятка по госке процессуалке, АК, ДК, УК</strong><span>Памятка Для новичка в ГОС.ФРАКЦИИ.</span><em>Открыть</em></div></a>
+    <a class="law" href="https://forum.majestic-rp.ru/threads/konstitutsiya-shtata-san-andreas.1700887/" target="_blank" rel="noopener noreferrer"><i>05</i><div><strong>Конституция штата San Andreas</strong><span>Права и свободы, пределы ограничения прав.</span><em>Открыть</em></div></a>
+    <a class="law" href="https://forum.majestic-rp.ru/threads/pravila-gosudarstvennykh-organizatsii.8672/" target="_blank" rel="noopener noreferrer"><i>06</i><div><strong>Правила государственных организаций</strong><span>ПГО 1.24 (затягивание), ПГО 4.3 (передача процессуальных), ПГО 8.4 (боди-камера).</span><em>Открыть</em></div></a>
+    <a class="law" href="https://wiki.majestic-rp.ru/ru/clothes/male?sortBy=isStateAllowed&sortValue=-1 target="_blank" rel="noopener noreferrer"><i>07</i><div><strong>Список одобренной одежды Majestic WIKI</strong><span>Дресс-код и внешний вид агента USSS.</span><em>Открыть</em></div></a>
+    <a class="law" href="https://forum.majestic-rp.ru/threads/zakon-o-statuse-sekretnoi-sluzhby-i-marshalov-shtata-san-andreas.1831039/" target="_blank" rel="noopener noreferrer"><i>08</i><div><strong>Закон «О деятельности Секретной службы»</strong><span>Гл. III, IV, V, VI: полномочия, применение силы, правовая защита агента.</span><em>Открыть</em></div></a>
+    <a class="law" href="https://forum.majestic-rp.ru/threads/zakon-o-statuse-sekretnoi-sluzhby-i-marshalov-shtata-san-andreas.1831039/" target="_blank" rel="noopener noreferrer"><i>09</i><div><strong>Закон «О статусе Секретной службы и Маршалов штата San Andreas»</strong><span>Статус сотрудников и их правовое положение.</span><em>Открыть</em></div></a>
+    <a class="law" href="https://forum.majestic-rp.ru/threads/zakon-o-zakrytykh-i-okhranyayemykh-territoriyakh-shtata-san-andreas.3615054/" target="_blank" rel="noopener noreferrer"><i>10</i><div><strong>Закон «О закрытых и охраняемых территориях»</strong><span>Ст. 2 гл. II — допуск на ЗОТ: 2 сотрудника, 6 метров.</span><em>Открыть</em></div></a>
+    <a class="law" href="https://forum.majestic-rp.ru/threads/zakon-o-regulirovanii-oborota-oruzhiya-boyepripasov-i-spetssredstv-v-shtate-san-andreas.3340240/" target="_blank" rel="noopener noreferrer"><i>11</i><div><strong>Закон «О регулировании оборота оружия, боеприпасов и спецсредств в штате Сан-Андреас»</strong><span>Лицензии, ношение и пронос оружия.</span><em>Открыть</em></div></a>
+  </div>
+
+  <p class="law-hint">Ссылки ведут на официальные ресурсы штата: документы могут обновляться — сверяйте редакцию перед применением.</p>
+
+  <footer>USSS · San Andreas · Washington — внутренний портал. Схема колонны: Ernest Phoenix.</footer>
+</section>
+
+<section id="s09">
+  <div class="sec-head">
+    <div class="sec-num">09</div>
+    <div>
+      <h2>Набор, гос. волна и собеседования</h2>
+      <p class="lead">Порядок работы с государственной волной, официальное объявление о наборе и объявление на день открытых дверей. Текст каждой карточки — дословный шаблон.</p>
+    </div>
+  </div>
+
+  <div class="card msgcard">
+    <h3>Порядок действий с гос. волной</h3>
+    <div class="codebox">
+      <button class="copy" data-copy="tplWave">Копировать</button>
+      <pre id="tplWave">/dep to ALL: Занята ли гос. волна с 02:00 до 02:15?</pre>
+    </div>
+  </div>
+   <div class="card msgcard">
+    <h3>Ждем 3-5 минут и пишем:</h3>
+    <div class="codebox">
+      <button class="copy" data-copy="tplWave">Копировать</button>
+      <pre id="tplWave">/dep to ALL: Занята ли гос. волна с 02:00 до 02:15? *повторяя*</pre>
+    </div>
+  </div>
+   <div class="card msgcard">
+    <h3>Если ответ не был получен в течение 2-3 минут, пишем::</h3>
+    <div class="codebox">
+      <button class="copy" data-copy="tplWave">Копировать</button>
+      <pre id="tplWave">/dep to ALL: Не услышал ответ. Занял гос. волну с 02:00 до 02:15.</pre>
+    </div>
+  </div> 
+   <div class="card msgcard">
+    <h3>Ждем занятое время, дальше пишем:</h3>
+    <div class="codebox">
+      <button class="copy" data-copy="tplWave">Копировать</button>
+      <pre id="tplWave">/dep to ALL: Занял гос. волну с 02:00 до 02:15</pre>
+    </div>
+  </div>
+   <div class="card msgcard">
+    <h3>Сразу после отправки гос.волны пишите:</h3>
+    <div class="codebox">
+      <button class="copy" data-copy="tplWave">Копировать</button>
+      <pre id="tplWave">/report Доброй ночи/Добрый день/вечер, одобрите пожалуйста гос.волну.</pre>
+    </div>
+  </div>
+   <div class="card msgcard">
+    <h3>Когда объявление отправлено пишем:</h3>
+    <div class="codebox">
+      <button class="copy" data-copy="tplWave">Копировать</button>
+      <pre id="tplWave">/dep to ALL: Освободил гос. волну</pre>
+    </div>
+  </div>  
+
+  <div class="card msgcard">
+    <h3>Набор / приглашение на собеседование</h3>
+    <div class="codebox">
+      <button class="copy" data-copy="tplSet">Копировать</button>
+      <pre id="tplSet">/gnews Уважаемые жители штата! Открыт набор в Правительство San-Andreas на ключевые позиции: Секретная служба (USSS), Офис Генерального прокурора и Адвокатура, а также в Секретариат и Министерство Культуры. Требования: проживание в штате от 2 лет, действующая медицинская карта и водительские права категории Drive:D. Военный билет не обязателен. Собеседования проходят в холле Капитолия. Вас ждут стабильный доход, премии, дружный коллектив и карьерный рост. С уважением, Заместитель Министра Безопасности Ernest Phoenix.</pre>
+    </div>
+    <p class="msgwhen">Отправляется через /gnews при открытии набора. Подпись — свою должность и имя.</p>
+  </div>
+
+  <div class="card msgcard">
+    <h3>День открытых дверей (день блата)</h3>
+    <div class="codebox">
+      <button class="copy" data-copy="tplBlat">Копировать</button>
+      <pre id="tplBlat">/gnews Уважаемые жители штата, в данный момент проходит день открытых дверей в мерии. Только сегодня вы можете вступить к нам не проходя стажировку, получив высокие ранги в такие отделы как: Секретная служба (USSS), Офис Генерального прокурора и Адвокатура, а также в Секретариат и Министерство Культуры. Требования: проживание в штате от 2 лет, действующая медицинская карта и водительские права категории Drive:D. Мы предлагаем высокий доход, премии, дружный коллектив, мероприятия и карьерный рост. С уважением, Должность Имя Фамилия!</pre>
+    </div>
+    <p class="msgwhen">Перед отправкой замените «Должность Имя Фамилия» на свои данные.</p>
+  </div>
+</section>
+
+<section id="s10">
+  <div class="sec-head">
+    <div class="sec-num">10</div>
+    <div>
+      <h2>Тех.Раздел.</h2>
+      <p class="lead">информация по поводу как подать обращения.</p>
+    </div>
+  </div>
+
+  <div class="card tblwrap" style="margin-bottom:14px">
+    <h3>Сапорт</h3>
+    <table>
+      <tbody>
+        <tr><td>Протокол безопасности</td><td>Только старший или руководящий состав</td></tr>
+        <tr><td>Строгий выговор</td><td>Блокирует повышение и премирование</td></tr>
+        <tr><td>Отработка устного</td><td>48 часов</td></tr>
+        <tr><td>Отработка строгого</td><td>48 часов</td></tr>
+        <tr><td>Подача обжалования</td><td>24 часа</td></tr>
+        <tr><td>Рассмотрение</td><td>24 часа</td></tr>
+      </tbody>
+    </table>
+    <p class="lead" style="margin-top:12px;font-size:12.5px">Обжалование — фото, видео или иные убедительные доказательства. Обжалование строгого выговора требует одобрения Директора. Запрещено: использование государственного имущества в личных целях, злоупотребление положением, разглашение личных данных коллег.</p>
+  </div>
+
+  <h3 style="font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:700;margin-bottom:14px">Нормативная база · нажмите на карточку, чтобы открыть документ</h3>
+
+  <div class="grid g3">
+</a>
+    <a class="law" href="https://printmania.by/content/uploads/download-tablichki-i-znaki/tablichki-ne-rabotaet/terminal-ne-rabotaet.jpg" target="_blank" rel="noopener noreferrer"><i>01</i><div><strong>Подать тикет об ошибках»</strong><span>Тут вы можете подать тикет с ошибками который нашли по форме.</span><em>Отправить тикет</em></div></a>
+  </div>
+
+  <p class="law-hint">ссылка идёт на гугл форму.</p>
+
+  <footer>демо версия сайт могут быть не дочёты Ernest Phoenix.</footer>
+</section>
+
+</main>
+
+</main>
+
+<div class="toast" id="toast">Скопировано</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var toastEl = document.getElementById('toast');
+  var toastT;
+  function showToast(msg){
+    toastEl.textContent = msg || 'Скопировано';
+    toastEl.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ toastEl.classList.remove('show'); }, 1700);
+  }
+  function copyText(text, msg){
+    if(!text || !text.trim()){ showToast('Поле пустое'); return; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ showToast(msg); }, function(){ showToast('Не удалось скопировать'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); showToast(msg); }catch(e){ showToast('Не удалось скопировать'); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  /* 09 · копирование шаблонов */
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var src = document.getElementById(btn.dataset.copy);
+      if(!src) return;
+      copyText(src.innerText, 'Скопировано');
+      var old = btn.textContent;
+      btn.textContent = 'Скопировано';
+      setTimeout(function(){ btn.textContent = old; }, 1400);
+    });
+  });
+
+  function val(id){
+    var el = document.getElementById(id);
+    if(!el) return '—';
+    var v = (el.value || '').trim();
+    return v ? v : '—';
+  }
+  function sel(id){
+    var el = document.getElementById(id);
+    if(!el) return '—';
+    return el.options ? el.options[el.selectedIndex].text : val(id);
+  }
+
+  /* активный пункт навигации */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
+  var navSecs = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  function onScroll(){
+    var y = window.scrollY + window.innerHeight * 0.35;
+    var cur = navSecs[0];
+    navSecs.forEach(function(s){ if(s.offsetTop <= y) cur = s; });
+    if(!cur) return;
+    navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* чек-листы */
+  document.querySelectorAll('.check').forEach(function(box){
+    var cid = box.dataset.count;
+    var counter = cid ? document.getElementById(cid) : null;
+    var inputs = Array.prototype.slice.call(box.querySelectorAll('input[type=checkbox]'));
+    function upd(){
+      var n = inputs.filter(function(i){ return i.checked; }).length;
+      if(counter) counter.textContent = n + ' / ' + inputs.length;
+    }
+    inputs.forEach(function(i){ i.addEventListener('change', upd); });
+    box._upd = upd;
+    upd();
+  });
+
+  document.querySelectorAll('[data-reset]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var cid = btn.dataset.reset;
+      var counter = document.getElementById(cid);
+      if(cid === 'c3count'){
+        document.querySelectorAll('#steps3 .step').forEach(function(s){ s.classList.remove('done'); });
+        if(counter) counter.textContent = '0 / 9';
+        return;
+      }
+      if(!counter) return;
+      var box = counter.parentElement.querySelector('.check');
+      if(box){
+        box.querySelectorAll('input[type=checkbox]').forEach(function(i){ i.checked = false; });
+        if(box._upd) box._upd();
+      }
+    });
+  });
+
+  /* шаги задержания */
+  var steps3 = Array.prototype.slice.call(document.querySelectorAll('#steps3 .step'));
+  var c3count = document.getElementById('c3count');
+  steps3.forEach(function(s, i){
+    s.addEventListener('click', function(){
+      s.classList.toggle('done');
+      if(s.classList.contains('done')){
+        steps3.forEach(function(x, j){ if(j < i) x.classList.add('done'); });
+      } else {
+        steps3.forEach(function(x, j){ if(j > i) x.classList.remove('done'); });
+      }
+      var n = steps3.filter(function(x){ return x.classList.contains('done'); }).length;
+      if(c3count) c3count.textContent = n + ' / 9';
+    });
+  });
+
+  /* табы отделов */
+  document.querySelectorAll('.depttab[data-dept]').forEach(function(t){
+    t.addEventListener('click', function(){
+      document.querySelectorAll('.depttab[data-dept]').forEach(function(x){ x.classList.remove('active'); });
+      document.querySelectorAll('.dept').forEach(function(d){ d.classList.remove('active'); });
+      t.classList.add('active');
+      var d = document.getElementById('dept-' + t.dataset.dept);
+      if(d) d.classList.add('active');
+    });
+  });
+
+  /* 03 · протокол */
+  function buildProtocol(){
+    var lines = [
+      'ПРОТОКОЛ ЗАДЕРЖАНИЯ · USSS',
+      '════════════════════════════',
+      'Задержанный: ' + val('pName'),
+      'Основание: ' + val('pArt'),
+      'Время: ' + val('pTime'),
+      'Место: ' + val('pPlace'),
+      'Агент: ' + val('pAgent'),
+      '',
+      'ПОРЯДОК:',
+      '1. Боди-камера включена, запись с начала (хранение 48 ч, ПГО 8.4).',
+      '2. Наручники, представление службы и удостоверения.',
+      '3. Причина задержания названа, статья расшифрована.',
+      '4. Первичный обыск (ст. 17 ПК); найденные предметы озвучены.',
+      '5. Правила Миранды зачитаны; вопрос «ясны ли права?» задан.',
+      '6. Документы досмотрены, проверка на госслужбу.',
+      '7. Доставка в КПЗ без затягивания (ПГО 1.24).',
+      '8. Вызов PD в департаментский чат о передаче процессуальных действий.',
+      '9. Передача: статьи, Миранда, обыск, флешка боди-камеры, видео в Discord State.',
+      '',
+      'Задержанный передан сотрудникам LSPD / LSCSD / FIB.'
+    ];
+    document.getElementById('pOut').value = lines.join('\n');
+    showToast('Протокол собран');
+  }
+  document.getElementById('pBuild').addEventListener('click', buildProtocol);
+  document.getElementById('pCopy').addEventListener('click', function(){
+    copyText(document.getElementById('pOut').value, 'Протокол скопирован');
+  });
+
+  /* DSA · отчёт */
+  function buildDeptReport(){
+    var lines = [
+      'ОТЧЁТ ПО СТАЖЁРУ · USSS · DSA',
+      '════════════════════════════',
+      'Стажёр: ' + val('dName'),
+      'Инструктор: ' + val('dInstr'),
+      '',
+      'Документы и проверки:',
+      '· ID Card — ' + sel('dId'),
+      '· Мед. справка — ' + sel('dMed'),
+      '· Лицензии — ' + sel('dLic'),
+      '· IC-тест — ' + sel('dIc'),
+      '· OOC-тест (/b) — ' + sel('dOoc'),
+      '',
+      'Итог: ' + sel('dRes'),
+      '',
+      'Порядок: 5 дней максимум · 24 ч между повышениями · 1 ранг за раз.',
+      'Повышение — только по отчётам и по 00 по местному времени.'
+    ];
+    document.getElementById('dOut').value = lines.join('\n');
+    showToast('Отчёт собран');
+  }
+  document.getElementById('dBuild').addEventListener('click', buildDeptReport);
+  document.getElementById('dCopy').addEventListener('click', function(){
+    copyText(document.getElementById('dOut').value, 'Отчёт скопирован');
+  });
+  document.getElementById('dClear').addEventListener('click', function(){
+    ['dName','dInstr'].forEach(function(id){ document.getElementById(id).value = ''; });
+    ['dId','dMed','dLic','dIc','dOoc','dRes'].forEach(function(id){ document.getElementById(id).selectedIndex = 0; });
+    document.getElementById('dOut').value = '';
+    showToast('Очищено');
+  });
+
+  /* CAT · сводка */
+  function buildOp(){
+    var lines = [
+      'ОПЕРАТИВНАЯ СВОДКА · USSS · CAT',
+      '════════════════════════════',
+      'Командир группы: ' + val('oCom'),
+      'Тип операции: ' + sel('oType'),
+      'Объект / место: ' + val('oPlace'),
+      'Численность: ' + val('oNum'),
+      'Время: ' + val('oTime'),
+      'Статус: ' + sel('oStat'),
+      '',
+      'Чек-лист выезда: бронежилет, рация, боеприпасы; связь с LSPD / LSCSD / FIB;',
+      'цель и маршрут подтверждены; снайперские позиции; коридор эвакуации; боди-камера 48 ч.'
+    ];
+    document.getElementById('oOut').value = lines.join('\n');
+    showToast('Сводка собрана');
+  }
+  document.getElementById('oBuild').addEventListener('click', buildOp);
+  document.getElementById('oCopy').addEventListener('click', function(){
+    copyText(document.getElementById('oOut').value, 'Сводка скопирована');
+  });
+
+  /* USMS · карточка */
+  function buildCard(){
+    var lines = [
+      'РЕЕСТР ИСПОЛНИТЕЛЬНЫХ ДЕЙСТВИЙ · USSS · USMS',
+      '════════════════════════════',
+      'Номер дела: ' + val('mNum'),
+      'Дата дела: ' + val('mDate'),
+      'Должник / адресат: ' + val('mDebt'),
+      'Сумма (штраф / иск): ' + val('mSum'),
+      'Орган: ' + sel('mOrg'),
+      'Предмет: ' + sel('mSubj'),
+      'Статус: ' + sel('mStat'),
+      '',
+      'Проверено: орган и адресат, основание и номер дела; уведомление — только ответчику.'
+    ];
+    document.getElementById('mOut').value = lines.join('\n');
+    showToast('Карточка собрана');
+  }
+  document.getElementById('mBuild').addEventListener('click', buildCard);
+  document.getElementById('mCopy').addEventListener('click', function(){
+    copyText(document.getElementById('mOut').value, 'Карточка скопирована');
+  });
+  document.getElementById('mClear').addEventListener('click', function(){
+    ['mNum','mDate','mDebt','mSum'].forEach(function(id){ document.getElementById(id).value = ''; });
+    ['mOrg','mStat','mSubj'].forEach(function(id){ document.getElementById(id).selectedIndex = 0; });
+    document.getElementById('mOut').value = '';
+    showToast('Очищено');
+  });
+
+  /* 07 · генератор уведомлений */
+  var TPL = {
+    isk: [
+      {t:'Уведомление о поданном исковом заявлении', b:'Уведомляем Вас о том, что подано исковое заявление в {{court}} штата San Andreas по делу «{{case}}» от {{date}}. Дополнительная информация будет доведена позднее.', n:'Уведомлять только ответчика'},
+      {t:'Уведомление о принятии дела к производству', b:'Уведомляем Вас о том, что {{court}} штата San Andreas принято к производству исковое заявление по делу «{{case}}» от {{date}}. Дополнительная информация будет доведена позднее.'},
+      {t:'Уведомление о принятии к разбирательству', b:'Уведомляем Вас о том, что {{court}} штата San Andreas принято к разбирательству исковое заявление по делу «{{case}}». Судебное заседание назначить на {{day}} в {{hm}} в помещении зала суда здания Капитолия г. Лос-Сантос. Явка в суд обязательна.'},
+      {t:'Уведомление о подготовке к заочному разбирательству', b:'Уведомляем Вас о том, что {{court}} штата San Andreas принято о подготовке дела к заочному разбирательству «{{case}}» от {{date}}. Дополнительная информация будет доведена позднее.'},
+      {t:'Уведомление о решении об отказе в принятии искового заявления', b:'Уведомляем Вас о том, что {{court}} штата San Andreas принято решение об отказе в принятии искового заявления по делу «{{case}}» от {{date}}. Дополнительная информация будет доведена позднее.'},
+      {t:'Уведомление о прекращении производства', b:'Уведомляем Вас о том, что {{court}} штата San Andreas принято решение о прекращении производства по делу «{{case}}» от {{date}}. Дополнительная информация будет доведена позднее.'}
+    ],
+    seat: [
+      {t:'Уведомление о назначении дела к судебному разбирательству', b:'Уведомляем Вас о том, что {{court}} штата San Andreas вынесено определение о назначении дела к судебному разбирательству по делу «{{case}}» от {{date}}. Судебное заседание назначить на {{day}} в {{hm}} в помещении Капитолия. Явка в суд обязательна.'},
+      {t:'Уведомление о вызове на допрос', b:'{{to}}, Вы вызываетесь на допрос в качестве {{role}} в мэрию г. Лос-Сантос {{day}} к {{hm}}. В случае неявки в указанный срок без уважительной причины Вы можете быть подвергнуты приводу либо привлечены к уголовной ответственности.'},
+      {t:'Уведомление об истребовании материалов (ОГП и суд)', b:'Уведомляем Вас о том, что {{court}} / Офисом Генерального прокурора штата San Andreas определено об истребовании материалов по делу «{{case}}» от {{date}}. Предоставить доказательства не позднее чем за 48 часов. Дополнительная информация будет доведена позднее.'},
+      {t:'Уведомление о решении о продлении сроков расследования', b:'Уведомляем Вас о том, что Окружным судом штата San Andreas принято решение о продлении сроков расследования по делу «{{case}}» от {{date}}. Дополнительная информация будет доведена до участников процесса в установленном законом порядке.'}
+    ],
+    proc: [
+      {t:'Уведомление о постановлении Офиса Генпрокурора', b:'Уведомляем Вас о том, что Офисом Генерального прокурора штата San Andreas принято решение о переносе постановления № {{case}} в канцелярию {{court}} по делу «{{case}}» от {{date}}. Дополнительная информация будет доведена позднее.'},
+      {t:'О возбуждении уголовного дела и принятии к собственному производству', b:'Уведомляем Вас о том, что Офисом Генерального прокурора штата San Andreas принято постановление о возбуждении уголовного дела и принятии его к собственному производству с присвоением ему идентификатора № {{case}} по делу «{{case}}» от {{date}}. Дополнительная информация будет доведена позднее.'},
+      {t:'Уведомление о завершении уголовного дела производства', b:'Уведомляем Вас о том, что Офисом Генерального прокурора штата San Andreas принято решение о завершении уголовного дела производства, постановление № {{case}} от {{date}}, и направлении материалов в канцелярию {{court}}.'}
+	  
+    ],
+    app: [
+      {t:'Уведомление о принятии апелляционной жалобы к производству', b:'Уведомляем Вас о том, что {{court}} штата San Andreas принято о апелляционной жалобе к производству по делу «{{case}}» от {{date}}. Дополнительная информация будет доведена позднее.'},
+      {t:'Уведомление об удовлетворении апелляционной жалобы', b:'Настоящим уведомляем, что {{court}} рассмотрел апелляционную жалобу, поданную {{date}}, по делу «{{case}}». По результатам рассмотрения судом вынесено определение об её удовлетворении. Сведения о принятом судебном акте, а также информацию о дальнейших процессуальных действиях можно получить в канцелярии суда либо на официальном сайте суда в установленном порядке.'},
+      {t:'Уведомление о принятии кассационной жалобы к производству', b:'Уведомляем Вас о том, что {{court}} штата San Andreas принята к производству кассационная жалоба по делу «{{case}}» от {{date}}. Дополнительная информация будет доведена позднее.'}
+    ],
+    hod: [
+      {t:'УВЕДОМЛЯТЬ ТОЛЬКО ОТВЕТЧИКА · отказ по ходатайству', b:'Уведомляем Вас о том, что {{court}} штата San Andreas отказал в Вашем ходатайстве по исковому заявлению под номером «{{case}}» от {{date}}. Дополнительная информация будет доведена позднее.', n:'Уведомлять только ответчика'},
+      {t:'Принятие ходатайства по исковому заявлению', b:'Уведомляем Вас о том, что {{court}} штата San Andreas принял Ваше ходатайство по исковому заявлению под номером «{{case}}» от {{date}}. Дополнительная информация будет доведена позднее.', n:'Уведомлять только ответчика'},
+    ]
+  };
+
+  var curCat = 'isk', curTpl = 0;
+
+  function activeRole(){
+    var rc = document.querySelector('#n_role .chip.on');
+    return rc ? rc.dataset.v : 'подозреваемого';
+  }
+
+  function fill(b){
+    var court = val('n_court') || 'Окружным/Верховным судом';
+    var caseN = val('n_case') || 'НАЗВАНИЕ ДЕЛА';
+    var date  = val('n_date') || 'ДАТА';
+    var to    = val('n_to')   || 'Имя Фамилия';
+    var day   = val('n_day')  || 'Число';
+    var hm    = val('n_hm')   || 'Время';
+    var role  = activeRole();
+    var map = {'{{court}}':court,'{{case}}':caseN,'{{date}}':date,'{{to}}':to,'{{day}}':day,'{{hm}}':hm,'{{role}}':role};
+    var s = b;
+    Object.keys(map).forEach(function(k){
+      s = s.split(k).join('«' + map[k] + '»');
+    });
+    return s;
+  }
+
+  function renderTplList(){
+    var box = document.getElementById('tplList');
+    box.innerHTML = '';
+    (TPL[curCat] || []).forEach(function(item, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tpl-btn' + (i === curTpl ? ' on' : '');
+      b.innerHTML = '<i>' + String(i + 1).padStart(2, '0') + '</i><span></span>';
+      b.querySelector('span').textContent = item.t;
+      b.addEventListener('click', function(){ curTpl = i; renderTplList(); renderMsg(); });
+      box.appendChild(b);
+    });
+  }
+
+  function renderMsg(){
+    var item = (TPL[curCat] || [])[curTpl];
+    var out = document.getElementById('msgOut');
+    var meta = document.getElementById('msgMeta');
+    if(!item){ out.textContent = 'Выберите шаблон слева.'; meta.innerHTML = ''; return; }
+    var txt = fill(item.b);
+    out.innerHTML = txt.replace(/«([^»]*)»/g, function(m, p1){
+      var isPh = p1.indexOf('НАЗВАНИЕ') > -1 || p1.indexOf('ДАТА') > -1 ||
+                 p1.indexOf('Число') > -1 || p1.indexOf('Время') > -1 ||
+                 p1.indexOf('Имя Фамилия') > -1;
+      return '<span class="' + (isPh ? 'warnph' : 'ph') + '">«' + p1 + '»</span>';
+    });
+    var len = txt.length;
+    var holes = (txt.match(/«[^»]*»/g) || []).length;
+    meta.innerHTML = '<span>Символов: <b class="' + (len > 400 ? 'over' : '') + '">' + len + '</b> / 400</span>' +
+                     '<span>Заглушек: <b>' + holes + '</b></span>' +
+                     (item.n ? '<span style="color:var(--accent)">' + item.n + '</span>' : '');
+  }
+
+  document.querySelectorAll('#msgcat button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('#msgcat button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      curCat = b.dataset.cat; curTpl = 0;
+      renderTplList(); renderMsg();
+    });
+  });
+
+  document.querySelectorAll('#n_role .chip').forEach(function(c){
+    c.addEventListener('click', function(){
+      document.querySelectorAll('#n_role .chip').forEach(function(x){ x.classList.remove('on'); });
+      c.classList.add('on');
+      renderMsg();
+    });
+  });
+
+  ['n_court','n_case','n_date','n_to','n_day','n_hm'].forEach(function(id){
+    var e = document.getElementById(id);
+    if(!e) return;
+    e.addEventListener('input', renderMsg);
+    e.addEventListener('change', renderMsg);
+  });
+
+  document.getElementById('msgCopy').addEventListener('click', function(){
+    copyText(document.getElementById('msgOut').innerText, 'Текст скопирован');
+  });
+  document.getElementById('msgClear').addEventListener('click', function(){
+    ['n_case','n_date','n_to','n_day','n_hm'].forEach(function(id){ document.getElementById(id).value = ''; });
+    document.getElementById('n_court').selectedIndex = 0;
+    document.querySelectorAll('#n_role .chip').forEach(function(x, i){ x.classList.toggle('on', i === 0); });
+    renderMsg();
+    showToast('Поля очищены');
+  });
+
+  renderTplList();
+  renderMsg();
+})();
+</script>
+
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+const CARS = {
+  VIP:  { body:'limo',  color:0x0b0f16, trim:0xd4af37, W:2.10, L:6.40, H:1.62, accents:true },
+  CAT:  { body:'suv',   color:0x10151d, trim:0xe5484d, W:2.12, L:5.30, H:1.86 },
+  USMS: { body:'suv',   color:0x0f1622, trim:0x4d8dff, W:2.14, L:5.40, H:1.92 },
+  DSA:  { body:'sedan', color:0x111820, trim:0x3ecf7e, W:2.02, L:5.05, H:1.62 }
+};
+const COLORS = { VIP:CARS.VIP.trim, CAT:CARS.CAT.trim, USMS:CARS.USMS.trim, DSA:CARS.DSA.trim };
+const ROAD_SPEED = 17.0;
+
+const SCHEMES = {
+  3: {
+    title:'Классическая',
+    lines:[
+      '<span class="n">USMS</span> — впереди, маячки',
+      '<span class="n">VIP</span> — центр колонны',
+      '<span class="n">CAT</span> — замыкает'
+    ],
+    cars:[
+      { type:'USMS', x:0, z:-9.6, ry:0 },
+      { type:'VIP',  x:0, z:0,    ry:0 },
+      { type:'CAT',  x:0, z:9.4,  ry:0 }
+    ]
+  },
+  5: {
+    title:'Эскорт по флангам',
+    lines:[
+      '2 × <span class="n">USMS</span> — фланги спереди',
+      '<span class="n">VIP</span> — центр, чуть сзади',
+      '<span class="n">CAT</span> — за VIP',
+      '<span class="n">DSA</span> — замыкает'
+    ],
+    cars:[
+      { type:'USMS', x:-4.2, z:-10.6, ry:0 },
+      { type:'USMS', x:4.2,  z:-10.6, ry:0 },
+      { type:'VIP',  x:0,    z:-1.2,  ry:0 },
+      { type:'CAT',  x:0,    z:7.4,   ry:0 },
+      { type:'DSA',  x:0,    z:15.0,  ry:0 }
+    ]
+  },
+  7: {
+    title:'Полный кортеж',
+    lines:[
+      '2 × <span class="n">USMS</span> — фланги спереди',
+      '<span class="n">CAT</span> — центр перед VIP',
+      '<span class="n">VIP</span> — центр',
+      '2 × <span class="n">CAT</span> — фланги',
+      '<span class="n">DSA</span> — замыкает'
+    ],
+    cars:[
+      { type:'USMS', x:-4.3, z:-20.0, ry:0 },
+      { type:'USMS', x:4.3,  z:-20.0, ry:0 },
+      { type:'CAT',  x:0,    z:-11.6, ry:0 },
+      { type:'VIP',  x:0,    z:-2.2,  ry:0 },
+      { type:'CAT',  x:-4.3, z:6.4,   ry:0 },
+      { type:'CAT',  x:4.3,  z:6.4,   ry:0 },
+      { type:'DSA',  x:0,    z:14.4,  ry:0 }
+    ]
+  }
+};
+
+const container = document.getElementById('convoy3d');
+if(container){
+  try{ build(container); }
+  catch(err){
+    const fb = document.getElementById('convoyFallback');
+    if(fb) fb.style.display = 'grid';
+    console.error(err);
+  }
+}
+
+function build(container){
+  const W0 = () => container.clientWidth || 900;
+  const H0 = () => container.clientHeight || 560;
+
+  const renderer = new THREE.WebGLRenderer({ antialias:true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(W0(), H0());
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  container.insertBefore(renderer.domElement, container.firstChild);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0e141f);
+  scene.fog = new THREE.Fog(0x0e141f, 46, 96);
+
+  const camera = new THREE.PerspectiveCamera(38, W0() / H0(), 0.1, 400);
+
+  scene.add(new THREE.HemisphereLight(0x9fb6d8, 0x0b1119, 0.55));
+
+  const key = new THREE.DirectionalLight(0xcfe0ff, 1.5);
+  key.position.set(-18, 26, 14);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.camera.left = -36; key.shadow.camera.right = 36;
+  key.shadow.camera.top = 36;   key.shadow.camera.bottom = -36;
+  key.shadow.camera.near = 1;   key.shadow.camera.far = 95;
+  key.shadow.bias = -0.0006;
+  scene.add(key);
+
+  const rim = new THREE.DirectionalLight(0x5f8cff, 0.6);
+  rim.position.set(16, 10, -22);
+  scene.add(rim);
+
+  /* ── ДОРОГА ── */
+  const ROAD_W = 20;
+  const ROAD_LEN = 260;
+  const DASH_STEP = 6;
+
+  const roadGroup = new THREE.Group();
+  scene.add(roadGroup);
+
+  const asphalt = new THREE.Mesh(
+    new THREE.BoxGeometry(ROAD_W, 0.35, ROAD_LEN),
+    new THREE.MeshStandardMaterial({ color:0x3a4150, roughness:0.88, metalness:0.05 })
+  );
+  asphalt.position.y = -0.175;
+  asphalt.receiveShadow = true;
+  roadGroup.add(asphalt);
+
+  const groundMat = new THREE.MeshStandardMaterial({ color:0x1a2130, roughness:1 });
+  [-1,1].forEach(s=>{
+    const g = new THREE.Mesh(new THREE.BoxGeometry(70, 0.3, ROAD_LEN), groundMat);
+    g.position.set(s * (ROAD_W/2 + 35), -0.2, 0);
+    g.receiveShadow = true;
+    roadGroup.add(g);
+  });
+
+  const shoulderMat = new THREE.MeshBasicMaterial({ color:0xdfe6f0 });
+  [-1,1].forEach(s=>{
+    const l = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.02, ROAD_LEN), shoulderMat);
+    l.position.set(s * (ROAD_W/2 - 0.5), 0.005, 0);
+    roadGroup.add(l);
+  });
+
+  const moving = new THREE.Group();
+  roadGroup.add(moving);
+
+  const dashMat = new THREE.MeshBasicMaterial({ color:0xc9d3e2 });
+  const dashGeo = new THREE.BoxGeometry(0.16, 0.02, 2.4);
+  const DASH_X = [-6.7, -3.35, 3.35, 6.7];
+  const DASH_ROWS = Math.ceil(ROAD_LEN / DASH_STEP / 2) * 2 + 4;
+  for (let i = 0; i < DASH_ROWS; i++){
+    const z = -ROAD_LEN/2 + i * DASH_STEP;
+    for (const x of DASH_X){
+      const d = new THREE.Mesh(dashGeo, dashMat);
+      d.position.set(x, 0.005, z);
+      moving.add(d);
+    }
+  }
+
+  const poleMat = new THREE.MeshStandardMaterial({ color:0x6b7688, roughness:.6, metalness:.5 });
+  const lampGeo = new THREE.SphereGeometry(0.13, 10, 10);
+  const lampMat = new THREE.MeshStandardMaterial({ color:0xfff0c0, emissive:0xffe6a8, emissiveIntensity:1.6 });
+  const POLE_STEP = 26;
+  const poleCount = Math.ceil(ROAD_LEN / POLE_STEP);
+  for (let i = 0; i < poleCount; i++){
+    const z = -ROAD_LEN/2 + i * POLE_STEP;
+    [-1,1].forEach(s=>{
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.09,4.6,8), poleMat);
+      p.position.set(s * (ROAD_W/2 + 1.6), 2.3, z);
+      moving.add(p);
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(1.1,0.08,0.08), poleMat);
+      arm.position.set(s * (ROAD_W/2 + 1.15), 4.55, z);
+      moving.add(arm);
+      const lamp = new THREE.Mesh(lampGeo, lampMat);
+      lamp.position.set(s * (ROAD_W/2 + 0.7), 4.42, z);
+      moving.add(lamp);
+    });
+  }
+
+  /* ── ЛЕЙБЛ ── */
+  function roundRect(ctx,x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.arcTo(x+w,y,x+w,y+h,r);
+    ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r);
+    ctx.arcTo(x,y,x+w,y,r);
+    ctx.closePath();
+  }
+
+  function makeLabel(text, colorHex){
+    const c = document.createElement('canvas');
+    const ctx = c.getContext('2d');
+    const dpr = 2;
+    const W = 512, H = 168;
+    c.width = W*dpr; c.height = H*dpr;
+    ctx.scale(dpr,dpr);
+
+    const hex = '#' + colorHex.toString(16).padStart(6,'0');
+
+    ctx.fillStyle = 'rgba(10,15,24,0.94)';
+    roundRect(ctx, 4, 40, W-8, 88, 6);
+    ctx.fill();
+
+    ctx.fillStyle = hex;
+    ctx.fillRect(4, 40, W-8, 9);
+
+    ctx.font = '700 54px -apple-system, Segoe UI, Roboto, Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(text, W/2, 92);
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+
+    const mat = new THREE.SpriteMaterial({ map:tex, transparent:true, depthTest:false });
+    const s = new THREE.Sprite(mat);
+    s.scale.set(3.1, 1.02, 1);
+    s.renderOrder = 999;
+    return s;
+  }
+
+  /* ── МАШИНА ── */
+  function makeCar(type){
+    const cfg = CARS[type] || CARS.CAT;
+    const W = cfg.W, L = cfg.L, H = cfg.H;
+    const bodyKind = cfg.body;
+
+    const g = new THREE.Group();
+
+    const bodyMat = new THREE.MeshStandardMaterial({ color: cfg.color, roughness:0.28, metalness:0.78 });
+    const glassMat = new THREE.MeshStandardMaterial({ color:0x0a1220, roughness:0.06, metalness:0.65, transparent:true, opacity:0.88 });
+    const tireMat  = new THREE.MeshStandardMaterial({ color:0x0a0b0e, roughness:0.95 });
+    const hubMat   = new THREE.MeshStandardMaterial({ color:0x9aa5b5, roughness:0.3, metalness:0.95 });
+    const chromeMat= new THREE.MeshStandardMaterial({ color:0xd9e0ea, roughness:0.15, metalness:1 });
+    const headMat  = new THREE.MeshStandardMaterial({ color:0xffffff, emissive:0xfff4d0, emissiveIntensity:1.5 });
+    const tailMat  = new THREE.MeshStandardMaterial({ color:0xff2222, emissive:0xff1a1a, emissiveIntensity:1.3 });
+
+    const wheelR = bodyKind === 'suv' ? 0.48 : 0.42;
+    const clearance = wheelR * 0.62;
+    const sillY = clearance + 0.30;
+
+    const cabLen = bodyKind === 'limo' ? L * 0.52 : bodyKind === 'sedan' ? L * 0.40 : L * 0.44;
+    const hoodLen = bodyKind === 'limo' ? L * 0.24 : bodyKind === 'sedan' ? L * 0.30 : L * 0.28;
+    const trunkLen = L - cabLen - hoodLen;
+    const bodyH = (bodyKind === 'suv' ? 0.86 : 0.72);
+    const cabH = Math.max(0.42, H - sillY - bodyH);
+
+    const lower = new THREE.Mesh(new THREE.BoxGeometry(W, bodyH, L), bodyMat);
+    lower.position.set(0, sillY + bodyH/2, 0);
+    lower.castShadow = true; lower.receiveShadow = true;
+    g.add(lower);
+
+    const belt = new THREE.Mesh(new THREE.BoxGeometry(W + 0.02, 0.06, L * 0.92), chromeMat);
+    belt.position.set(0, sillY + bodyH * 0.86, 0);
+    g.add(belt);
+
+    const hood = new THREE.Mesh(new THREE.BoxGeometry(W * 0.96, 0.26, hoodLen), bodyMat);
+    hood.position.set(0, sillY + bodyH + 0.06, -L/2 + hoodLen/2 + 0.05);
+    hood.castShadow = true;
+    g.add(hood);
+
+    const trunk = new THREE.Mesh(new THREE.BoxGeometry(W * 0.96, 0.28, trunkLen), bodyMat);
+    trunk.position.set(0, sillY + bodyH + 0.07, L/2 - trunkLen/2 - 0.05);
+    trunk.castShadow = true;
+    g.add(trunk);
+
+    const cabBaseY = sillY + bodyH + 0.18;
+    const cabCenterZ = -L/2 + hoodLen + cabLen/2;
+
+    const cabin = new THREE.Mesh(new THREE.BoxGeometry(W * 0.90, cabH, cabLen), glassMat);
+    cabin.position.set(0, cabBaseY + cabH/2, cabCenterZ);
+    cabin.castShadow = true;
+    g.add(cabin);
+
+    [-1,1].forEach(s=>{
+      [-1,1].forEach(zs=>{
+        const p = new THREE.Mesh(new THREE.BoxGeometry(0.08, cabH, 0.08), bodyMat);
+        p.position.set(s * W * 0.44, cabBaseY + cabH/2, cabCenterZ + zs * cabLen * 0.47);
+        g.add(p);
+      });
+    });
+
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(W * 0.92, 0.10, cabLen * 0.96), bodyMat);
+    roof.position.set(0, cabBaseY + cabH + 0.05, cabCenterZ);
+    roof.castShadow = true;
+    g.add(roof);
+
+    const wheelGeo = new THREE.CylinderGeometry(wheelR, wheelR, 0.32, 24);
+    const hubGeo   = new THREE.CylinderGeometry(wheelR * 0.48, wheelR * 0.48, 0.34, 16);
+    const axleZ = bodyKind === 'limo'
+      ? [-L/2 + 1.25, L/2 - 1.35]
+      : [-L/2 + 1.15, L/2 - 1.15];
+    [-1,1].forEach(xs=>{
+      axleZ.forEach(z=>{
+        const w = new THREE.Mesh(wheelGeo, tireMat);
+        w.rotation.z = Math.PI/2;
+        w.position.set(xs * (W/2 - 0.06), wheelR, z);
+        w.castShadow = true;
+        g.add(w);
+        const h = new THREE.Mesh(hubGeo, hubMat);
+        h.rotation.z = Math.PI/2;
+        h.position.set(xs * (W/2 - 0.06), wheelR, z);
+        g.add(h);
+      });
+    });
+
+    [-1,1].forEach(s=>{
+      const l = new THREE.Mesh(new THREE.BoxGeometry(W * 0.26, 0.14, 0.08), headMat);
+      l.position.set(s * W * 0.30, sillY + bodyH * 0.72, -L/2 - 0.01);
+      g.add(l);
+      const t = new THREE.Mesh(new THREE.BoxGeometry(W * 0.24, 0.12, 0.08), tailMat);
+      t.position.set(s * W * 0.32, sillY + bodyH * 0.76, L/2 + 0.01);
+      g.add(t);
+    });
+
+    const grille = new THREE.Mesh(new THREE.BoxGeometry(W * 0.44, 0.20, 0.06), chromeMat);
+    grille.position.set(0, sillY + bodyH * 0.62, -L/2 - 0.02);
+    g.add(grille);
+
+    const beacons = [];
+    let beaconMat = null;
+    if (type !== 'VIP') {
+      beaconMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff, emissive: COLORS[type], emissiveIntensity: 2.4
+      });
+      const bx = type === 'USMS' ? [-W*0.24, W*0.24] : [0];
+      bx.forEach(x=>{
+        const b = new THREE.Mesh(new THREE.BoxGeometry(W*0.17, 0.10, W*0.22), beaconMat);
+        b.position.set(x, cabBaseY + cabH + 0.13, cabCenterZ);
+        g.add(b);
+        beacons.push(b);
+      });
+    }
+
+    if (cfg.accents) {
+      [-1,1].forEach(s=>{
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.62,6), chromeMat);
+        pole.position.set(s * W * 0.32, cabBaseY + cabH + 0.38, -L/2 + hoodLen*0.55);
+        g.add(pole);
+        const flag = new THREE.Mesh(
+          new THREE.BoxGeometry(0.34, 0.20, 0.01),
+          new THREE.MeshStandardMaterial({ color: cfg.trim, emissive: cfg.trim, emissiveIntensity:0.25 })
+        );
+        flag.position.set(s * W * 0.32 + 0.18, cabBaseY + cabH + 0.55, -L/2 + hoodLen*0.55);
+        g.add(flag);
+      });
+    }
+
+    const shadow = new THREE.Mesh(
+      new THREE.PlaneGeometry(W * 1.18, L * 1.05),
+      new THREE.MeshBasicMaterial({ color:0x000000, transparent:true, opacity:0.30, depthWrite:false })
+    );
+    shadow.rotation.x = -Math.PI/2;
+    shadow.position.y = 0.012;
+    g.add(shadow);
+
+    const zone = new THREE.Mesh(
+      new THREE.PlaneGeometry(W + 1.6, L + 1.1),
+      new THREE.MeshBasicMaterial({ color: COLORS[type], transparent:true, opacity:0.10, depthWrite:false })
+    );
+    zone.rotation.x = -Math.PI/2;
+    zone.position.y = 0.02;
+    g.add(zone);
+
+    const edge = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.PlaneGeometry(W + 1.6, L + 1.1)),
+      new THREE.LineBasicMaterial({ color: COLORS[type], transparent:true, opacity:0.65 })
+    );
+    edge.rotation.x = -Math.PI/2;
+    edge.position.y = 0.026;
+    g.add(edge);
+
+    const label = makeLabel(type, COLORS[type]);
+    label.position.set(0, H + 1.15, 0);
+    g.add(label);
+
+    g.userData = { beacons, beaconMat, color: COLORS[type], W, L, H };
+    return g;
+  }
+
+  /* ── РАССТАНОВКА БЕЗ НАЛОЖЕНИЙ ── */
+  function rectsOverlap(a, b, pad){
+    pad = pad || 0.35;
+    return Math.abs(a.x - b.x) < (a.hw + b.hw + pad) &&
+           Math.abs(a.z - b.z) < (a.hd + b.hd + pad);
+  }
+  function resolveLayout(cars){
+    const placed = [];
+    const sorted = [...cars].sort((p,q)=> p.z - q.z);
+    for (const c of sorted){
+      const cfg = CARS[c.type] || CARS.CAT;
+      const box = { x:c.x, z:c.z, hw: cfg.W/2, hd: cfg.L/2 };
+      let guard = 0;
+      while (placed.some(p => rectsOverlap(box, p)) && guard < 60){
+        box.z += 1.2;
+        guard++;
+      }
+      c.z = box.z;
+      placed.push(box);
+    }
+    return cars;
+  }
+
+  const convoyGroup = new THREE.Group();
+  scene.add(convoyGroup);
+  let currentCars = [];
+
+  function buildScheme(n, animate){
+    [...convoyGroup.children].forEach(o=>{
+      convoyGroup.remove(o);
+      o.traverse(o2=>{
+        if (o2.isSprite && o2.material.map) o2.material.map.dispose();
+      });
+    });
+    currentCars = [];
+
+    const scheme = SCHEMES[n] || SCHEMES[5];
+    resolveLayout(scheme.cars);
+
+    scheme.cars.forEach((c, i)=>{
+      const car = makeCar(c.type);
+      car.position.set(c.x, 0, c.z);
+      car.rotation.y = c.ry;
+      car.userData.delay = i * 0.07;
+      convoyGroup.add(car);
+      currentCars.push(car);
+      if (animate) {
+        car.position.y = -1.4;
+        car.scale.setScalar(0.85);
+        car.userData.t = 0;
+      }
+    });
+
+    const schemaEl = document.getElementById('schema');
+    if(schemaEl) schemaEl.innerHTML = scheme.lines.map(l=>'· ' + l).join('<br>');
+    const statEl = document.getElementById('statNum');
+    if(statEl) statEl.textContent = n;
+    document.querySelectorAll('#tabs .tab, #tabs .c3d-tab[data-n]').forEach(t=>{
+      t.classList.toggle('active', +t.dataset.n === n);
+    });
+  }
+
+  /* ── КАМЕРА ── */
+  let camAngle = -0.78;
+  let camHeight = 15.5;
+  let camDist = 32;
+  let dragging = false, lastX = 0, lastY = 0;
+  let autoRotate = false;
+
+  function updateCamera(){
+    const cx = Math.sin(camAngle) * camDist;
+    const cz = Math.cos(camAngle) * camDist;
+    camera.position.x += (cx - camera.position.x) * 0.07;
+    camera.position.y += (camHeight - camera.position.y) * 0.07;
+    camera.position.z += (cz - camera.position.z) * 0.07;
+    camera.lookAt(0, 0.6, 0);
+  }
+
+  const el = renderer.domElement;
+  el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', e=>{
+    dragging = true; lastX = e.clientX; lastY = e.clientY; autoRotate = false;
+    const r = document.getElementById('rotate');
+    if(r) r.textContent = 'Вращать камеру →';
+  });
+  window.addEventListener('pointerup', ()=>{ dragging = false; });
+  window.addEventListener('pointermove', e=>{
+    if(!dragging) return;
+    camAngle -= (e.clientX - lastX) * 0.006;
+    camHeight = THREE.MathUtils.clamp(camHeight - (e.clientY - lastY) * 0.12, 6, 38);
+    lastX = e.clientX; lastY = e.clientY;
+  });
+
+  const rotateBtn = document.getElementById('rotate');
+  if(rotateBtn) rotateBtn.addEventListener('click', ()=>{
+    autoRotate = !autoRotate;
+    rotateBtn.textContent = autoRotate ? 'Остановить' : 'Вращать камеру →';
+  });
+
+  const tabsEl = document.getElementById('tabs');
+  if(tabsEl) tabsEl.addEventListener('click', e=>{
+    const btn = e.target.closest('[data-n]');
+    if(!btn) return;
+    const n = +btn.dataset.n;
+    if (!SCHEMES[n]) return;
+    camDist = n === 7 ? 36 : n === 5 ? 32 : 28;
+    buildScheme(n, true);
+  });
+
+  /* ── АНИМАЦИЯ ── */
+  const clock = new THREE.Clock();
+
+  function animate(){
+    requestAnimationFrame(animate);
+    const dt = Math.min(clock.getDelta(), 0.05);
+    const t = clock.elapsedTime;
+
+    moving.position.z = (moving.position.z + ROAD_SPEED * dt) % DASH_STEP;
+
+    currentCars.forEach(car=>{
+      if (car.userData.t === undefined) return;
+      if (car.userData.t < 1) {
+        car.userData.t = Math.min(1, car.userData.t + 0.03);
+        const p = car.userData.t;
+        const ease = 1 - Math.pow(1 - p, 3);
+        car.position.y = -1.4 * (1 - ease);
+        car.scale.setScalar(0.85 + 0.15 * ease);
+        if (p >= 1) {
+          car.position.y = 0;
+          car.scale.setScalar(1);
+          delete car.userData.t;
+        }
+      }
+    });
+
+    currentCars.forEach((car, i)=>{
+      const m = car.userData.beaconMat;
+      if (!m) return;
+      const phase = (t * 2.4 + i * 0.55) % 1;
+      m.emissiveIntensity = 0.7 + Math.pow(Math.abs(Math.sin(phase * Math.PI)), 6) * 4.2;
+    });
+
+    if (autoRotate) camAngle += 0.0035;
+
+    updateCamera();
+    renderer.render(scene, camera);
+  }
+
+  function resize(){
+    const w = W0(), h = H0();
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  }
+  window.addEventListener('resize', resize);
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(resize).observe(container);
+  }
+
+  camera.position.set(Math.sin(camAngle)*camDist, camHeight, Math.cos(camAngle)*camDist);
+  buildScheme(5, true);
+  animate();
+}
+</script>
+</body>
+</html>
