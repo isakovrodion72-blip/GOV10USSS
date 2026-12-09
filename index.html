@@ -428,6 +428,42 @@
  .usss-emp__actions span{font-size:12px;opacity:.6}
  @media (max-width:640px){.usss-emp{padding:16px;margin-bottom:20px}}
  @media print{.no-print{display:none!important}}	
+ /* ===== 07 · участники дела ===== */
+.pt-card{margin-top:18px;padding:18px;border:1px solid var(--line,#2a2f3a);border-radius:14px;background:var(--panel,#12161d)}
+.pt-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.pt-head h3{margin:0;font-size:18px;letter-spacing:.02em}
+.pt-count{font-size:12px;opacity:.65;white-space:nowrap}
+.pt-hint{margin:0 0 14px;font-size:13px;line-height:1.5;opacity:.7}
+.pt-hint code{padding:1px 5px;border-radius:4px;background:rgba(255,255,255,.07)}
+.pt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.pt-grid label{display:flex;flex-direction:column;gap:6px;font-size:12px;opacity:.8}
+.pt-grid input,.pt-grid select,.pt-bulk textarea{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid var(--line,#2a2f3a);border-radius:9px;background:var(--field,#0d1117);color:inherit;font:inherit;font-size:14px}
+.pt-grid input:focus,.pt-grid select:focus,.pt-bulk textarea:focus{outline:none;border-color:var(--gold,#c9a227)}
+.pt-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pt-btn{padding:9px 14px;border:1px solid var(--line,#2a2f3a);border-radius:9px;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer;transition:border-color .15s,background .15s}
+.pt-btn:hover{border-color:var(--gold,#c9a227)}
+.pt-btn--main{background:var(--gold,#c9a227);border-color:var(--gold,#c9a227);color:#101318;font-weight:600}
+.pt-btn--danger:hover{border-color:#c0392b;color:#e06c60}
+.pt-bulk{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line,#2a2f3a)}
+.pt-bulk summary{cursor:pointer;font-size:13px;opacity:.85}
+.pt-list{margin-top:16px;display:grid;gap:14px}
+.pt-empty{margin:0;font-size:13px;opacity:.55}
+.pt-group{border:1px solid var(--line,#2a2f3a);border-radius:12px;overflow:hidden}
+.pt-group__head{display:flex;justify-content:space-between;padding:9px 12px;background:rgba(255,255,255,.04);font-size:13px}
+.pt-group__title{font-weight:600}
+.pt-group__num{opacity:.6}
+.pt-rows{list-style:none;margin:0;padding:0}
+.pt-row{display:grid;grid-template-columns:1.4fr 1fr 1fr 28px;gap:8px;align-items:center;padding:9px 12px;border-top:1px solid var(--line,#2a2f3a);font-size:14px}
+.pt-row__phone,.pt-row__role{opacity:.75}
+.pt-row__del{justify-self:end;width:24px;height:24px;line-height:1;border:0;border-radius:6px;background:transparent;color:inherit;opacity:.4;cursor:pointer;font-size:16px}
+.pt-row__del:hover{opacity:1;background:rgba(192,57,43,.18);color:#e06c60}
+.pt-invalid{border-color:#c0392b !important}
+@media (max-width:560px){
+  .pt-row{grid-template-columns:1fr 24px;row-gap:2px}
+  .pt-row__del{grid-column:2;grid-row:1;align-self:start}
+  .pt-row__phone,.pt-row__role{grid-column:1;font-size:12px}
+}
+
   </style>
 
   <div class="um-top">
@@ -1114,6 +1150,62 @@
   <p class="lead" style="margin-top:14px;font-size:12.5px"><b style="color:var(--accent)">Не путайте:</b> Окружной суд — с Верховным: в каждом документе указано, от какого суда идут решения. Кавычки-заглушки убираем и вписываем нужные данные. Уведомлять только ответчика (о поданном иске).</p>
 </section>
 
+<!-- ===== 07 · УЧАСТНИКИ ДЕЛА ===== -->
+<div class="pt-card" id="pt-module">
+  <div class="pt-head">
+    <h3>Участники дела</h3>
+    <span class="pt-count" id="pt-count">0 записей</span>
+  </div>
+
+  <p class="pt-hint">
+    Одному человеку — одна строка. Участники собираются в группы по номеру дела.
+    Номер дела можно не писать — подставится из «Данных дела».
+  </p>
+
+  <div class="pt-grid">
+    <label>Ник
+      <input id="pt-nick" type="text" placeholder="John Doe" autocomplete="off">
+    </label>
+    <label>Номер телефона
+      <input id="pt-phone" type="tel" placeholder="123-456" inputmode="numeric" autocomplete="off">
+    </label>
+    <label>Номер иска / дела
+      <input id="pt-case" type="text" placeholder="например 45" autocomplete="off">
+    </label>
+    <label>Кто в деле
+      <select id="pt-role">
+        <option value="">— выберите —</option>
+        <option>Истец</option>
+        <option>Ответчик</option>
+        <option>Подозреваемый</option>
+        <option>Свидетель</option>
+        <option>Прокурор</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="pt-actions">
+    <button type="button" class="pt-btn pt-btn--main" id="pt-add">Добавить в список</button>
+    <button type="button" class="pt-btn" id="pt-copy">Копировать список</button>
+    <button type="button" class="pt-btn pt-btn--danger" id="pt-clear">Очистить список</button>
+  </div>
+
+  <details class="pt-bulk">
+    <summary>Добавить сразу несколько строк</summary>
+    <p class="pt-hint">
+      По одному человеку в строке: <code>ник | телефон | номер дела | роль</code>.
+      Роль можно не указывать, без номера дела подставится номер из поля выше.
+    </p>
+    <textarea id="pt-bulk-text" rows="5" placeholder="John Doe | 123-456 | 45 | Истец"></textarea>
+    <div class="pt-actions">
+      <button type="button" class="pt-btn" id="pt-bulk-add">Добавить все строки</button>
+    </div>
+  </details>
+
+  <div class="pt-list" id="pt-list"></div>
+</div>
+
+
 <section id="s08">
   <div class="sec-head">
     <div class="sec-num">08</div>
@@ -1141,17 +1233,18 @@
   <h3 style="font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:700;margin-bottom:14px">Нормативная база · нажмите на карточку, чтобы открыть документ</h3>
 
   <div class="grid g3">
-    <a class="law" href="https://forum.majestic-rp.ru/threads/ugolovnyi-kodeks-shtata-san-andreas.2545153/" target="_blank" rel="noopener noreferrer"><i>01</i><div><strong>Уголовный кодекс</strong><span>Квалификация деяний, статьи, наказания.</span><em>Открыть</em></div></a>
-    <a class="law" href="https://forum.majestic-rp.ru/threads/protsessual-nyi-kodeks-shtata-san-andreas.2297980/" target="_blank" rel="noopener noreferrer"><i>02</i><div><strong>Процессуальный кодекс</strong><span>Задержание, обыск (ст. 17 ПК), передача процессуальных действий.</span><em>Открыть</em></div></a>
-    <a class="law" href="https://forum.majestic-rp.ru/threads/eticheskii-kodeks-shtata-san-andreas.1595991/" target="_blank" rel="noopener noreferrer"><i>03</i><div><strong>Этический кодекс</strong><span>Поведение сотрудников, деловой стиль общения, недопущение конфликтов.</span><em>Открыть</em></div></a>
-    <a class="law" href="https://docs.google.com/spreadsheets/d/1stAYfYFKxYv0s23jKCXZDfMYcxnsCSYefubI_ZrvNac/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer"><i>04</i><div><strong>Памятка по госке процессуалке, АК, ДК, УК</strong><span>Памятка Для новичка в ГОС.ФРАКЦИИ.</span><em>Открыть</em></div></a>
-    <a class="law" href="https://forum.majestic-rp.ru/threads/konstitutsiya-shtata-san-andreas.1700887/" target="_blank" rel="noopener noreferrer"><i>05</i><div><strong>Конституция штата San Andreas</strong><span>Права и свободы, пределы ограничения прав.</span><em>Открыть</em></div></a>
-    <a class="law" href="https://forum.majestic-rp.ru/threads/pravila-gosudarstvennykh-organizatsii.8672/" target="_blank" rel="noopener noreferrer"><i>06</i><div><strong>Правила государственных организаций</strong><span>ПГО 1.24 (затягивание), ПГО 4.3 (передача процессуальных), ПГО 8.4 (боди-камера).</span><em>Открыть</em></div></a>
-    <a class="law" href="https://wiki.majestic-rp.ru/ru/clothes/male?sortBy=isStateAllowed&sortValue=-1 target="_blank" rel="noopener noreferrer"><i>07</i><div><strong>Список одобренной одежды Majestic WIKI</strong><span>Дресс-код и внешний вид агента USSS.</span><em>Открыть</em></div></a>
-    <a class="law" href="https://forum.majestic-rp.ru/threads/zakon-o-statuse-sekretnoi-sluzhby-i-marshalov-shtata-san-andreas.1831039/" target="_blank" rel="noopener noreferrer"><i>08</i><div><strong>Закон «О деятельности Секретной службы»</strong><span>Гл. III, IV, V, VI: полномочия, применение силы, правовая защита агента.</span><em>Открыть</em></div></a>
-    <a class="law" href="https://forum.majestic-rp.ru/threads/zakon-o-statuse-sekretnoi-sluzhby-i-marshalov-shtata-san-andreas.1831039/" target="_blank" rel="noopener noreferrer"><i>09</i><div><strong>Закон «О статусе Секретной службы и Маршалов штата San Andreas»</strong><span>Статус сотрудников и их правовое положение.</span><em>Открыть</em></div></a>
-    <a class="law" href="https://forum.majestic-rp.ru/threads/zakon-o-zakrytykh-i-okhranyayemykh-territoriyakh-shtata-san-andreas.3615054/" target="_blank" rel="noopener noreferrer"><i>10</i><div><strong>Закон «О закрытых и охраняемых территориях»</strong><span>Ст. 2 гл. II — допуск на ЗОТ: 2 сотрудника, 6 метров.</span><em>Открыть</em></div></a>
-    <a class="law" href="https://forum.majestic-rp.ru/threads/zakon-o-regulirovanii-oborota-oruzhiya-boyepripasov-i-spetssredstv-v-shtate-san-andreas.3340240/" target="_blank" rel="noopener noreferrer"><i>11</i><div><strong>Закон «О регулировании оборота оружия, боеприпасов и спецсредств в штате Сан-Андреас»</strong><span>Лицензии, ношение и пронос оружия.</span><em>Открыть</em></div></a>
+    <a class="law" href="https://img.hugoinc.family/" target="_blank" rel="noopener noreferrer"><i>01</i><div><strong>HUGO INC</strong><span>Загрузка изображений - Просто. Быстро. Красиво.</span><em>Открыть</em></div></a>
+    <a class="law" href="https://forum.majestic-rp.ru/threads/ugolovnyi-kodeks-shtata-san-andreas.2545153/" target="_blank" rel="noopener noreferrer"><i>02</i><div><strong>Уголовный кодекс</strong><span>Квалификация деяний, статьи, наказания.</span><em>Открыть</em></div></a>
+    <a class="law" href="https://forum.majestic-rp.ru/threads/protsessual-nyi-kodeks-shtata-san-andreas.2297980/" target="_blank" rel="noopener noreferrer"><i>03</i><div><strong>Процессуальный кодекс</strong><span>Задержание, обыск (ст. 17 ПК), передача процессуальных действий.</span><em>Открыть</em></div></a>
+    <a class="law" href="https://forum.majestic-rp.ru/threads/eticheskii-kodeks-shtata-san-andreas.1595991/" target="_blank" rel="noopener noreferrer"><i>04</i><div><strong>Этический кодекс</strong><span>Поведение сотрудников, деловой стиль общения, недопущение конфликтов.</span><em>Открыть</em></div></a>
+    <a class="law" href="https://docs.google.com/spreadsheets/d/1stAYfYFKxYv0s23jKCXZDfMYcxnsCSYefubI_ZrvNac/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer"><i>05</i><div><strong>Памятка по госке процессуалке, АК, ДК, УК</strong><span>Памятка Для новичка в ГОС.ФРАКЦИИ.</span><em>Открыть</em></div></a>
+    <a class="law" href="https://forum.majestic-rp.ru/threads/konstitutsiya-shtata-san-andreas.1700887/" target="_blank" rel="noopener noreferrer"><i>06</i><div><strong>Конституция штата San Andreas</strong><span>Права и свободы, пределы ограничения прав.</span><em>Открыть</em></div></a>
+    <a class="law" href="https://forum.majestic-rp.ru/threads/pravila-gosudarstvennykh-organizatsii.8672/" target="_blank" rel="noopener noreferrer"><i>07</i><div><strong>Правила государственных организаций</strong><span>ПГО 1.24 (затягивание), ПГО 4.3 (передача процессуальных), ПГО 8.4 (боди-камера).</span><em>Открыть</em></div></a>
+    <a class="law" href="https://wiki.majestic-rp.ru/ru/clothes/male?sortBy=isStateAllowed&sortValue=-1 target="_blank" rel="noopener noreferrer"><i>08</i><div><strong>Список одобренной одежды Majestic WIKI</strong><span>Дресс-код и внешний вид агента USSS.</span><em>Открыть</em></div></a>
+    <a class="law" href="https://forum.majestic-rp.ru/threads/zakon-o-statuse-sekretnoi-sluzhby-i-marshalov-shtata-san-andreas.1831039/" target="_blank" rel="noopener noreferrer"><i>09</i><div><strong>Закон «О деятельности Секретной службы»</strong><span>Гл. III, IV, V, VI: полномочия, применение силы, правовая защита агента.</span><em>Открыть</em></div></a>
+    <a class="law" href="https://forum.majestic-rp.ru/threads/zakon-o-statuse-sekretnoi-sluzhby-i-marshalov-shtata-san-andreas.1831039/" target="_blank" rel="noopener noreferrer"><i>10</i><div><strong>Закон «О статусе Секретной службы и Маршалов штата San Andreas»</strong><span>Статус сотрудников и их правовое положение.</span><em>Открыть</em></div></a>
+    <a class="law" href="https://forum.majestic-rp.ru/threads/zakon-o-zakrytykh-i-okhranyayemykh-territoriyakh-shtata-san-andreas.3615054/" target="_blank" rel="noopener noreferrer"><i>11</i><div><strong>Закон «О закрытых и охраняемых территориях»</strong><span>Ст. 2 гл. II — допуск на ЗОТ: 2 сотрудника, 6 метров.</span><em>Открыть</em></div></a>
+    <a class="law" href="https://forum.majestic-rp.ru/threads/zakon-o-regulirovanii-oborota-oruzhiya-boyepripasov-i-spetssredstv-v-shtate-san-andreas.3340240/" target="_blank" rel="noopener noreferrer"><i>12</i><div><strong>Закон «О регулировании оборота оружия, боеприпасов и спецсредств в штате Сан-Андреас»</strong><span>Лицензии, ношение и пронос оружия.</span><em>Открыть</em></div></a>
   </div>
 
   <p class="law-hint">Ссылки ведут на официальные ресурсы штата: документы могут обновляться — сверяйте редакцию перед применением.</p>
@@ -1221,7 +1314,7 @@
   </div>
 
   <div class="card msgcard">
-    <h3>День открытых дверей (День открытых дверей)</h3>
+    <h3>День открытых дверей (День Блата)</h3>
     <div class="codebox">
       <button class="copy" data-copy="tplBlat">Копировать</button>
       <pre id="tplBlat">/gnews Уважаемые жители штата, в данный момент проходит день открытых дверей в мэрии. Только сегодня вы можете вступить к нам не проходя стажировку, получив высокие ранги в такие отделы как: Секретная служба (USSS), Офис Генерального прокурора и Адвокатура, а также в Секретариат и Министерство Культуры. Требования: проживание в штате от 2 лет, действующая медицинская карта и водительские права категории Drive:D. Мы предлагаем высокий доход, премии, дружный коллектив, мероприятия и карьерный рост. С уважением, Должность Имя Фамилия!</pre>
@@ -2312,5 +2405,256 @@ function build(container){
   }
 })();
 </script>
+<script>
+/* 07 · Участники дела */
+(function () {
+  'use strict';
+
+  const KEY = 'usss.participants.v1';
+  const LEGACY_KEYS = [];        // ← ключи старого файла, см. шаг 6
+  const ROLE_ORDER = ['Истец', 'Ответчик', 'Подозреваемый', 'Свидетель', 'Прокурор'];
+
+  const $ = (id) => document.getElementById(id);
+  const els = {
+    nick: $('pt-nick'), phone: $('pt-phone'), caseNo: $('pt-case'), role: $('pt-role'),
+    add: $('pt-add'), copy: $('pt-copy'), clear: $('pt-clear'),
+    bulkAdd: $('pt-bulk-add'), bulkText: $('pt-bulk-text'),
+    list: $('pt-list'), count: $('pt-count')
+  };
+  if (!els.list) return;
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
+  const normCase = (v) => String(v || '').replace(/^\s*(дело|иск|№)\s*/i, '').trim();
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const maskPhone = (v) => {
+    const d = String(v).replace(/\D/g, '').slice(0, 6);
+    return d.length > 3 ? d.slice(0, 3) + '-' + d.slice(3) : d;
+  };
+  const plural = (n, f) => {
+    const a = Math.abs(n) % 100, b = a % 10;
+    if (a > 10 && a < 20) return f[2];
+    if (b > 1 && b < 5) return f[1];
+    return b === 1 ? f[0] : f[2];
+  };
+  const roleRank = (r) => { const i = ROLE_ORDER.indexOf(r); return i === -1 ? 99 : i; };
+
+  let items = [];
+
+  function normalize(r) {
+    return {
+      id: r.id || uid(),
+      nick: String(r.nick || r.name || r.nik || '').trim(),
+      phone: maskPhone(r.phone || r.tel || r.telephone || ''),
+      caseNo: normCase(r.caseNo || r.case || r.claim || ''),
+      role: String(r.role || r.who || '').trim(),
+      ts: r.ts || Date.now()
+    };
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(items)); }
+    catch (e) { console.warn('participants: save failed', e); }
+  }
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) return (JSON.parse(raw) || []).map(normalize);
+
+      for (const k of LEGACY_KEYS) {
+        const old = localStorage.getItem(k);
+        if (!old) continue;
+        const data = JSON.parse(old);
+        if (!Array.isArray(data) || !data.length) continue;
+        items = data.map(normalize);
+        save();
+        return items;
+      }
+    } catch (e) { console.warn('participants: load failed', e); }
+    return [];
+  }
+
+  function pageCase() {
+    const el = document.querySelector('[data-case-no]') || $('case-no') || $('caseNo');
+    return el ? normCase(el.value) : '';
+  }
+
+  function flash(el, text) {
+    if (!el) return;
+    const old = el.textContent;
+    el.textContent = text;
+    setTimeout(() => { el.textContent = old; }, 1200);
+  }
+
+  function render() {
+    els.count.textContent = items.length + ' ' + plural(items.length, ['запись', 'записи', 'записей']);
+
+    if (!items.length) {
+      els.list.innerHTML = '<p class="pt-empty">Пока никого нет. Добавьте первого участника.</p>';
+      return;
+    }
+
+    const groups = new Map();
+    items.forEach((it) => {
+      const key = it.caseNo || 'без номера';
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(it);
+    });
+
+    const keys = [...groups.keys()].sort((a, b) => a.localeCompare(b, 'ru', { numeric: true }));
+
+    els.list.innerHTML = keys.map((caseNo) => {
+      const rows = groups.get(caseNo)
+        .slice()
+        .sort((a, b) => roleRank(a.role) - roleRank(b.role) || a.nick.localeCompare(b.nick, 'ru'));
+
+      return `
+        <section class="pt-group">
+          <header class="pt-group__head">
+            <span class="pt-group__title">Дело ${esc(caseNo)}</span>
+            <span class="pt-group__num">${rows.length}</span>
+          </header>
+          <ul class="pt-rows">
+            ${rows.map((it) => `
+              <li class="pt-row">
+                <span class="pt-row__nick">${esc(it.nick)}</span>
+                <span class="pt-row__phone">${esc(it.phone || '—')}</span>
+                <span class="pt-row__role">${esc(it.role || '—')}</span>
+                <button type="button" class="pt-row__del" data-del="${it.id}" title="Удалить">×</button>
+              </li>`).join('')}
+          </ul>
+        </section>`;
+    }).join('');
+  }
+
+  function addItem() {
+    const nick = els.nick.value.trim();
+    if (!nick) {
+      els.nick.classList.add('pt-invalid');
+      els.nick.focus();
+      setTimeout(() => els.nick.classList.remove('pt-invalid'), 900);
+      return;
+    }
+
+    const caseNo = normCase(els.caseNo.value) || pageCase();
+    const item = normalize({ nick, phone: els.phone.value, caseNo, role: els.role.value });
+    const dup = items.some((i) => i.nick.toLowerCase() === item.nick.toLowerCase() && i.caseNo === item.caseNo);
+    if (dup) {
+      flash(els.add, 'Уже есть в этом деле');
+      return;
+    }
+
+    items.push(item);
+    save(); render();
+
+    els.nick.value = '';
+    els.phone.value = '';
+    els.nick.focus();
+  }
+
+  function addBulk() {
+    const fallback = normCase(els.caseNo.value) || pageCase();
+    const lines = els.bulkText.value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+    let added = 0;
+
+    lines.forEach((line) => {
+      const [nick, phone = '', caseNo = '', role = ''] = line.split('|').map((s) => s.trim());
+      if (!nick) return;
+
+      const item = normalize({ nick, phone, caseNo: normCase(caseNo) || fallback, role });
+      if (items.some((i) => i.nick.toLowerCase() === item.nick.toLowerCase() && i.caseNo === item.caseNo)) return;
+
+      items.push(item);
+      added++;
+    });
+
+    if (!added) { flash(els.bulkAdd, 'Новых строк нет'); return; }
+
+    save(); render();
+    els.bulkText.value = '';
+    flash(els.bulkAdd, 'Добавлено: ' + added);
+  }
+
+  function listAsText(caseNo) {
+    const src = caseNo ? items.filter((i) => i.caseNo === normCase(caseNo)) : items.slice();
+    if (!src.length) return '';
+
+    const groups = new Map();
+    src.forEach((it) => {
+      const key = it.caseNo || 'без номера';
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(it);
+    });
+
+    return [...groups.keys()]
+      .sort((a, b) => a.localeCompare(b, 'ru', { numeric: true }))
+      .map((key) => {
+        const rows = groups.get(key)
+          .slice()
+          .sort((a, b) => roleRank(a.role) - roleRank(b.role) || a.nick.localeCompare(b.nick, 'ru'));
+        const body = rows.map((r, n) =>
+          `${n + 1}. ${r.nick}${r.phone ? ' · ' + r.phone : ''}${r.role ? ' — ' + r.role : ''}`
+        ).join('\n');
+        return `Дело ${key}\n${body}`;
+      }).join('\n\n');
+  }
+
+  async function copyText(text, btn) {
+    if (!text) { flash(btn, 'Список пуст'); return; }
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (err) { console.warn(err); }
+      ta.remove();
+    }
+    flash(btn, 'Скопировано ✓');
+  }
+
+  els.add.addEventListener('click', addItem);
+  els.bulkAdd.addEventListener('click', addBulk);
+  els.copy.addEventListener('click', () => copyText(listAsText(''), els.copy));
+  els.clear.addEventListener('click', () => {
+    if (!items.length) { flash(els.clear, 'Список пуст'); return; }
+    if (!confirm('Удалить все записи списка участников? Это не отменится.')) return;
+    items = [];
+    save(); render();
+  });
+
+  els.list.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-del]');
+    if (!btn) return;
+    items = items.filter((i) => i.id !== btn.dataset.del);
+    save(); render();
+  });
+
+  /* Публичный интерфейс — им пользуется шаблон СМС в разделе 07 */
+  window.USSS = window.USSS || {};
+  window.USSS.participants = {
+    all: () => items.slice(),
+    byCase: (c) => items.filter((i) => i.caseNo === normCase(c)),
+    text: (c) => listAsText(c),
+    exportJSON: () => JSON.stringify(items, null, 2),
+    importJSON: (json) => {
+      const data = JSON.parse(json);
+      if (!Array.isArray(data)) throw new Error('Ожидался массив записей');
+      items = data.map(normalize);
+      save(); render();
+      return items.length;
+    }
+  };
+
+  items = load();
+  render();
+})();
+</script>
+
 </body>
 </html>
