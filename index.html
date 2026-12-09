@@ -2,9 +2,15 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>USSS · San Andreas — Washington</title>
 <style>
+@media (max-width: 768px) {
+  .section { padding: 15px; }
+  table { font-size: 12px; }
+  input, button { width: 100%; margin-bottom: 10px; }
+  #three-scene { height: 300px; } /* меньше 3D-сцена */
+}
   *{box-sizing:border-box;margin:0;padding:0}
   :root{
     --bg:#0b0f14;--bg2:#10161f;--card:#141c26;
@@ -261,6 +267,10 @@
     .topbar{padding:12px 16px}
   }
 </style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
 
@@ -280,7 +290,7 @@
 
 <div class="topbar">
   <div class="logo">
-    <b>US</b>
+    <b>USSS</b>
     <div><span>USSS</span><small>San Andreas · Washington</small></div>
   </div>
   <div class="topnav">
@@ -300,7 +310,7 @@
 <main>
 <!-- ===== НАЧАЛО БЛОКА: USSS · версия / дата / время ===== -->
 <!-- Вставить перед главой s01. Стили и скрипт изолированы внутри #usss-meta. -->
-<div id="usss-meta" data-version="v0.3 бэта" role="group" aria-label="Версия сайта, дата и время">
+<div id="usss-meta" data-version="v0.4 · beta" role="group" aria-label="Версия сайта, дата и время">
   <style>
     #usss-meta{
       --um-gold:#c9a75f;
@@ -385,6 +395,39 @@
       #usss-meta .um-cell:first-child{padding-top:0;border-top:0;}
       #usss-meta .um-value{white-space:normal;}
     }
+.usss-emp{
+  --emp-line: rgba(255,255,255,.14);
+  max-width:1120px;              /* подставьте ширину своих блоков */
+  margin:0 auto 28px;
+  padding:20px 22px 18px;
+  border:1px solid var(--emp-line);
+  border-radius:14px;
+  background:rgba(255,255,255,.035);
+}
+ .usss-emp__head h2{margin:0 0 6px;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+ .usss-emp__head p{margin:0 0 16px;font-size:13px;line-height:1.5;opacity:.7}
+ .usss-emp__head code{font-size:12px;opacity:.85}
+ .usss-emp__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 16px}
+ .usss-emp label{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+ .usss-emp input,.usss-emp select{
+  width:100%;padding:9px 11px;font:inherit;font-size:14px;color:inherit;
+  background:rgba(0,0,0,.25);border:1px solid var(--emp-line);border-radius:9px;
+  outline:none;transition:border-color .15s;
+}
+ .usss-emp input:focus,.usss-emp select:focus{border-color:#c9a44c}
+ .usss-emp select option{background:#141414;color:#f2f2f2}
+ .usss-emp input::placeholder{color:currentColor;opacity:.35}
+ .usss-emp__preview{margin:16px 0 0;padding-top:14px;border-top:1px dashed var(--emp-line);font-size:14px}
+ .usss-emp__preview[hidden]{display:none}
+ .usss-emp__actions{display:flex;align-items:center;gap:14px;margin-top:12px}
+ .usss-emp__actions button{
+  padding:8px 14px;font:inherit;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  color:inherit;background:transparent;border:1px solid var(--emp-line);border-radius:8px;cursor:pointer;
+}
+ .usss-emp__actions button:hover{border-color:#c9a44c}
+ .usss-emp__actions span{font-size:12px;opacity:.6}
+ @media (max-width:640px){.usss-emp{padding:16px;margin-bottom:20px}}
+ @media print{.no-print{display:none!important}}	
   </style>
 
   <div class="um-top">
@@ -395,7 +438,7 @@
   <div class="um-grid">
     <div class="um-cell">
       <span class="um-label">Версия сайта</span>
-      <span class="um-value um-value--gold" data-um="version">v0.3,бэта</span>
+      <span class="um-value um-value--gold" data-um="version">v0.4 · beta</span>
     </div>
     <div class="um-cell">
       <span class="um-label">Дата</span>
@@ -420,7 +463,7 @@
     var elVersion = q('version'), elDate = q('date'), elWeek = q('weekday'),
         elTime = q('time'), elZone = q('zone');
 
-    if (elVersion) elVersion.textContent = root.getAttribute('data-version') || 'v0.3beta';
+    if (elVersion) elVersion.textContent = root.getAttribute('data-version') || 'v0.4 · beta';
 
     var DAYS = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
     var MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
@@ -447,6 +490,60 @@
   </script>
 </div>
 <!-- ===== КОНЕЦ БЛОКА ===== -->
+<section class="usss-emp no-print" aria-label="Карточка сотрудника">
+  <div class="usss-emp__head">
+    <h2>Служебная карточка</h2>
+    <p>Заполняется один раз. Данные подставляются в шаблоны вместо <code>{{name}}</code>, <code>{{position}}</code> и сохраняются в браузере.</p>
+  </div>
+</header>
+
+<dialog id="employee">
+  <form method="dialog">
+    <h2>Карточка сотрудника</h2>
+    <label>ФИО <input data-bind="employee.name" maxlength="60"></label>
+    <label>Статик <input data-bind="employee.statik" inputmode="numeric"></label>
+    <label>Ранг <input data-bind="employee.rank"></label>
+    <label>Отдел
+      <select data-bind="employee.unit">
+        <option>DSA</option><option>CAT</option><option>USMS</option>
+      </select>
+    </label>
+    <label>Позывной <input data-bind="employee.callsign"></label>
+    <label>Должность <input data-bind="employee.position"></label>
+    <menu><button value="cancel">Закрыть</button><button value="save">Сохранить</button></menu>
+  </form>
+</dialog>
+
+<!-- дальше первый блок 01 -->
+  <div class="usss-emp__grid">
+    <label>ФИО<input id="emp-name" type="text" placeholder="Иван Петров" autocomplete="off"></label>
+    <label>Статик<input id="emp-static" type="text" inputmode="numeric" placeholder="123456" autocomplete="off"></label>
+    <label>Позывной<input id="emp-callsign" type="text" placeholder="A-01" autocomplete="off"></label>
+    <label>Должность<input id="emp-position" type="text" placeholder="Заместитель директора" autocomplete="off"></label>
+    <label>Отдел
+      <select id="emp-dept">
+        <option value="">— выберите —</option>
+        <option>DSA</option>
+        <option>CAT</option>
+        <option>USMS</option>
+        <option>USSS</option>	
+        <option>Министерство Безопасности</option>				
+      </select>
+    </label>
+    <label>Ранг<input id="emp-rank" type="number" min="1" max="10" value="1"></label>
+    <label>Дата приёма<input id="emp-hired" type="date"></label>
+    <label>Последнее повышение<input id="emp-promo" type="date"></label>
+  </div>
+
+  <p class="usss-emp__preview">
+    {{position}} · {{name}} · {{dept}} · ранг {{rank}} · позывной {{callsign}}
+  </p>
+
+  <div class="usss-emp__actions">
+    <button type="button" id="emp-reset">Очистить карточку</button>
+    <span id="emp-status" role="status" aria-live="polite"></span>
+  </div>
+</section>
 
 <section id="s01">
   <div class="sec-head">
@@ -464,7 +561,7 @@
     <div class="card"><div class="feature"><i>◆</i><div><strong>Расследования</strong><span>Должностные преступления и посягательства на охраняемые объекты.</span></div></div></div>
     <div class="card"><div class="feature"><i>◆</i><div><strong>Поручения</strong><span>Выполнение специальных правительственных поручений и судебных решений.</span></div></div></div>
     <div class="card" style="border-color:rgba(255,209,102,.3)">
-      <div class="feature"><i>!</i><div><strong>Капитолий</strong><span>Охрана Капитолия входит в обязанности USSS. При входе и выходе закрывай двери Капитолия, кроме предусмотренного Уставом случая. Вход в холл Капитолия категорически запрещён.</span></div></div>
+      <div class="feature"><i>!</i><div><strong>Капитолий</strong><span>Охрана Капитолия входит в обязанности USSS. При входе и выходе закрывай двери Капитолия, кроме предусмотренного Уставом случая. Вход в холл Капитолия категорически запрещён, но если есть законные основания, то гражданин может находиться в холле.</span></div></div>
     </div>
   </div>
 
@@ -563,7 +660,7 @@
         <div class="step"><div class="no">02</div><div><strong>Наручники и представление</strong><p>Назвать службу, показать удостоверение.</p></div></div>
         <div class="step"><div class="no">03</div><div><strong>Причина задержания</strong><p>Назвать статью и расшифровать её.</p></div></div>
         <div class="step"><div class="no">04</div><div><strong>Первичный обыск</strong><p>Ст. 17 ПК; озвучить найденные запрещённые предметы и дополнительные статьи.</p></div></div>
-        <div class="step"><div class="no">05</div><div><strong>Правила НЕ читал/а Миранды!</strong><p>После приезда в LSPD/LSCSD/FIB переда.</p></div></div>
+        <div class="step"><div class="no">05</div><div><strong>Правила Миранды — не зачитывать до передачи</strong><p>После приезда в LSPD/LSCSD/FIB передать задержанного и материалы.</p></div></div>
         <div class="step"><div class="no">06</div><div><strong>Документы и трудоустройство</strong><p>Досмотр документов, проверка на госслужбу.</p></div></div>
         <div class="step"><div class="no">07</div><div><strong>Доставка в КПЗ</strong><p>Без затягивания (ПГО 1.24: DM 35 минут / WARN).</p></div></div>
         <div class="step"><div class="no">08</div><div><strong>Вызов PD в департаментский чат</strong><p>«to LSPD: Сотрудника в допросную для передачи процессуальных действий». Через 3–5 минут — повтор с пометкой «Повторяя».</p></div></div>
@@ -1118,16 +1215,16 @@
     <h3>Набор / приглашение на собеседование</h3>
     <div class="codebox">
       <button class="copy" data-copy="tplSet">Копировать</button>
-      <pre id="tplSet">/gnews Уважаемые жители штата! Открыт набор в Правительство San-Andreas на ключевые позиции: Секретная служба (USSS), Офис Генерального прокурора и Адвокатура, а также в Секретариат и Министерство Культуры. Требования: проживание в штате от 2 лет, действующая медицинская карта и водительские права категории Drive:D. Военный билет не обязателен. Собеседования проходят в холле Капитолия. Вас ждут стабильный доход, премии, дружный коллектив и карьерный рост. С уважением, Заместитель Министра Безопасности Ernest Phoenix.</pre>
+      <pre id="tplSet">/gnews Уважаемые жители штата! Открыт набор в Правительство San-Andreas на ключевые позиции: Секретная служба (USSS), Офис Генерального прокурора и Адвокатура, а также в Секретариат и Министерство Культуры. Требования: проживание в штате от 2 лет, действующая медицинская карта и водительские права категории Drive:D. Военный билет не обязателен. Собеседования проходят в холле Капитолия. Вас ждут стабильный доход, премии, дружный коллектив и карьерный рост. С уважением,Должность Имя Фамилия!</pre>
     </div>
     <p class="msgwhen">Отправляется через /gnews при открытии набора. Подпись — свою должность и имя.</p>
   </div>
 
   <div class="card msgcard">
-    <h3>День открытых дверей (день блата)</h3>
+    <h3>День открытых дверей (День открытых дверей)</h3>
     <div class="codebox">
       <button class="copy" data-copy="tplBlat">Копировать</button>
-      <pre id="tplBlat">/gnews Уважаемые жители штата, в данный момент проходит день открытых дверей в мерии. Только сегодня вы можете вступить к нам не проходя стажировку, получив высокие ранги в такие отделы как: Секретная служба (USSS), Офис Генерального прокурора и Адвокатура, а также в Секретариат и Министерство Культуры. Требования: проживание в штате от 2 лет, действующая медицинская карта и водительские права категории Drive:D. Мы предлагаем высокий доход, премии, дружный коллектив, мероприятия и карьерный рост. С уважением, Должность Имя Фамилия!</pre>
+      <pre id="tplBlat">/gnews Уважаемые жители штата, в данный момент проходит день открытых дверей в мэрии. Только сегодня вы можете вступить к нам не проходя стажировку, получив высокие ранги в такие отделы как: Секретная служба (USSS), Офис Генерального прокурора и Адвокатура, а также в Секретариат и Министерство Культуры. Требования: проживание в штате от 2 лет, действующая медицинская карта и водительские права категории Drive:D. Мы предлагаем высокий доход, премии, дружный коллектив, мероприятия и карьерный рост. С уважением, Должность Имя Фамилия!</pre>
     </div>
     <p class="msgwhen">Перед отправкой замените «Должность Имя Фамилия» на свои данные.</p>
   </div>
@@ -1144,16 +1241,6 @@
 
   <div class="card tblwrap" style="margin-bottom:14px">
     <h3>Сапорт</h3>
-    <table>
-      <tbody>
-        <tr><td>Протокол безопасности</td><td>Только старший или руководящий состав</td></tr>
-        <tr><td>Строгий выговор</td><td>Блокирует повышение и премирование</td></tr>
-        <tr><td>Отработка устного</td><td>48 часов</td></tr>
-        <tr><td>Отработка строгого</td><td>48 часов</td></tr>
-        <tr><td>Подача обжалования</td><td>24 часа</td></tr>
-        <tr><td>Рассмотрение</td><td>24 часа</td></tr>
-      </tbody>
-    </table>
     <p class="lead" style="margin-top:12px;font-size:12.5px">Обжалование — фото, видео или иные убедительные доказательства. Обжалование строгого выговора требует одобрения Директора. Запрещено: использование государственного имущества в личных целях, злоупотребление положением, разглашение личных данных коллег.</p>
   </div>
 
@@ -2089,6 +2176,141 @@ function build(container){
   buildScheme(5, true);
   animate();
 }
+</script>
+<script>
+/* Карточка сотрудника: хранение в браузере + подстановка {{token}} */
+(function () {
+  'use strict';
+
+  const KEY = 'usss-emp';        // ключ в localStorage
+  const EMPTY = '—';             // чем заменять незаполненное поле
+  const AUTO_FILL = true;        // обходить страницу и подставлять значения
+
+  /* токен -> id поля. Нужны другие имена в шаблонах — добавьте алиас:
+     fio: 'emp-name', agent: 'emp-name' */
+  const FIELDS = {
+    name:     'emp-name',
+    static:   'emp-static',
+    callsign: 'emp-callsign',
+    position: 'emp-position',
+    dept:     'emp-dept',
+    rank:     'emp-rank',
+    hired:    'emp-hired',
+    promo:    'emp-promo'
+  };
+
+  const inputs = {};
+  for (const [token, id] of Object.entries(FIELDS)) {
+    const el = document.getElementById(id);
+    if (el) inputs[token] = el;
+  }
+  if (!Object.keys(inputs).length) return;
+
+  const statusEl  = document.getElementById('emp-status');
+  const previewEl = document.querySelector('.usss-emp__preview');
+
+  function read() {
+    const data = {};
+    for (const [token, el] of Object.entries(inputs)) {
+      data[token] = (el.value || '').trim();
+    }
+    return data;
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(read())); } catch (e) {}
+  }
+
+  function restore() {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+    for (const [token, el] of Object.entries(inputs)) {
+      if (typeof saved[token] === 'string' && saved[token]) el.value = saved[token];
+    }
+  }
+
+  /* Публичная функция: usssFill('{{position}} {{name}}') */
+  window.usssFill = function (text, fallback) {
+    const data  = read();
+    const empty = fallback === undefined ? EMPTY : fallback;
+    return String(text == null ? '' : text).replace(
+      /\{\{\s*([\w-]+)\s*\}\}/g,
+      (m, key) => (key in data && data[key]) ? data[key] : empty
+    );
+  };
+
+  const TOKEN = /\{\{\s*[\w-]+\s*\}\}/;
+  const SKIP  = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'INPUT', 'OPTION', 'TEXTAREA']);
+
+  function fillNode(root) {
+    const host = root || document.body;
+    if (!host) return;
+
+    const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!TOKEN.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+        const p = node.parentElement;
+        if (!p || SKIP.has(p.tagName)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const n of nodes) n.nodeValue = window.usssFill(n.nodeValue);
+
+    host.querySelectorAll('textarea').forEach(ta => {
+      const next = window.usssFill(ta.value);
+      if (next !== ta.value) ta.value = next;
+    });
+  }
+
+  function refresh() {
+    if (AUTO_FILL) fillNode(document.body);
+    if (previewEl) previewEl.hidden = !(read().name || read().position);
+  }
+
+  let statusTimer = 0;
+  function flash(text) {
+    if (!statusEl) return;
+    statusEl.textContent = text;
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(() => { statusEl.textContent = ''; }, 1600);
+  }
+
+  function onChange() { save(); flash('Сохранено'); refresh(); }
+
+  for (const el of Object.values(inputs)) {
+    el.addEventListener('input', onChange);
+    el.addEventListener('change', onChange);
+  }
+
+  const resetBtn = document.getElementById('emp-reset');
+  if (resetBtn) resetBtn.addEventListener('click', () => {
+    for (const el of Object.values(inputs)) {
+      el.value = el.tagName === 'SELECT' ? '' : (el.type === 'number' ? '1' : '');
+    }
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    refresh();
+    flash('Карточка очищена');
+  });
+
+  if (AUTO_FILL) {
+    let timer = 0;
+    new MutationObserver(list => {
+      if (!list.some(m => m.addedNodes.length || m.type === 'characterData')) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => fillNode(document.body), 50);
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+
+  function init() { restore(); refresh(); }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
 </script>
 </body>
 </html>
