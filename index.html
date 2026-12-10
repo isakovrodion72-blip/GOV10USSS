@@ -1255,8 +1255,158 @@
   </div>
 
   <p class="law-hint">Ссылки ведут на официальные ресурсы штата: документы могут обновляться — сверяйте редакцию перед применением.</p>
-
   <footer>USSS · San Andreas · Washington — внутренний портал. Схема колонны: Ernest Phoenix.</footer>
+  
+<!-- ================= РАЗДЕЛ ПАМЯТКА. ПРАВОВАЯ ПАМЯТКА ================= -->
+<section id="law" class="lw">
+<style>
+.lw{--lw-line:rgba(255,255,255,.13);--lw-soft:rgba(255,255,255,.045);--lw-acc:#c9a227;--lw-dim:#9aa0a6;
+    padding:64px 0;border-top:1px solid var(--lw-line);color:inherit}
+.lw *{box-sizing:border-box}
+.lw-head{display:flex;gap:18px;align-items:flex-start}
+.lw-num{font:600 13px/1 ui-monospace,monospace;letter-spacing:.18em;color:var(--lw-acc);
+    border:1px solid var(--lw-line);padding:8px 10px;border-radius:6px}
+.lw h2{margin:0 0 8px;font-size:clamp(22px,3vw,34px);letter-spacing:.02em}
+.lw-sub{margin:0;color:var(--lw-dim);max-width:70ch;line-height:1.6}
+.lw-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:24px 0 12px}
+.lw-search{flex:1 1 280px;min-width:220px;padding:12px 14px;border-radius:8px;
+    border:1px solid var(--lw-line);background:var(--lw-soft);color:inherit;font:inherit}
+.lw-search:focus{outline:2px solid var(--lw-acc);outline-offset:1px}
+.lw-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.lw-tab{padding:9px 14px;border-radius:8px;border:1px solid var(--lw-line);background:transparent;
+    color:inherit;font:600 12px/1 inherit;letter-spacing:.06em;cursor:pointer}
+.lw-tab.is-on{background:var(--lw-acc);color:#111;border-color:var(--lw-acc)}
+.lw-count{font-size:12px;color:var(--lw-dim);margin:0 0 10px}
+.lw-wrap{overflow-x:auto;border:1px solid var(--lw-line);border-radius:10px}
+table.lw-t{width:100%;border-collapse:collapse;font-size:14px;min-width:660px}
+.lw-t th{text-align:left;padding:12px 14px;font:600 11px/1.2 inherit;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--lw-dim);border-bottom:1px solid var(--lw-line)}
+.lw-t td{padding:12px 14px;border-bottom:1px solid var(--lw-line);vertical-align:top;line-height:1.5}
+.lw-t tr:last-child td{border-bottom:0}
+.lw-t tbody tr:hover{background:var(--lw-soft)}
+.lw-code{font:600 12px/1.4 ui-monospace,monospace;color:var(--lw-acc);white-space:nowrap}
+.lw-art{font-weight:700;white-space:nowrap}
+.lw-star{color:var(--lw-acc);letter-spacing:1px;white-space:nowrap}
+.lw-empty{padding:18px;color:var(--lw-dim)}
+.lw-note{margin:14px 0 0;font-size:13px;color:var(--lw-dim);line-height:1.6}
+@media(max-width:600px){.lw{padding:44px 0}.lw-t th,.lw-t td{padding:10px}}
+</style>
+
+<div class="lw-head">
+  <div class="lw-num">08</div>
+  <div>
+    <h2>ПРАВОВАЯ ПАМЯТКА · АК · УК · ДК · ПК</h2>
+    <p class="lw-sub">Статьи, по которым работает USSS: состав, тяжесть, санкция. Поиск по номеру статьи или по словам. Источник — служебная памятка USSS; редакцию кодекса сверяйте перед применением.</p>
+  </div>
+</div>
+
+<div class="lw-tools">
+  <input class="lw-search" id="lwSearch" type="search" placeholder="Поиск: 12.8, оружие, Миранда, залог…" aria-label="Поиск по статьям">
+  <div class="lw-tabs" id="lwTabs">
+    <button class="lw-tab is-on" data-code="*">Все</button>
+    <button class="lw-tab" data-code="АК">АК</button>
+    <button class="lw-tab" data-code="УК">УК</button>
+    <button class="lw-tab" data-code="ДК">ДК</button>
+    <button class="lw-tab" data-code="ПК">ПК</button>
+  </div>
+</div>
+<p class="lw-count" id="lwCount"></p>
+
+<div class="lw-wrap">
+  <table class="lw-t">
+    <thead>
+      <tr><th>Код</th><th>Статья</th><th>Состав / что значит</th><th>Тяжесть</th><th>Санкция / действие</th></tr>
+    </thead>
+    <tbody id="lwBody"></tbody>
+  </table>
+</div>
+
+<p class="lw-note">Памятка — рабочий конспект, а не замена кодексам. Если норма расходится с действующей редакцией, применяется кодекс. Ошибку в таблице сообщите старшему составу.</p>
+
+<script>
+(function(){
+  /* ✏️ ОДНА СТРОКА = ОДНА СТАТЬЯ
+     c — код (АК/УК/ДК/ПК), s — статья, t — состав, st — звёзды 0–5, r — санкция */
+  var DATA = [
+    {c:"АК", s:"5.2",       t:"Ложный вызов сотрудников экстренных служб",                                   st:0, r:"до 8.000$"},
+    {c:"АК", s:"5.5",       t:"Распитие алкоголя в общественном месте, нахождение там в состоянии опьянения", st:0, r:"до 10.000$"},
+    {c:"АК", s:"5.8",       t:"Неуважительное отношение к гос. служащему при исполнении обязанностей",        st:0, r:"до 25.000$"},
+    {c:"АК", s:"6.3",       t:"Принуждение к участию в забастовке и (или) массовых мероприятиях",             st:0, r:"до 20.000$"},
+    {c:"АК", s:"6.4",       t:"Оскорбление: унижение чести и достоинства в неприличной форме",               st:0, r:"до 20.000$"},
+    {c:"АК", s:"7.3 ч.1",   t:"Нахождение в общественном месте с оголённым торсом",                           st:0, r:"до 15.000$"},
+    {c:"АК", s:"7.3 ч.2",   t:"Маска или шлем, препятствующие установлению личности",                         st:0, r:"предупреждение"},
+
+    {c:"УК", s:"6.1",       t:"Умышленное причинение тяжкого вреда здоровью, опасного для жизни",            st:3, r:"—"},
+    {c:"УК", s:"6.2 ч.1",   t:"Умышленное причинение смерти другому человеку",                                st:4, r:"—"},
+    {c:"УК", s:"7.1",       t:"Похищение человека",                                                          st:5, r:"—"},
+    {c:"УК", s:"10.3",      t:"Грабёж: открытое хищение чужого имущества",                                   st:3, r:"—"},
+    {c:"УК", s:"12.7 ч.1",  t:"Незаконное проникновение на территорию закрытых и режимных объектов",          st:3, r:"от 15к до 50к"},
+    {c:"УК", s:"12.8 ч.1",  t:"Оружие и боеприпасы без разрешения: приобретение, хранение, перевозка",        st:4, r:"от 15к до 30к"},
+    {c:"УК", s:"16.4",      t:"Заведомо незаконное задержание, заключение под стражу или содержание",        st:5, r:"—"},
+    {c:"УК", s:"17.1",      t:"Посягательство на жизнь сотрудника правоохранительного органа",                st:5, r:"—"},
+    {c:"УК", s:"17.6",      t:"Неповиновение законному требованию правомочного лица",                        st:3, r:"от 50к до 75к"},
+
+    {c:"ДК", s:"1",         t:"Водитель обязан предъявить лицензию и документ, удостоверяющий личность",     st:0, r:"до 5.000$"},
+    {c:"ДК", s:"2",         t:"Остановиться по требованию сотрудника и покинуть транспортное средство",      st:0, r:"—"},
+    {c:"ДК", s:"9",         t:"Безрассудное вождение",                                                       st:0, r:"до 10.000$"},
+    {c:"ДК", s:"28",        t:"Движение по обочинам, тротуарам, пешеходным и велодорожкам",                  st:0, r:"до 15.000$"},
+    {c:"ДК", s:"29",        t:"10 и более активных (неоплаченных) штрафов",                                  st:0, r:"эвакуация Т/С"},
+
+    {c:"ПК", s:"Осн. «а»",  t:"Лицо застигнуто в момент совершения правонарушения или сразу после",           st:0, r:"задержание"},
+    {c:"ПК", s:"Осн. «б»",  t:"Следы правонарушения на лице, одежде, при нём или в его жилище",              st:0, r:"задержание"},
+    {c:"ПК", s:"Осн. «в»",  t:"Фото- или видеофиксация правонарушения",                                      st:0, r:"задержание"},
+    {c:"ПК", s:"Миранда",   t:"Право хранить молчание, на звонок и адвоката (бесплатно, если нет средств)",  st:0, r:"разъяснить"},
+    {c:"ПК", s:"Залог",     t:"Не даётся при судимости; 3+ статьи или статья от 4 звёзд — арест",            st:0, r:"арест"}
+    /* ↑ добавляйте новые статьи перед этой строкой, через запятую */
+  ];
+
+  var body  = document.getElementById('lwBody'),
+      cnt   = document.getElementById('lwCount'),
+      input = document.getElementById('lwSearch'),
+      tabs  = document.getElementById('lwTabs'),
+      code  = '*';
+
+  function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,function(m){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];});}
+  function stars(n){return n ? '★'.repeat(n) : '—';}
+
+  function draw(){
+    var q = input.value.trim().toLowerCase(), rows = [], i, d, hay;
+    for(i=0;i<DATA.length;i++){
+      d = DATA[i];
+      if(code !== '*' && d.c !== code) continue;
+      hay = (d.c+' '+d.s+' '+d.t+' '+(d.r||'')).toLowerCase();
+      if(q && hay.indexOf(q) === -1) continue;
+      rows.push(d);
+    }
+    body.innerHTML = rows.length
+      ? rows.map(function(d){
+          return '<tr><td class="lw-code">'+esc(d.c)+'</td>'+
+                 '<td class="lw-art">'+esc(d.s)+'</td>'+
+                 '<td>'+esc(d.t)+'</td>'+
+                 '<td class="lw-star">'+stars(d.st)+'</td>'+
+                 '<td>'+esc(d.r||'—')+'</td></tr>';
+        }).join('')
+      : '<tr><td colspan="5" class="lw-empty">Ничего не найдено. Измените запрос или кодекс.</td>';
+    cnt.textContent = 'Показано статей: ' + rows.length + ' из ' + DATA.length;
+  }
+
+  input.addEventListener('input', draw);
+  tabs.addEventListener('click', function(e){
+    var b = e.target.closest('.lw-tab'); if(!b) return;
+    code = b.getAttribute('data-code');
+    Array.prototype.forEach.call(tabs.querySelectorAll('.lw-tab'), function(x){
+      x.classList.toggle('is-on', x === b);
+    });
+    draw();
+  });
+  draw();
+})();
+</script>
+</section>
+
+<!-- =============== /РАЗДЕЛ 09. ПРАВОВАЯ ПАМЯТКА =============== -->
+  
 </section>
 
 <section id="s09">
