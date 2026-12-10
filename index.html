@@ -819,7 +819,7 @@
   <div class="sec-head">
     <div class="sec-num">05</div>
     <div>
-      <h2>Отделы: DSA · CAT · USMS</h2>
+      <h2>Отделы: DSA · CAT · USMS · Мин Фин</h2>
       <p class="lead">У каждого подразделения своя зона ответственности и свой рабочий инструмент. Выберите отдел.</p>
     </div>
   </div>
@@ -828,6 +828,7 @@
     <button class="depttab active" data-dept="dsa">DSA · Кадры</button>
     <button class="depttab" data-dept="cat">CAT · Тактика</button>
     <button class="depttab" data-dept="usms">USMS · Суд</button>
+    <button class="depttab" data-dept="Премии">Премии </button>	
   </div>
 
   <div class="dept active" id="dept-dsa">
@@ -845,7 +846,7 @@
         <li>Проверка отчётной части стажёров и младшего состава</li>
         <li>Беседы со стажёрами, контроль дисциплины</li>
         <li>Помощь гражданам по вопросам службы и по запросу Dir. / D.Dir.</li>
-      </ul></div>
+      </ul></div>	  	  	  
       <div>
         <div class="card" style="margin-bottom:14px"><h3>Права старшего состава</h3><ul>
           <li>Инструктора в старший состав DSA не входят</li>
@@ -856,7 +857,7 @@
         <div class="card"><h3>Стажировка</h3>
           <p style="font-size:13px;color:#cfd8e6">5 дней максимум · 24 ч между повышениями · 1 ранг за раз. Trainee не обладает всеми полномочиями агента. Повышение строго по отчётам; исключение — назначение через Указ. Отчёт можно сделать в тот же день, но повышение — только по 00 по местному времени. Цель — Agent USSS; не повысился — может быть уволен.</p>
         </div>
-      </div>
+      </div>	  
     </div>
 
     <div class="grid g2" style="margin-bottom:14px">
@@ -1040,6 +1041,507 @@
       <textarea id="mOut" style="margin-top:14px" placeholder="Текст карточки появится здесь…"></textarea>
     </div>
   </div>
+ 
+ 
+  <div class="dept" id="dept-Премии">
+    <div style="margin-bottom:18px">
+      <div class="dept-title">Премии</div>
+      <div class="dept-sub"> </div>
+    </div> 
+<style>
+#mfRoot{
+  --mf-line:rgba(128,128,128,.38);
+  --mf-line2:rgba(128,128,128,.20);
+  --mf-gold:#c9a227;
+  --mf-red:#e53935;
+  --mf-amber:#e0a100;
+  display:block;margin:20px 0;padding:18px;border:1px solid var(--mf-line);
+  border-radius:14px;background:rgba(128,128,128,.07);color:inherit;
+  font:inherit;line-height:1.5;text-align:left;
+}
+#mfRoot *{box-sizing:border-box}
+#mfRoot ::placeholder{color:inherit;opacity:.38}
+
+#mfRoot .mf-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:16px}
+#mfRoot .mf-title{font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+#mfRoot .mf-sub{font-size:12.5px;opacity:.72;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#mfRoot .mf-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;
+  padding:2px 7px;border-radius:6px;background:rgba(128,128,128,.16);border:1px solid var(--mf-line);white-space:nowrap}
+
+#mfRoot .mf-form{display:grid;grid-template-columns:1fr 1fr 1.3fr auto;gap:10px;align-items:end}
+#mfRoot .mf-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+#mfRoot .mf-field>span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;opacity:.62;font-weight:700}
+
+#mfRoot input[type="text"]{width:100%;padding:10px 12px;border:1px solid var(--mf-line);border-radius:9px;
+  background:rgba(128,128,128,.10);color:inherit;font:inherit;font-size:14px;outline:none;transition:.15s}
+#mfRoot input[type="text"]:focus{border-color:var(--mf-gold);box-shadow:0 0 0 3px rgba(201,162,39,.18)}
+
+#mfRoot .mf-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;
+  border-radius:9px;border:1px solid var(--mf-line);background:rgba(128,128,128,.12);color:inherit;
+  font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:.15s;white-space:nowrap}
+#mfRoot .mf-btn:hover{background:rgba(128,128,128,.24)}
+#mfRoot .mf-btn:active{transform:translateY(1px)}
+#mfRoot .mf-btn-main{background:var(--mf-gold);border-color:var(--mf-gold);color:#141414}
+#mfRoot .mf-btn-main:hover{background:#d8b23a}
+
+#mfRoot .mf-bulk{margin-top:14px;border:1px dashed var(--mf-line);border-radius:12px;padding:0 14px}
+#mfRoot .mf-bulk>summary{cursor:pointer;padding:11px 0;font-size:13px;font-weight:600;list-style:none;opacity:.85}
+#mfRoot .mf-bulk>summary::-webkit-details-marker{display:none}
+#mfRoot .mf-bulk>summary::before{content:"▸ ";opacity:.7}
+#mfRoot .mf-bulk[open]>summary::before{content:"▾ "}
+#mfRoot textarea{width:100%;min-height:112px;padding:10px 12px;border-radius:9px;border:1px solid var(--mf-line);
+  background:rgba(128,128,128,.10);color:inherit;font:13px/1.55 ui-monospace,Consolas,monospace;resize:vertical;outline:none}
+#mfRoot textarea:focus{border-color:var(--mf-gold)}
+#mfRoot .mf-bulk .mf-btn{margin:10px 0 14px}
+
+#mfRoot .mf-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#mfRoot .mf-stat{font-size:12.5px;padding:7px 12px;border-radius:9px;border:1px solid var(--mf-line);
+  background:rgba(128,128,128,.07)}
+#mfRoot .mf-stat b{font-variant-numeric:tabular-nums;font-weight:800}
+#mfRoot .mf-stat.mf-red{border-color:rgba(229,57,53,.55);background:rgba(229,57,53,.12)}
+#mfRoot .mf-stat.mf-red b{color:var(--mf-red)}
+
+#mfRoot .mf-warn{display:none;margin-top:12px;padding:10px 14px;border-radius:10px;
+  border:1px solid rgba(229,57,53,.55);background:rgba(229,57,53,.10);font-size:13px}
+#mfRoot .mf-warn.on{display:block}
+
+#mfRoot .mf-wrap{overflow-x:auto;border:1px solid var(--mf-line);border-radius:12px;margin-top:12px;
+  background:rgba(128,128,128,.04)}
+#mfRoot table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:600px}
+#mfRoot th{text-align:left;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;opacity:.6;
+  font-weight:800;padding:10px 12px;border-bottom:1px solid var(--mf-line);white-space:nowrap}
+#mfRoot td{padding:5px 8px;border-bottom:1px solid var(--mf-line2);vertical-align:middle}
+#mfRoot tbody tr:last-child td{border-bottom:none}
+#mfRoot td.mf-num{width:46px;opacity:.5;font-variant-numeric:tabular-nums;text-align:center;font-size:12.5px}
+#mfRoot td.mf-cell-del{width:46px;text-align:center}
+#mfRoot td input[type="text"]{padding:7px 10px;font-size:13.5px;border-color:transparent;background:transparent}
+#mfRoot td input[type="text"]:hover{border-color:var(--mf-line2)}
+#mfRoot td input[type="text"]:focus{border-color:var(--mf-gold);background:rgba(128,128,128,.10)}
+
+#mfRoot .mf-sidbox{display:flex;align-items:center;gap:8px}
+#mfRoot .mf-sidbox input{flex:1 1 auto;min-width:80px}
+#mfRoot .mf-dupmark{display:none;flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:.05em;
+  text-transform:uppercase;color:#fff;background:var(--mf-red);padding:3px 7px;border-radius:5px}
+
+/* КРАСНАЯ ПОЛОСА ПОВТОРА */
+#mfRoot tr.mf-dup td{background:rgba(229,57,53,.10)}
+#mfRoot tr.mf-dup td:first-child{box-shadow:inset 4px 0 0 var(--mf-red)}
+#mfRoot tr.mf-dup .mf-dupmark{display:inline-block}
+/* жёлтая линия — строка не заполнена / сумма некорректна */
+#mfRoot tr.mf-bad td:first-child{box-shadow:inset 4px 0 0 var(--mf-amber)}
+#mfRoot tr.mf-hide{display:none}
+#mfRoot tr.mf-empty td{padding:22px 14px;text-align:center;opacity:.55;font-size:13px}
+
+#mfRoot .mf-del{width:30px;height:30px;border-radius:8px;border:1px solid transparent;background:transparent;
+  color:inherit;opacity:.45;cursor:pointer;font-size:14px;line-height:1;font-family:inherit}
+#mfRoot .mf-del:hover{opacity:1;border-color:rgba(229,57,53,.55);background:rgba(229,57,53,.14);color:var(--mf-red)}
+
+#mfRoot .mf-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#mfRoot .mf-file{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:12px;font-size:12.5px;opacity:.85}
+#mfRoot .mf-file label{display:flex;align-items:center;gap:8px;white-space:nowrap}
+#mfRoot .mf-file input[type="checkbox"]{width:15px;height:15px;accent-color:var(--mf-gold);margin:0}
+#mfRoot .mf-file input[type="text"]{width:190px;padding:6px 10px;font-size:12.5px}
+#mfRoot .mf-status{margin-top:10px;font-size:12.5px;min-height:18px;opacity:.85}
+#mfRoot .mf-status.err{opacity:1;color:var(--mf-red)}
+#mfRoot .mf-status.ok{opacity:1}
+
+#mfRoot .mf-note{margin-top:14px;font-size:12px;opacity:.62;border-top:1px solid var(--mf-line2);padding-top:12px}
+
+@media (max-width:820px){
+  #mfRoot .mf-form{grid-template-columns:1fr 1fr}
+  #mfRoot .mf-form .mf-btn{grid-column:1 / -1}
+}
+</style>
+
+<div id="mfRoot">
+
+  <div class="mf-head">
+    <div class="mf-title">Мин Фин · Премии</div>
+    <div class="mf-sub">Шаблон выгрузки <span class="mf-code">staticId;amount;comment</span> · повторы подсвечиваются красной полосой</div>
+  </div>
+
+  <div class="mf-form">
+    <label class="mf-field">
+      <span>Статик (staticId)</span>
+      <input type="text" id="mf-static" inputmode="numeric" autocomplete="off" placeholder="153771">
+    </label>
+    <label class="mf-field">
+      <span>Сумма (amount)</span>
+      <input type="text" id="mf-amount" inputmode="numeric" autocomplete="off" placeholder="96150">
+    </label>
+    <label class="mf-field">
+      <span>Комментарий (comment)</span>
+      <input type="text" id="mf-comment" autocomplete="off" value="Премия" placeholder="Премия">
+    </label>
+    <button type="button" id="mf-add" class="mf-btn mf-btn-main">Добавить</button>
+  </div>
+
+  <details class="mf-bulk">
+    <summary>Вставить списком (staticId;amount;comment)</summary>
+    <textarea id="mf-bulk-text" spellcheck="false" placeholder="staticId;amount;comment
+153771;96150;Премия
+153772;42000;Премия
+153773;20000;За судебное заседание"></textarea>
+    <button type="button" id="mf-bulk-add" class="mf-btn">Добавить все строки</button>
+  </details>
+
+  <div class="mf-stats">
+    <span class="mf-stat">Строк: <b id="mf-count">0</b></span>
+    <span class="mf-stat">Уникальных статиков: <b id="mf-uniq">0</b></span>
+    <span class="mf-stat">Сумма к выплате: <b id="mf-sum">0</b></span>
+    <span class="mf-stat" id="mf-dup-box">Повторы: <b id="mf-dup">0</b></span>
+  </div>
+
+  <div class="mf-warn" id="mf-warn"></div>
+
+  <div class="mf-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>№</th>
+          <th>staticId</th>
+          <th>amount</th>
+          <th>comment</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="mf-body"></tbody>
+    </table>
+  </div>
+
+  <div class="mf-actions">
+    <button type="button" id="mf-dl" class="mf-btn mf-btn-main">Скачать .txt</button>
+    <button type="button" id="mf-copy" class="mf-btn">Копировать текст</button>
+    <button type="button" id="mf-dup-only" class="mf-btn">Показать только повторы</button>
+    <button type="button" id="mf-clear" class="mf-btn">Очистить</button>
+  </div>
+
+  <div class="mf-file">
+    <label>Имя файла <input type="text" id="mf-name" value="premii" spellcheck="false"></label>
+    <label><input type="checkbox" id="mf-bom"> BOM (если файл открывают в Excel)</label>
+  </div>
+
+  <div class="mf-status" id="mf-status"></div>
+
+  <div class="mf-note">
+    Строки с красной полосой — один и тот же staticId встречается дважды и более раз.
+    Такие строки остаются в файле, поэтому перед выгрузкой проверьте, не задвоена ли премия.
+    Строки с жёлтой полосой (нет статика или суммы) в файл не попадают.
+    Список сохраняется в этом браузере автоматически.
+  </div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var root = document.getElementById('mfRoot');
+  if(!root || root.getAttribute('data-mf-init') === '1') return;
+  root.setAttribute('data-mf-init', '1');
+
+  var KEY = 'mf_premii_v1';
+  var rows = [];
+  var dupOnly = false;
+
+  function $(id){ return document.getElementById(id); }
+
+  var body = $('mf-body');
+  var inSid = $('mf-static'), inAmt = $('mf-amount'), inCm = $('mf-comment');
+  var stCount = $('mf-count'), stUniq = $('mf-uniq'), stSum = $('mf-sum'), stDup = $('mf-dup'), stDupBox = $('mf-dup-box');
+  var warnBox = $('mf-warn'), statusBox = $('mf-status');
+  var nameInput = $('mf-name'), bomBox = $('mf-bom');
+  var btnDup = $('mf-dup-only');
+
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function cleanSid(v){ return String(v == null ? '' : v).replace(/[^0-9]/g, ''); }
+  function cleanAmt(v){ return String(v == null ? '' : v).replace(/[^0-9]/g, ''); }
+  function cleanCm(v){ return String(v == null ? '' : v).replace(/[;\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+
+  function flash(msg, kind){
+    statusBox.textContent = msg;
+    statusBox.className = 'mf-status' + (kind ? ' ' + kind : '');
+  }
+
+  function analyse(){
+    var map = {}, total = 0, bad = 0;
+    rows.forEach(function(r){
+      var sid = cleanSid(r.sid);
+      var amt = parseInt(cleanAmt(r.amount) || '0', 10);
+      r._ok = !!sid && amt > 0;
+      if(sid) map[sid] = (map[sid] || 0) + 1;
+      if(r._ok){ total += amt; } else { bad++; }
+    });
+    var dupIds = [];
+    for(var k in map){ if(map.hasOwnProperty(k) && map[k] > 1) dupIds.push(k); }
+    var dupRows = 0;
+    dupIds.forEach(function(id){ dupRows += map[id]; });
+    return { map: map, total: total, bad: bad, dupIds: dupIds, dupRows: dupRows };
+  }
+
+  function refreshMeta(){
+    var a = analyse();
+    var trs = body.querySelectorAll('tr[data-i]');
+    for(var i = 0; i < trs.length; i++){
+      var tr = trs[i];
+      var idx = parseInt(tr.getAttribute('data-i'), 10);
+      var r = rows[idx];
+      if(!r) continue;
+      var sid = cleanSid(r.sid);
+      var isDup = !!sid && a.map[sid] > 1;
+      tr.className = 'mf-row'
+        + (isDup ? ' mf-dup' : '')
+        + (r._ok ? '' : ' mf-bad')
+        + ((dupOnly && !isDup) ? ' mf-hide' : '');
+    }
+
+    stCount.textContent = rows.length;
+    stUniq.textContent = Object.keys(a.map).length;
+    stSum.textContent = fmt(a.total);
+    stDup.textContent = a.dupIds.length ? (a.dupRows + ' стр. / ' + a.dupIds.length + ' статик') : '0';
+    stDupBox.className = 'mf-stat' + (a.dupIds.length ? ' mf-red' : '');
+
+    var msg = [];
+    if(a.dupIds.length){
+      var list = a.dupIds.slice(0, 10).map(function(id){ return id + ' ×' + a.map[id]; }).join(', ');
+      if(a.dupIds.length > 10) list += ' и ещё ' + (a.dupIds.length - 10);
+      msg.push('Повторы статиков: ' + list + '. Строки отмечены красной полосой — проверьте, не задвоена ли премия.');
+    }
+    if(a.bad) msg.push('Незаполненных или некорректных строк: ' + a.bad + ' — в файл они не попадут.');
+    warnBox.innerHTML = msg.length ? '⚠ ' + msg.join('<br>⚠ ') : '';
+    warnBox.className = 'mf-warn' + (msg.length ? ' on' : '');
+  }
+
+  function render(){
+    if(!rows.length){
+      body.innerHTML = '<tr class="mf-empty"><td colspan="5">Строк пока нет — добавьте статик и сумму выше или вставьте список.</td></tr>';
+      refreshMeta();
+      return;
+    }
+    var html = '';
+    rows.forEach(function(r, i){
+      html += '<tr data-i="' + i + '">'
+        + '<td class="mf-num">' + (i + 1) + '</td>'
+        + '<td><div class="mf-sidbox">'
+        +   '<input type="text" class="mf-in" data-i="' + i + '" data-f="sid" inputmode="numeric" autocomplete="off" placeholder="153771" value="' + esc(r.sid) + '">'
+        +   '<span class="mf-dupmark">повтор</span>'
+        + '</div></td>'
+        + '<td><input type="text" class="mf-in" data-i="' + i + '" data-f="amount" inputmode="numeric" autocomplete="off" placeholder="96150" value="' + esc(r.amount) + '"></td>'
+        + '<td><input type="text" class="mf-in" data-i="' + i + '" data-f="comment" autocomplete="off" placeholder="Премия" value="' + esc(r.comment) + '"></td>'
+        + '<td class="mf-cell-del"><button type="button" class="mf-del" data-i="' + i + '" title="Удалить строку">✕</button></td>'
+        + '</tr>';
+    });
+    body.innerHTML = html;
+    refreshMeta();
+  }
+
+  function save(){
+    try{
+      localStorage.setItem(KEY, JSON.stringify(rows.map(function(r){
+        return { sid: r.sid, amount: r.amount, comment: r.comment };
+      })));
+    }catch(e){}
+  }
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return;
+      var data = JSON.parse(raw);
+      if(!Array.isArray(data)) return;
+      rows = data.map(function(r){
+        return { sid: String(r.sid || ''), amount: String(r.amount || ''), comment: String(r.comment || '') };
+      });
+    }catch(e){ rows = []; }
+  }
+
+  function addFromInputs(){
+    var sid = cleanSid(inSid.value);
+    var amt = cleanAmt(inAmt.value);
+    var cm = cleanCm(inCm.value) || 'Премия';
+    if(!sid){ flash('Укажите staticId — только цифры.', 'err'); inSid.focus(); return; }
+    if(!amt || parseInt(amt, 10) <= 0){ flash('Укажите сумму премии — только цифры, больше нуля.', 'err'); inAmt.focus(); return; }
+
+    rows.push({ sid: sid, amount: amt, comment: cm });
+    inSid.value = '';
+    inAmt.value = '';
+    render();
+    save();
+
+    var a = analyse();
+    if(a.map[sid] > 1){
+      flash('Статик ' + sid + ' уже был в списке — строки отмечены красной полосой.', 'err');
+    } else {
+      flash('Добавлено: ' + sid + ' — ' + fmt(parseInt(amt, 10)) + '.', 'ok');
+    }
+    inSid.focus();
+  }
+
+  function buildText(){
+    var out = ['staticId;amount;comment'];
+    var count = 0, total = 0;
+    rows.forEach(function(r){
+      var sid = cleanSid(r.sid);
+      var amt = parseInt(cleanAmt(r.amount) || '0', 10);
+      if(!sid || amt <= 0) return;
+      var cm = cleanCm(r.comment) || 'Премия';
+      out.push(sid + ';' + amt + ';' + cm);
+      count++;
+      total += amt;
+    });
+    return { text: out.join('\r\n'), count: count, total: total };
+  }
+
+  function fileName(){
+    var n = (nameInput.value || '').trim().replace(/[\\\/:*?"<>|]+/g, '_');
+    if(!n) n = 'premii';
+    if(!/\.txt$/i.test(n)) n += '.txt';
+    return n;
+  }
+
+  function download(){
+    var res = buildText();
+    if(!res.count){ flash('Нечего выгружать: нет ни одной заполненной строки.', 'err'); return; }
+
+    var text = (bomBox.checked ? '\ufeff' : '') + res.text;
+    var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = fileName();
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+
+    flash('Файл ' + fileName() + ' сформирован: строк ' + res.count + ', сумма ' + fmt(res.total) + '.', 'ok');
+  }
+
+  function copyText(){
+    var res = buildText();
+    if(!res.count){ flash('Нечего копировать: нет ни одной заполненной строки.', 'err'); return; }
+    var text = res.text;
+
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); flash('Текст скопирован: строк ' + res.count + '.', 'ok'); }
+      catch(e){ flash('Скопировать не удалось — выделите текст вручную.', 'err'); }
+      document.body.removeChild(ta);
+    }
+
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){
+        flash('Текст скопирован: строк ' + res.count + '.', 'ok');
+      }).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ---------- события ---------- */
+
+  body.addEventListener('input', function(e){
+    var t = e.target;
+    if(!t || !t.classList || !t.classList.contains('mf-in')) return;
+    var i = parseInt(t.getAttribute('data-i'), 10);
+    var f = t.getAttribute('data-f');
+    if(!rows[i] || !f) return;
+    if(f === 'sid'){ t.value = cleanSid(t.value); }
+    if(f === 'amount'){ t.value = cleanAmt(t.value); }
+    rows[i][f] = t.value;
+    refreshMeta();
+    save();
+  });
+
+  body.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.mf-del') : null;
+    if(!b) return;
+    rows.splice(parseInt(b.getAttribute('data-i'), 10), 1);
+    render();
+    save();
+    flash('Строка удалена.', 'ok');
+  });
+
+  $('mf-add').addEventListener('click', addFromInputs);
+
+  [inSid, inAmt, inCm].forEach(function(el){
+    el.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); addFromInputs(); }
+    });
+  });
+
+  inSid.addEventListener('input', function(){ this.value = cleanSid(this.value); });
+  inAmt.addEventListener('input', function(){ this.value = cleanAmt(this.value); });
+
+  $('mf-bulk-add').addEventListener('click', function(){
+    var raw = $('mf-bulk-text').value;
+    if(!raw.trim()){ flash('Вставьте строки в поле выше.', 'err'); return; }
+
+    var added = 0, skipped = 0;
+    raw.split(/\r?\n/).forEach(function(line){
+      line = line.trim();
+      if(!line) return;
+      if(/^staticid\b/i.test(line)) return;          /* строка-заголовок шаблона */
+      var p = line.split(/[;\t|]/).map(function(s){ return s.trim(); });
+      if(p.length < 2){ skipped++; return; }
+      rows.push({
+        sid: cleanSid(p[0]),
+        amount: cleanAmt(p[1]),
+        comment: cleanCm(p.slice(2).join(' ')) || 'Премия'
+      });
+      added++;
+    });
+
+    $('mf-bulk-text').value = '';
+    render();
+    save();
+    flash('Добавлено строк: ' + added + (skipped ? '. Пропущено без разделителя: ' + skipped : '') + '.', skipped ? 'err' : 'ok');
+  });
+
+  $('mf-dl').addEventListener('click', download);
+  $('mf-copy').addEventListener('click', copyText);
+
+  btnDup.addEventListener('click', function(){
+    dupOnly = !dupOnly;
+    btnDup.textContent = dupOnly ? 'Показать все строки' : 'Показать только повторы';
+    refreshMeta();
+    if(dupOnly){
+      var a = analyse();
+      flash(a.dupIds.length ? 'Показано только повторы.' : 'Повторов нет — все строки уникальны.', a.dupIds.length ? 'ok' : 'ok');
+    }
+  });
+
+  $('mf-clear').addEventListener('click', function(){
+    if(!rows.length){ flash('Список уже пуст.', 'ok'); return; }
+    if(!confirm('Очистить все строки? Действие не отменяется.')) return;
+    rows = [];
+    render();
+    save();
+    flash('Список очищен.', 'ok');
+  });
+
+  /* ---------- старт ---------- */
+  (function init(){
+    var d = new Date();
+    var ds = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    nameInput.value = 'premii_' + ds;
+    load();
+    render();
+  })();
+
+})();
+</script>
+	
 </section>
 
 <section id="s06">
