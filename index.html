@@ -1416,7 +1416,7 @@
 
   <div class="grid g3">
 </a>
-    <a class="law" href="https://printmania.by/content/uploads/download-tablichki-i-znaki/tablichki-ne-rabotaet/terminal-ne-rabotaet.jpg" target="_blank" rel="noopener noreferrer"><i>01</i><div><strong>Подать тикет об ошибках»</strong><span>Тут вы можете подать тикет с ошибками который нашли по форме.</span><em>Отправить тикет</em></div></a>
+    <a class="law" href="https://printmania.by/content/uploads/download-tablichki-i-znaki/tablichki-ne-rabotaet/terminal-ne-rabotaet.jpg" target="_blank" rel="noopener noreferrer"><i>01</i><div><strong>Частый Вопросы»</strong><span> </span><em>Отправить тикет</em></div></a>
   </div>
 
   <p class="law-hint">ссылка идёт на гугл форму.</p>
@@ -2855,5 +2855,245 @@ function build(container){
   load();
 })();
 </script>
+<!-- ================= ТИКЕТ-ФОРМА · НАЧАЛО ================= -->
+<style>
+.tk-root{--tk-bg:#0f1622;--tk-field:#0a111c;--tk-text:#e8eef7;--tk-line:rgba(120,160,220,.28);--tk-accent:#2f6fed;
+  position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:16px;
+  background:rgba(4,8,16,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.tk-root.tk-open{display:flex}
+.tk-modal{position:relative;width:100%;max-width:460px;background:var(--tk-bg);color:var(--tk-text);
+  border:1px solid var(--tk-line);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.55);
+  font-family:inherit;animation:tkIn .18s ease-out}
+@keyframes tkIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.tk-head{display:flex;justify-content:space-between;gap:12px;padding:16px 18px 0}
+.tk-title{margin:0;font-size:16px;font-weight:700;color:var(--tk-text)}
+.tk-sub{margin:4px 0 0;font-size:12px;opacity:.6}
+.tk-x{background:none;border:0;color:var(--tk-text);opacity:.55;font-size:22px;line-height:1;cursor:pointer;padding:0 4px}
+.tk-x:hover{opacity:1}
+.tk-body{padding:14px 18px 16px;display:grid;gap:12px;margin:0}
+.tk-field{display:grid;gap:6px}
+.tk-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
+.tk-input,.tk-select,.tk-area{width:100%;background:var(--tk-field);color:var(--tk-text);
+  border:1px solid var(--tk-line);border-radius:9px;padding:10px 11px;font:inherit;font-size:14px;outline:none}
+.tk-input:focus,.tk-select:focus,.tk-area:focus{border-color:var(--tk-accent);box-shadow:0 0 0 3px rgba(47,111,237,.18)}
+.tk-area{min-height:110px;resize:vertical}
+.tk-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tk-send{flex:1 1 150px;border:0;border-radius:9px;padding:11px 16px;font:inherit;font-weight:600;
+  cursor:pointer;background:var(--tk-accent);color:#fff}
+.tk-send:hover{filter:brightness(1.1)}
+.tk-send:disabled{opacity:.6;cursor:progress}
+.tk-cancel{background:none;border:1px solid var(--tk-line);color:var(--tk-text);border-radius:9px;
+  padding:11px 14px;font:inherit;cursor:pointer}
+.tk-cancel:hover{border-color:var(--tk-accent)}
+.tk-status{flex:1 0 100%;margin:0;font-size:12px;min-height:16px;opacity:.9}
+.tk-status.tk-err{color:#ff8f8f}
+.tk-status.tk-ok{color:#7fe0a0}
+.tk-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.tk-trigger{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 16px;
+  font:inherit;font-size:13px;font-weight:600;color:#cfe0ff;background:rgba(47,111,237,.14);
+  border:1px solid rgba(47,111,237,.45);border-radius:9px;cursor:pointer}
+.tk-trigger:hover{background:rgba(47,111,237,.24)}
+@media (max-width:480px){.tk-area{min-height:90px}}
+</style>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===== 1. НАСТРОЙКА ===== */
+  const WEBHOOK_URL = 'https://discord.com/api/webhooks/1580398313717370920/3WUHE4vOGGsUUkRz9NfCden5ULkC1zK_2-E6ndGi_xEFe5fgmZ-Lj3Ynsm4bAmljizFs';
+  const COOLDOWN_MS = 80 * 1000;
+  const MIN_DESC = 10;
+  const TYPES = ['Предложение', 'Тех. ошибка', 'Баг'];
+  const BOT_NAME = 'GOV · Тикеты';
+  const COLORS = { 'Предложение': 0x2f6fed, 'Тех. ошибка': 0xe0a23a, 'Баг': 0xd9534f };
+  const AUTO_NEEDLE = 'гугл форм';
+  const CD_KEY = 'usss_ticket_cd';
+
+  /* ===== 2. РАЗМЕТКА ОКНА ===== */
+  const wrap = document.createElement('div');
+  wrap.className = 'tk-root';
+  wrap.id = 'tkRoot';
+  wrap.innerHTML =
+    '<div class="tk-modal" role="dialog" aria-modal="true" aria-labelledby="tkTitle">' +
+      '<div class="tk-head">' +
+        '<div><h3 class="tk-title" id="tkTitle">Подать тикет</h3>' +
+        '<p class="tk-sub">Тех. раздел · GOV</p></div>' +
+        '<button class="tk-x" type="button" data-tk-close aria-label="Закрыть">×</button>' +
+      '</div>' +
+      '<form class="tk-body" id="tkForm" novalidate>' +
+        '<label class="tk-field"><span class="tk-label">Тип обращения</span>' +
+          '<select class="tk-select" id="tkType">' +
+            TYPES.map(function (t) { return '<option value="' + t + '">' + t + '</option>'; }).join('') +
+          '</select></label>' +
+        '<label class="tk-field"><span class="tk-label">Discord</span>' +
+          '<input class="tk-input" id="tkDiscord" type="text" maxlength="64" autocomplete="off" ' +
+          'placeholder="nickname или nickname#0000"></label>' +
+        '<label class="tk-field"><span class="tk-label">Описание</span>' +
+          '<textarea class="tk-area" id="tkDesc" maxlength="1000" ' +
+          'placeholder="Что случилось, где, что ожидалось…"></textarea></label>' +
+        '<input class="tk-hp" id="tkHp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+        '<div class="tk-foot">' +
+          '<button class="tk-send" id="tkSend" type="submit">Отправить</button>' +
+          '<button class="tk-cancel" type="button" data-tk-close>Отмена</button>' +
+          '<p class="tk-status" id="tkStatus" role="status"></p>' +
+        '</div>' +
+      '</form>' +
+    '</div>';
+
+  const form = wrap.querySelector('#tkForm');
+  const typeEl = wrap.querySelector('#tkType');
+  const discordEl = wrap.querySelector('#tkDiscord');
+  const descEl = wrap.querySelector('#tkDesc');
+  const hpEl = wrap.querySelector('#tkHp');
+  const sendBtn = wrap.querySelector('#tkSend');
+  const statusEl = wrap.querySelector('#tkStatus');
+  let lastFocus = null;
+
+  function setStatus(text, kind) {
+    statusEl.textContent = text || '';
+    statusEl.className = 'tk-status' + (kind ? ' tk-' + kind : '');
+  }
+
+  function openModal() {
+    lastFocus = document.activeElement;
+    wrap.classList.add('tk-open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { typeEl.focus(); }, 30);
+  }
+
+  function closeModal() {
+    wrap.classList.remove('tk-open');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  document.addEventListener('click', function (e) {
+    const el = e.target;
+    if (el.closest && el.closest('[data-ticket-open]')) { e.preventDefault(); openModal(); return; }
+    if (el.closest && el.closest('[data-tk-close]')) { e.preventDefault(); closeModal(); }
+  });
+
+  wrap.addEventListener('mousedown', function (e) { if (e.target === wrap) closeModal(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && wrap.classList.contains('tk-open')) closeModal();
+  });
+
+  function cooldownLeft() {
+    return Math.max(0, (parseInt(localStorage.getItem(CD_KEY), 10) || 0) - Date.now());
+  }
+
+  /* ===== 3. ОТПРАВКА В ВЕБХУК ===== */
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (hpEl.value) return; /* ловушка для ботов */
+
+    const type = typeEl.value;
+    const discord = discordEl.value.trim();
+    const desc = descEl.value.trim();
+
+    if (!discord) { setStatus('Укажите ваш Discord.', 'err'); discordEl.focus(); return; }
+    if (desc.length < MIN_DESC) {
+      setStatus('Опишите проблему подробнее (минимум ' + MIN_DESC + ' символов).', 'err');
+      descEl.focus(); return;
+    }
+    if (cooldownLeft() > 0) {
+      setStatus('Подождите ' + Math.ceil(cooldownLeft() / 1000) + ' с перед новой отправкой.', 'err');
+      return;
+    }
+    if (!/\/api\/webhooks\/\d+\/[\w-]+/.test(WEBHOOK_URL)) {
+      setStatus('В файле не указан URL вебхука (переменная WEBHOOK_URL).', 'err');
+      return;
+    }
+
+    const payload = {
+      username: BOT_NAME,
+      allowed_mentions: { parse: [] },
+      embeds: [{
+        title: 'Тикет: ' + type,
+        color: COLORS[type] || 0x2f6fed,
+        fields: [
+          { name: 'Тип', value: type, inline: true },
+          { name: 'Discord', value: discord.slice(0, 256), inline: true },
+          { name: 'Описание', value: desc.slice(0, 1000) }
+        ],
+        footer: { text: 'Тех. раздел · сайт USSS' },
+        timestamp: new Date().toISOString()
+      }]
+    };
+
+    sendBtn.disabled = true;
+    setStatus('Отправляю…');
+
+    try {
+      const res = await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        let extra = '';
+        try { const j = await res.json(); if (j && j.message) extra = ': ' + j.message; } catch (_) {}
+        throw new Error('Discord ответил ' + res.status + extra);
+      }
+    } catch (err) {
+      /* если браузер заблокировал чтение ответа (CORS) — шлём без чтения */
+      if (err instanceof TypeError) {
+        try {
+          const fd = new FormData();
+          fd.append('payload_json', JSON.stringify(payload));
+          await fetch(WEBHOOK_URL, { method: 'POST', mode: 'no-cors', body: fd });
+          localStorage.setItem(CD_KEY, String(Date.now() + COOLDOWN_MS));
+          form.reset();
+          setStatus('Отправлено. Браузер не показал ответ — проверьте канал Discord.', 'ok');
+          sendBtn.disabled = false;
+          setTimeout(closeModal, 2200);
+          return;
+        } catch (_) {}
+      }
+      setStatus('Не удалось отправить: ' + err.message + '. Проверьте интернет и URL вебхука.', 'err');
+      sendBtn.disabled = false;
+      return;
+    }
+
+    localStorage.setItem(CD_KEY, String(Date.now() + COOLDOWN_MS));
+    form.reset();
+    setStatus('Тикет отправлен. Спасибо!', 'ok');
+    sendBtn.disabled = false;
+    setTimeout(closeModal, 1800);
+  });
+
+  /* ===== 4. КНОПКА В РАЗДЕЛЕ 10 ===== */
+  function autoPlaceButton() {
+    if (document.querySelector('[data-ticket-open]')) return; /* кнопку поставили вручную */
+
+    let target = null;
+    document.querySelectorAll('section, article, div, p, li').forEach(function (el) {
+      if (el.textContent.toLowerCase().indexOf(AUTO_NEEDLE) === -1) return;
+      if (!target || el.textContent.length < target.textContent.length) target = el;
+    });
+
+    if (!target) {
+      console.warn('[tickets] Не найден текст «' + AUTO_NEEDLE + '». Вставьте кнопку вручную: ' +
+        '<button type="button" class="tk-trigger" data-ticket-open>Подать тикет об ошибке</button>');
+      return;
+    }
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tk-trigger';
+    btn.setAttribute('data-ticket-open', '');
+    btn.textContent = 'Подать тикет об ошибке';
+    target.insertAdjacentElement('afterend', btn);
+  }
+
+  document.body.appendChild(wrap);
+  autoPlaceButton();
+  window.addEventListener('load', autoPlaceButton);
+})();
+</script>
+<!-- ================= ТИКЕТ-ФОРМА · КОНЕЦ ================= -->
+
 </body>
 </html>
