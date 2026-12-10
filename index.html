@@ -301,6 +301,29 @@
 .ann-card__title { margin: 0; font-size: 15px; }
 .ann-card__body { white-space: pre-wrap; line-height: 1.55; }
 .ann-card__foot { display: flex; justify-content: flex-end; }
+<!-- ===== Калькулятор выплат USSS ===== -->
+.pay-calc { margin-top: 28px; }
+.pay-calc__cols { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(320px, 1.5fr); gap: 16px; }
+@media (max-width: 900px) { .pay-calc__cols { grid-template-columns: 1fr; } }
+.pay-calc__col { border: 1px solid var(--line, rgba(255,255,255,.12)); border-radius: 14px; padding: 14px 16px; background: var(--panel, rgba(255,255,255,.03)); }
+.pay-calc__col h4, .pay-calc__out h4 { margin: 0 0 12px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.pay-calc .field { display: block; margin-bottom: 10px; font-size: 12px; opacity: .9; }
+.pay-calc .field input { width: 100%; margin-top: 4px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line, rgba(255,255,255,.16)); background: rgba(0,0,0,.25); color: inherit; font: inherit; box-sizing: border-box; }
+.pay-matrix { max-height: 360px; overflow-y: auto; display: grid; gap: 6px; padding-right: 4px; }
+.pay-item { display: grid; grid-template-columns: 1fr 72px 92px; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line, rgba(255,255,255,.08)); background: rgba(255,255,255,.02); }
+.pay-item__main { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; font-size: 13px; }
+.pay-item__txt small { display: block; margin-top: 2px; font-size: 11px; line-height: 1.35; opacity: .55; }
+.pay-item__qty { width: 100%; padding: 6px; border-radius: 8px; border: 1px solid var(--line, rgba(255,255,255,.16)); background: rgba(0,0,0,.25); color: inherit; text-align: center; font: inherit; box-sizing: border-box; }
+.pay-item__qty:disabled { opacity: .35; }
+.pay-item__sum { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--accent, #d4af37); }
+.pay-calc__out { margin-top: 16px; }
+.pay-calc__out pre { white-space: pre-wrap; word-break: break-word; font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; background: rgba(0,0,0,.28); border: 1px solid var(--line, rgba(255,255,255,.12)); border-radius: 12px; padding: 12px 14px; margin: 0 0 10px; }
+.pay-export { opacity: .75; }
+.pay-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.pay-btn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line, rgba(255,255,255,.2)); background: rgba(255,255,255,.04); color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+.pay-btn:hover { background: rgba(255,255,255,.09); }
+.pay-hint { margin: 0; font-size: 12px; opacity: .65; }
+.pay-hint--warn { color: #e0a33a; opacity: 1; }
 </style>
 
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -1415,6 +1438,52 @@
     Строки с жёлтой полосой (нет статика или суммы) в файл не попадают.
     Список сохраняется в этом браузере автоматически.
   </div>
+
+<!-- ===== Калькулятор выплат USSS ===== -->
+<section class="pay-calc" id="payCalc">
+  <div class="panel-head">
+    <span class="badge">Калькулятор выплат · USSS</span>
+    <h3>Заявка на выплату</h3>
+    <p>Отметьте выполненные работы — сумма и текст заявки соберутся сами. Номер выплаты подставляется как «прошлый + 1».</p>
+  </div>
+
+  <div class="pay-calc__cols">
+    <div class="pay-calc__col">
+      <h4>1. Шапка заявки</h4>
+      <label class="field">Номер выплаты
+        <input id="payNumber" type="number" min="1" step="1">
+      </label>
+      <label class="field">Тег · Имя Фамилия · Статик
+        <input id="payWho" type="text" placeholder="@tag | Имя Фамилия | 12345">
+      </label>
+      <label class="field">Отдел / Должность
+        <input id="payDept" type="text" placeholder="USSS · DSA · Инструктор">
+      </label>
+      <label class="field">Номер банковского счёта
+        <input id="payAcc" type="text" inputmode="numeric" placeholder="00000000">
+      </label>
+    </div>
+
+    <div class="pay-calc__col">
+      <h4>2. Работы по матрице выплат</h4>
+      <div class="pay-matrix" id="payMatrix"></div>
+    </div>
+  </div>
+
+  <div class="pay-calc__out">
+    <h4>3. Готовая заявка</h4>
+    <pre id="payOutput">Отметьте работы и заполните шапку.</pre>
+    <pre id="payExport" class="pay-export">staticId;amount;comment — появятся здесь</pre>
+    <div class="pay-actions">
+      <button type="button" class="pay-btn" id="payCopy">Копировать заявку</button>
+      <button type="button" class="pay-btn" id="payCopyExport">Копировать строку для Мин Фин</button>
+      <button type="button" class="pay-btn" id="paySent">Отметить как отправленную</button>
+      <button type="button" class="pay-btn" id="payReset">Очистить</button>
+    </div>
+    <p class="pay-hint" id="payHint"></p>
+  </div>
+</section>
+
 
 </div>
 
@@ -3932,6 +4001,170 @@ function build(container){
 })();
 </script>
 <!-- ================= ТИКЕТ-ФОРМА · КОНЕЦ ================= -->
+<!-- ================= Матрица выплат USSS: цены и условия правятся только здесь· Начало ================= -->
+<script>
+(function () {
+  'use strict';
 
+  /* ---------- Матрица выплат USSS: цены и условия правятся только здесь ---------- */
+  var MATRIX = [
+    { n: 1,  title: 'Проведение набора', price: 4500, unit: 'гос. волна', dept: '', proof: 'скрины всех отправленных гос. волн' },
+    { n: 2,  title: 'Сопровождение первого лица', price: 5000, unit: '30 минут', dept: '', proof: 'скрины с начала и каждые 30 минут' },
+    { n: 3,  title: 'Сопровождение Губернатора', price: 7000, unit: '30 минут', dept: '', proof: 'скрины с начала и каждые 30 минут' },
+    { n: 4,  title: 'Безопасность крафта/поставки', price: 10000, unit: 'выезд', dept: '', proof: 'скрины начала и конца крафта и поставки на фоне матовозки' },
+    { n: 5,  title: 'Отбитие нападения на кортеж с первым лицом', price: 5000, unit: 'эпизод', dept: '', proof: 'скрин с перестрелкой' },
+    { n: 6,  title: 'Охрана поста Government/Суда (макс. 2 человека на точку)', price: 5000, unit: 'час', dept: '', proof: 'скрины поста с начала и каждые 30 минут' },
+    { n: 7,  title: 'Охрана мероприятия организаций', price: 7500, unit: 'мероприятие', dept: '', proof: 'минимум 2 скрина: начало и конец' },
+    { n: 8,  title: 'Охрана судебного заседания/конгресса', price: 7500, unit: 'заседание', dept: '', proof: 'скрины каждые 30 минут + начало и конец' },
+    { n: 9,  title: 'Арест или передача задержанного', price: 10000, unit: 'задержанный', dept: '', proof: 'скрин с арестом или передачей LSPD/LSCSD/FIB' },
+    { n: 10, title: 'Реакция на код поддержки', price: 3000, unit: 'выезд', dept: '', proof: 'скрин прибытия на код, видно перестрелку' },
+    { n: 11, title: 'Проверка отчёта сотрудника USSS', price: 2000, unit: 'отчёт', dept: 'DSA', proof: 'ссылки на проверенные отчёты' },
+    { n: 12, title: 'Выдача дисциплинарного наказания', price: 2000, unit: 'наказание', dept: '', proof: 'ссылки из каналов ВЗЫСКАНИЕ и НАКАЗАНИЕ' },
+    { n: 13, title: 'Проведение лекции сотрудникам USSS', price: 3500, unit: 'лекция', dept: '', proof: 'видеозапись или скриншоты лекции' },
+    { n: 14, title: 'Установка камеры', price: 3000, unit: 'шт.', dept: '', proof: 'скрин на месте установки с уведомлением «Камера будет работать через 10 минут»' },
+    { n: 15, title: 'Передача/уведомление о постановлении/повестке', price: 5000, unit: 'документ', dept: 'USMS', proof: 'видеозапись или скриншот SMS-информирования' },
+    { n: 16, title: 'Участие в отбитии бизнеса', price: 3000, unit: 'эпизод', dept: '', proof: 'скриншот или видео с перестрелки у бизнеса' },
+    { n: 17, title: 'Участие в дропе', price: 3500, unit: 'дроп', dept: '', proof: 'скрин построения + скрин из зоны дропа' },
+    { n: 18, title: 'Проведение экзамена для сотрудника USSS', price: 3000, unit: 'экзамен', dept: 'DSA', proof: 'видеозапись или скриншот экзамена' }
+  ];
+
+  var NKEY = 'usss.pay.last';
+  var wrap = document.getElementById('payMatrix');
+  if (!wrap) return;
+
+  function money(v) { return v.toLocaleString('ru-RU').replace(/\u00A0/g, '.') + '$'; }
+  function el(id) { return document.getElementById(id); }
+  function v(id) { var e = el(id); return e ? e.value.trim() : ''; }
+
+  /* ---------- Строки матрицы ---------- */
+  var html = '';
+  MATRIX.forEach(function (it) {
+    html += '<div class="pay-item">' +
+      '<label class="pay-item__main"><input type="checkbox" data-check="' + it.n + '">' +
+      '<span class="pay-item__txt"><b>' + it.n + '. ' + it.title + '</b><small>' +
+      money(it.price) + ' / ' + it.unit + ' · ' + it.proof +
+      (it.dept ? ' · только ' + it.dept : '') + '</small></span></label>' +
+      '<input class="pay-item__qty" type="number" min="1" step="1" value="1" data-qty="' + it.n + '" disabled>' +
+      '<span class="pay-item__sum" data-sum="' + it.n + '">—</span></div>';
+  });
+  wrap.innerHTML = html;
+
+  /* ---------- Номер выплаты = прошлый + 1 ---------- */
+  function readLast() {
+    try { return parseInt(localStorage.getItem(NKEY), 10) || 0; } catch (e) { return 0; }
+  }
+  var numInput = el('payNumber');
+  numInput.value = readLast() + 1;
+
+  /* ---------- Пересчёт и сборка текста ---------- */
+  function build() {
+    var num = numInput.value.trim();
+    var who = v('payWho');
+    var dept = v('payDept');
+    var acc = v('payAcc');
+    var picked = [];
+    var total = 0;
+
+    MATRIX.forEach(function (it) {
+      var chk = wrap.querySelector('[data-check="' + it.n + '"]');
+      var qtyEl = wrap.querySelector('[data-qty="' + it.n + '"]');
+      var sumEl = wrap.querySelector('[data-sum="' + it.n + '"]');
+      qtyEl.disabled = !chk.checked;
+      if (!chk.checked) { sumEl.textContent = '—'; return; }
+      var qty = Math.max(1, parseInt(qtyEl.value, 10) || 1);
+      qtyEl.value = qty;
+      var sum = it.price * qty;
+      sumEl.textContent = money(sum);
+      total += sum;
+      picked.push({ it: it, qty: qty, sum: sum });
+    });
+
+    var lines = [];
+    lines.push('1. Номер выплаты: #' + (num || '—'));
+    lines.push('2. ' + (who || '@тег | Имя Фамилия | статик'));
+    lines.push('3. ' + (dept || 'Отдел / Должность'));
+    lines.push('4. Доказательства выполненной работы:');
+    if (picked.length) {
+      picked.forEach(function (p) {
+        lines.push('   • п.' + p.it.n + ' ' + p.it.title + ' — ' + p.qty + ' × ' + money(p.it.price) +
+          ' = ' + money(p.sum) + ' — ' + p.it.proof);
+      });
+    } else {
+      lines.push('   • —');
+    }
+    lines.push('5. Итоговая сумма: ' + money(total));
+    lines.push('6. Номер банковского счёта: ' + (acc || '—'));
+    lines.push('7. @Министерство Финансов');
+    el('payOutput').textContent = lines.join('\n');
+
+    /* строка для существующей выгрузки Мин Фин */
+    var expText = '';
+    if (picked.length) {
+      var m = who.match(/\d{4,}/);
+      var staticId = m ? m[0] : '';
+      var comment = (num ? '#' + num + ': ' : '') +
+        picked.map(function (p) { return 'п.' + p.it.n + (p.qty > 1 ? '×' + p.qty : ''); }).join(', ');
+      expText = staticId + ';' + total + ';' + comment;
+    }
+    el('payExport').textContent = expText || 'staticId;amount;comment — появятся здесь, когда указан статик и отмечены работы';
+
+    var miss = [];
+    if (!num) miss.push('номер выплаты');
+    if (!who) miss.push('тег, ФИО и статик');
+    if (!acc) miss.push('номер счёта');
+    if (!picked.length) miss.push('хотя бы одну работу');
+    var hint = el('payHint');
+    hint.textContent = miss.length ? 'Заполните: ' + miss.join(', ') + '.' : 'Готово: к выплате ' + money(total) + '.';
+    hint.className = 'pay-hint' + (miss.length ? ' pay-hint--warn' : '');
+  }
+
+  /* ---------- Копирование ---------- */
+  function copyText(text, btn) {
+    function done() {
+      var old = btn.textContent;
+      btn.textContent = 'Скопировано';
+      setTimeout(function () { btn.textContent = old; }, 1200);
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  }
+
+  /* ---------- События ---------- */
+  wrap.addEventListener('input', build);
+  wrap.addEventListener('change', build);
+  ['payNumber', 'payWho', 'payDept', 'payAcc'].forEach(function (id) {
+    el(id).addEventListener('input', build);
+  });
+  el('payCopy').addEventListener('click', function () { copyText(el('payOutput').textContent, this); });
+  el('payCopyExport').addEventListener('click', function () { copyText(el('payExport').textContent, this); });
+
+  el('paySent').addEventListener('click', function () {
+    var num = parseInt(numInput.value, 10);
+    if (!num) { alert('Сначала укажите номер выплаты.'); return; }
+    if (!confirm('Сохранить выплату №' + num + ' как отправленную? Следующая заявка получит №' + (num + 1) + '.')) return;
+    try { localStorage.setItem(NKEY, String(num)); } catch (e) {}
+    numInput.value = num + 1;
+    build();
+  });
+
+  el('payReset').addEventListener('click', function () {
+    wrap.querySelectorAll('[data-check]').forEach(function (c) { c.checked = false; });
+    wrap.querySelectorAll('[data-qty]').forEach(function (q) { q.value = 1; });
+    ['payWho', 'payDept', 'payAcc'].forEach(function (id) { el(id).value = ''; });
+    build();
+  });
+
+  build();
+})();
+</script>
 </body>
 </html>
