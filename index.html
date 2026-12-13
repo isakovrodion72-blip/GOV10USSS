@@ -1445,6 +1445,7 @@
     <span class="badge">Калькулятор выплат · USSS</span>
     <h3>Заявка на выплату</h3>
     <p>Отметьте выполненные работы — сумма и текст заявки соберутся сами. Номер выплаты подставляется как «прошлый + 1».</p>
+    <p>Важно к каждому пункту не забудьте прикрепить ссылку».</p>	
   </div>
 
   <div class="pay-calc__cols">
@@ -1932,7 +1933,7 @@
       <input id="pt-nick" type="text" placeholder="John Doe" autocomplete="off">
     </label>
     <label>Номер телефона
-      <input id="pt-phone" type="tel" placeholder="123-456" inputmode="numeric" autocomplete="off">
+      <input id="pt-phone" type="tel" placeholder="12345678" inputmode="numeric" autocomplete="off">
     </label>
     <label>Номер иска / дела
       <input id="pt-case" type="text" placeholder="например 45" autocomplete="off">
@@ -3276,8 +3277,8 @@ function build(container){
   const normCase = (v) => String(v || '').replace(/^\s*(дело|иск|№)\s*/i, '').trim();
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const maskPhone = (v) => {
-    const d = String(v).replace(/\D/g, '').slice(0, 6);
-    return d.length > 3 ? d.slice(0, 3) + '-' + d.slice(3) : d;
+    const d = String(v).replace(/\D/g, '').slice(0, 8);
+    return d.length > 3 ? d.slice(0, 3) +  + d.slice(3) : d;
   };
   const plural = (n, f) => {
     const a = Math.abs(n) % 100, b = a % 10;
