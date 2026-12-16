@@ -4167,5 +4167,97 @@ function build(container){
   build();
 })();
 </script>
+<script>
+(function () {
+  function isTemplate(el) {
+    return /^\/(dep|report|gnews)\b/.test((el.textContent || '').trim());
+  }
+
+  function findSection() {
+    var els = document.body.querySelectorAll('*');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (!/НАБОР,\s*ГОС\.\s*ВОЛНА/i.test(el.textContent || '')) continue;
+      var deeper = false;
+      for (var j = 0; j < el.children.length; j++) {
+        if (/НАБОР,\s*ГОС\.\s*ВОЛНА/i.test(el.children[j].textContent || '')) { deeper = true; break; }
+      }
+      if (deeper) continue;
+      while (el.parentElement) {
+        var t = el.parentElement.textContent || '';
+        if (/ТЕХ\.\s*РАЗДЕЛ/i.test(t)) break;
+        el = el.parentElement;
+        if (/ДЕНЬ ОТКРЫТЫХ ДВЕРЕЙ/i.test(t) && /ПОРЯДОК ДЕЙСТВИЙ С ГОС\.\s*ВОЛНОЙ/i.test(t)) break;
+      }
+      return el;
+    }
+    return null;
+  }
+
+  var sec = findSection();
+  if (!sec) return;
+
+  var nodes = sec.querySelectorAll('*');
+  var templates = [];
+  for (var i = 0; i < nodes.length; i++) {
+    if (!isTemplate(nodes[i])) continue;
+    var nested = false;
+    for (var j = 0; j < nodes[i].children.length; j++) {
+      if (isTemplate(nodes[i].children[j])) { nested = true; break; }
+    }
+    if (!nested) templates.push(nodes[i]);
+  }
+
+  function templateFor(btn) {
+    var p = btn.parentElement;
+    while (p && p !== document.body) {
+      var found = [];
+      for (var k = 0; k < templates.length; k++) if (p.contains(templates[k])) found.push(templates[k]);
+      if (found.length === 1) return found[0];
+      if (found.length > 1) {
+        for (var m = 0; m < found.length; m++) {
+          if (btn.compareDocumentPosition(found[m]) & Node.DOCUMENT_POSITION_FOLLOWING) return found[m];
+        }
+        return found[0];
+      }
+      p = p.parentElement;
+    }
+    return null;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy') ? resolve() : reject(); } catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('button, a, [role="button"]');
+    if (!btn || !sec.contains(btn)) return;
+    if (btn.textContent.toLowerCase().indexOf('копировать') === -1) return;
+    var el = templateFor(btn);
+    if (!el) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+
+    copyText(el.textContent.trim()).then(function () {
+      var old = btn.textContent;
+      btn.textContent = 'Скопировано';
+      setTimeout(function () { btn.textContent = old; }, 1200);
+    });
+  }, true);
+})();
+</script>
 </body>
 </html>
