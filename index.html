@@ -2251,7 +2251,8 @@ table.lw-t{width:100%;border-collapse:collapse;font-size:14px;min-width:660px}
     <option value="USMS">USMS</option>
     <option value="Директора USSS">Директора USSS</option>
     <option value="Министерстра Безопасности">Министерстра Безопасности</option>	
-    <option value="Кадровая служба USSS">Кадровая служба USSS</option>
+    <option value="Кадровой службы USSS">Кадровой службы USSS</option>
+    <option value="Кадровая служба USSS">Кадровая служба USSS</option>	
     <option value="Министра культуры">Министра культуры</option>
     <option value="Министра финансов">Министра финансов</option>
     <option value="Министра здравоохранения">Министра здравоохранения</option>
@@ -4259,5 +4260,162 @@ function build(container){
   }, true);
 })();
 </script>
+<!-- ================= МУЛЬТИПРОФИЛИ · раздел 09 ================= -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var KEY = 'govProfiles_v1';        // сами профили
+  var ACTIVE = 'govProfiles_v1_act'; // id последнего выбранного профиля
+
+  /* --- 1. Исходная кнопка «Сохранить» формы профиля --- */
+  var origSave = null;
+  var btns = document.querySelectorAll('button, a, input[type="button"], input[type="submit"]');
+  for (var i = 0; i < btns.length; i++) {
+    var t = (btns[i].textContent || btns[i].value || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    if (t === 'сохранить') { origSave = btns[i]; break; }
+  }
+  if (!origSave) { console.warn('Профили: кнопка «Сохранить» не найдена'); return; }
+
+  /* программный клик не должен нажать «отправить форму» */
+  origSave.addEventListener('click', function (e) { if (!e.isTrusted) e.preventDefault(); });
+
+  /* --- 2. Ближайший блок, где лежат поля профиля --- */
+  var box = origSave.parentElement;
+  for (var k = 0; k < 6 && box; k++) {
+    if (box.querySelector('select') && box.querySelectorAll('input').length >= 3) break;
+    box = box.parentElement;
+  }
+  if (!box) return;
+
+  function ctx(el) {
+    var s = '';
+    if (el.id) {
+      var l = document.querySelector('label[for="' + el.id + '"]');
+      if (l) s += ' ' + l.textContent;
+    }
+    if (el.labels) for (var j = 0; j < el.labels.length; j++) s += ' ' + el.labels[j].textContent;
+    s += ' ' + (el.placeholder || '') + ' ' + (el.name || '') + ' ' + (el.id || '');
+    if (el.previousElementSibling) s += ' ' + el.previousElementSibling.textContent;
+    return s.toLowerCase();
+  }
+
+  function pick(re, idx, sel) {
+    var els = box.querySelectorAll(sel || 'input, select, textarea');
+    for (var i = 0; i < els.length; i++) if (re.test(ctx(els[i]))) return els[i];
+    return box.querySelectorAll('input, select, textarea')[idx] || null;
+  }
+
+  var F = {
+    name: pick(/фио/, 0),
+    dept: pick(/отдел|должност/, 1, 'select'),
+    rank: pick(/ранг/, 2),
+    call: pick(/позывн/, 3)
+  };
+  if (!F.name || !F.dept || !F.rank || !F.call) console.warn('Профили: не все поля найдены', F);
+
+  /* --- 3. Панель профилей под кнопками --- */
+  var bar = document.createElement('div');
+  bar.style.cssText = 'margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center';
+  bar.innerHTML =
+    '<span style="font-size:12px;opacity:.65">Профиль:</span>' +
+    '<select id="profSelect" style="min-width:190px"></select>' +
+    '<input id="profTitle" placeholder="Название (напр. Министр)" style="min-width:190px">' +
+    '<button type="button" id="profAdd">Сохранить профиль</button>' +
+    '<button type="button" id="profDel">Удалить</button>';
+  var row = origSave.parentElement;
+  row.parentNode.insertBefore(bar, row.nextSibling);
+
+  var selEl = bar.querySelector('#profSelect');
+  var titleEl = bar.querySelector('#profTitle');
+
+  /* --- 4. Чтение и запись полей формы --- */
+  function read() {
+    return {
+      name: F.name ? F.name.value : '',
+      dept: F.dept ? F.dept.value : '',
+      rank: F.rank ? F.rank.value : '',
+      call: F.call ? F.call.value : ''
+    };
+  }
+
+  function write(v) {
+    ['name', 'dept', 'rank', 'call'].forEach(function (key) {
+      var el = F[key]; if (!el) return;
+      el.value = v[key] || '';
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    // родной код страницы пересчитывает подстановки {{position}} {{dept}} {{name}}
+    origSave.click();
+  }
+
+  /* --- 5. Хранилище --- */
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+  function store(list) { localStorage.setItem(KEY, JSON.stringify(list)); }
+
+  function render(activeId) {
+    var list = load();
+    selEl.innerHTML = '<option value="">— выберите профиль —</option>';
+    list.forEach(function (p) {
+      var o = document.createElement('option');
+      o.value = p.id; o.textContent = p.title;
+      selEl.appendChild(o);
+    });
+    var want = activeId !== undefined ? activeId : (localStorage.getItem(ACTIVE) || '');
+    selEl.value = list.some(function (p) { return p.id === want; }) ? want : '';
+  }
+
+  /* --- 6. События --- */
+  selEl.addEventListener('change', function () {
+    var id = selEl.value;
+    localStorage.setItem(ACTIVE, id);
+    var p = load().filter(function (x) { return x.id === id; })[0];
+    if (p) { titleEl.value = p.title; write(p.values); }
+  });
+
+  bar.querySelector('#profAdd').addEventListener('click', function () {
+    var v = read();
+    var deptText = F.dept && F.dept.selectedIndex >= 0 ? F.dept.options[F.dept.selectedIndex].textContent : '';
+    var title = titleEl.value.replace(/\s+/g, ' ').trim();
+    if (!title) title = (v.name ? v.name + ' — ' + deptText : '').trim();
+    if (!title) { alert('Впишите название профиля, например «Министр»'); titleEl.focus(); return; }
+
+    var list = load(), same = null;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].title.toLowerCase() === title.toLowerCase()) same = list[i];
+    }
+    if (same) {                       // профиль с таким названием уже есть — обновляем
+      same.values = v;
+      store(list);
+      localStorage.setItem(ACTIVE, same.id);
+      render(same.id);
+    } else {                          // новый профиль
+      var id = 'p' + Date.now();
+      list.push({ id: id, title: title, values: v });
+      store(list);
+      localStorage.setItem(ACTIVE, id);
+      render(id);
+    }
+    titleEl.value = title;
+  });
+
+  bar.querySelector('#profDel').addEventListener('click', function () {
+    if (!selEl.value) return;
+    var name = selEl.options[selEl.selectedIndex].textContent;
+    if (!confirm('Удалить профиль «' + name + '»?')) return;
+    store(load().filter(function (p) { return p.id !== selEl.value; }));
+    localStorage.setItem(ACTIVE, '');
+    titleEl.value = '';
+    render('');
+  });
+
+  /* --- 7. Старт: подставляем последний выбранный профиль --- */
+  render();
+  setTimeout(function () {
+    var p = load().filter(function (x) { return x.id === selEl.value; })[0];
+    if (p) { titleEl.value = p.title; write(p.values); }
+  }, 200);
+});
+</script>
+<!-- =============== /МУЛЬТИПРОФИЛИ =============== -->
 </body>
 </html>
