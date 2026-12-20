@@ -325,7 +325,41 @@
 .pay-hint { margin: 0; font-size: 12px; opacity: .65; }
 .pay-hint--warn { color: #e0a33a; opacity: 1; }
 </style>
-
+<!-- =============== /Выбор шаблонов =============== -->
+<style>
+  .wave-gender {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0 18px;
+  }
+  .wave-gender__label {
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    opacity: .65;
+  }
+  .wave-gender__btn {
+    padding: 7px 14px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .wave-gender__btn:hover {
+    border-color: rgba(255,255,255,.4);
+  }
+  .wave-gender__btn.is-active {
+    background: rgba(255,255,255,.16);
+    border-color: rgba(255,255,255,.55);
+    font-weight: 600;
+  }
+</style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -2176,6 +2210,13 @@ table.lw-t{width:100%;border-collapse:collapse;font-size:14px;min-width:660px}
     </div>
   </div>
 
+<div class="wave-gender" role="group" aria-label="Форма сообщений на гос. волне">
+  <span class="wave-gender__label">Форма сообщений:</span>
+  <button type="button" class="wave-gender__btn is-active" data-wave-gender="m" aria-pressed="true">Мужская версия</button>
+  <button type="button" class="wave-gender__btn" data-wave-gender="f" aria-pressed="false">Женская версия</button>
+</div>
+
+
   <div class="card msgcard">
     <h3>Порядок действий с гос. волной</h3>
     <div class="codebox">
@@ -2219,91 +2260,398 @@ table.lw-t{width:100%;border-collapse:collapse;font-size:14px;min-width:660px}
     </div>
   </div>  
 
-<!-- ===== 09.2 КОНСТРУКТОР ОБЪЯВЛЕНИЙ (единственный экземпляр) ===== -->
-<section class="ann" id="ann">
-  <header class="ann-head">
-    <p class="ann-kicker">09.2 · Инструмент</p>
-    <h2>Конструктор объявлений</h2>
-    <p class="ann-lead">
-      Заполните данные один раз — они подставятся в оба шаблона вместо
-      {{position}} {{dept}} и {{name}}. Данные хранятся только в браузере
-      и никуда не отправляются.
-    </p>
-  </header>
+<!-- ============================================================
+     09.2 · КОНСТРУКТОР ОБЪЯВЛЕНИЙ — автономный блок
+     Стили и скрипт уже внутри. Классы с префиксом .ab- ни с чем
+     не конфликтуют, ничего дополнительно подключать не нужно.
+     ============================================================ -->
+<div class="ab" id="ab">
+<style>
+.ab{
+  --ab-gold:#c9a24b;
+  --ab-gold-2:#e6c987;
+  --ab-red:#c0392b;
+  --ab-line:rgba(255,255,255,.09);
+  --ab-text:#e8edf3;
+  --ab-muted:#93a1b3;
+  position:relative;
+  margin:26px 0;
+  padding:24px;
+  border:1px solid var(--ab-line);
+  border-radius:18px;
+  background:
+    radial-gradient(820px 240px at 100% -10%,rgba(201,162,75,.12),transparent 60%),
+    radial-gradient(640px 220px at -10% 110%,rgba(192,57,43,.10),transparent 60%),
+    linear-gradient(180deg,#0d141c,#0a0f15);
+  color:var(--ab-text);
+  font-family:inherit;
+  box-shadow:0 22px 55px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.04);
+  overflow:hidden;
+}
+.ab *{box-sizing:border-box}
+.ab::before{
+  content:"";
+  position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,var(--ab-red),var(--ab-gold) 36%,transparent 88%);
+  opacity:.9;
+}
+.ab__head{display:flex;align-items:flex-start;gap:16px;margin-bottom:20px}
+.ab__num{
+  flex:0 0 64px;width:64px;height:64px;border-radius:14px;
+  display:grid;place-items:center;
+  font:700 21px/1 Georgia,"Times New Roman",serif;
+  color:#0b1016;letter-spacing:.02em;
+  background:linear-gradient(145deg,#e3c477,#b98f38);
+  box-shadow:0 8px 20px rgba(201,162,75,.25),inset 0 1px 0 rgba(255,255,255,.6);
+}
+.ab__headtext{min-width:0}
+.ab__title{
+  margin:0 0 6px;
+  font:700 clamp(22px,2.4vw,30px)/1.15 Georgia,"Times New Roman",serif;
+  color:#f5f8fc;letter-spacing:.01em;
+}
+.ab__lead{margin:0;max-width:72ch;font-size:14px;line-height:1.55;color:var(--ab-muted)}
+.ab__chip{
+  margin-left:auto;flex:0 0 auto;padding:7px 12px;border-radius:999px;
+  border:1px solid rgba(201,162,75,.35);background:rgba(201,162,75,.08);color:var(--ab-gold-2);
+  font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:.06em;white-space:nowrap;
+}
+.ab__grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:18px;align-items:start}
+.ab__panel{
+  border:1px solid var(--ab-line);border-radius:16px;padding:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+}
+.ab__h{
+  margin:0 0 12px;font-size:12px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:#d9c08a;
+}
+.ab__fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ab-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ab-field--wide{grid-column:1/-1}
+.ab-field>span{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9fb0c4}
+.ab-field input,.ab-field select{
+  width:100%;height:42px;padding:0 12px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.11);background:#0a1017;color:#eef3f9;
+  font-family:inherit;font-size:14px;outline:none;
+  transition:border-color .18s,box-shadow .18s,background .18s;
+}
+.ab-field input::placeholder{color:#5d6b7c}
+.ab-field input:hover,.ab-field select:hover{border-color:rgba(201,162,75,.38)}
+.ab-field input:focus,.ab-field select:focus{
+  border-color:var(--ab-gold);background:#0c131c;box-shadow:0 0 0 3px rgba(201,162,75,.16);
+}
+.ab-field select{
+  appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:34px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23c9a24b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;
+}
+.ab__actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.ab-btn{
+  appearance:none;height:40px;padding:0 16px;border:1px solid transparent;border-radius:10px;
+  font-family:inherit;font-size:13px;font-weight:600;letter-spacing:.02em;white-space:nowrap;
+  cursor:pointer;transition:transform .12s,filter .18s,background .18s,border-color .18s;
+}
+.ab-btn:active{transform:translateY(1px)}
+.ab-btn--gold{background:linear-gradient(145deg,#e0c078,#b98f38);color:#12181f;box-shadow:0 8px 20px rgba(201,162,75,.22)}
+.ab-btn--gold:hover{filter:brightness(1.06)}
+.ab-btn--ghost{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.14);color:#d7e0ea}
+.ab-btn--ghost:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.3)}
+.ab-btn:focus-visible,.ab-card__copy:focus-visible{outline:2px solid var(--ab-gold-2);outline-offset:2px}
+.ab__status{font-size:12px;color:#8fd3a3}
+.ab__note{margin:12px 0 0;font-size:12px;line-height:1.5;color:#7e8da0}
+.ab__out-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.ab__out-head .ab__h{margin-bottom:8px}
+.ab__hint{font-size:11px;color:#7e8da0}
+.ab-card{
+  position:relative;margin-top:12px;padding:16px 16px 14px;
+  border:1px solid var(--ab-line);border-radius:14px;background:#0a1017;
+  transition:border-color .2s;
+}
+.ab-card:hover{border-color:rgba(201,162,75,.28)}
+.ab-card::before{
+  content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;
+  border-radius:0 3px 3px 0;background:var(--ab-gold);
+}
+.ab-card[data-tpl="open"]::before{background:var(--ab-red)}
+.ab-card__top{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-left:8px}
+.ab-card__tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ab-gold-2)}
+.ab-card[data-tpl="open"] .ab-card__tag{color:#e8a59c}
+.ab-card__copy{
+  margin-left:auto;height:32px;padding:0 12px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(201,162,75,.35);background:rgba(201,162,75,.08);color:#eed59c;
+  font-family:inherit;font-size:12px;font-weight:600;
+  transition:background .18s,border-color .18s,color .18s;
+}
+.ab-card__copy:hover{background:rgba(201,162,75,.16);border-color:rgba(201,162,75,.6)}
+.ab-card__copy.is-done{background:rgba(95,179,120,.18);border-color:rgba(95,179,120,.55);color:#b9e6c5}
+.ab-card__text{
+  padding-left:8px;font-size:13.5px;line-height:1.62;color:#cfd8e3;
+  white-space:pre-wrap;word-break:break-word;
+}
+.ab-ph{
+  padding:1px 7px;border-radius:6px;border:1px dashed rgba(201,162,75,.5);
+  background:rgba(201,162,75,.12);color:#f0d28a;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12.5px;font-weight:600;white-space:nowrap;
+}
+.ab-val{
+  padding:1px 6px;border-radius:6px;background:rgba(95,179,120,.16);
+  border-bottom:1px solid rgba(95,179,120,.5);color:#d8f0df;font-weight:600;
+}
+@media (max-width:900px){
+  .ab__grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .ab{padding:18px}
+  .ab__head{flex-wrap:wrap}
+  .ab__chip{margin-left:0}
+  .ab__fields{grid-template-columns:1fr}
+}
+</style>
 
-  <form class="ann-form" id="annForm" autocomplete="off">
-    <label class="ann-field">
-      <span>ФИО</span>
-      <input type="text" name="name" placeholder="Ernest Phoenix">
-    </label>
-
-    <label class="ann-field">
-      <span>Отдел или должность</span>
-      <input type="text" name="position" placeholder="Министерство культуры">
-    </label>
-
-<label class="ann-field">
-  <span>Подразделения</span>
-  <select name="dept" id="annDept">
-    <option value="">— выберите —</option>
-    <option value="DSA">DSA</option>
-    <option value="CAT">CAT</option>
-    <option value="USMS">USMS</option>
-    <option value="Директора USSS">Директора USSS</option>
-    <option value="Министерстра Безопасности">Министерстра Безопасности</option>	
-    <option value="Кадровой службы USSS">Кадровой службы USSS</option>
-    <option value="Кадровая служба USSS">Кадровая служба USSS</option>	
-    <option value="Министра культуры">Министра культуры</option>
-    <option value="Министра финансов">Министра финансов</option>
-    <option value="Министра здравоохранения">Министра здравоохранения</option>
-    <option value="Главы Аппарата">Главы Аппарата</option>
-    <option value="Главы Коллегии Адвокатов">Главы Коллегии Адвокатов</option>
-    <option value="Округа Лос-Сантос">Округа Лос-Сантос</option>
-    <option value="Округа Блейн">Округа Блейн</option>
-  </select>
-</label>
-
-
-    <label class="ann-field">
-      <span>Ранг</span>
-      <input type="text" name="rank" inputmode="numeric" placeholder="7">
-    </label>
-
-    <label class="ann-field">
-      <span>Позывной</span>
-      <input type="text" name="callsign" placeholder="Alpha-1">
-    </label>
-
-    <div class="ann-actions">
-      <button type="button" class="ann-btn ann-btn--solid" id="annSave">Сохранить</button>
-      <button type="button" class="ann-btn ann-btn--ghost" id="annClear">Очистить</button>
-      <span class="ann-status" id="annStatus" role="status" aria-live="polite"></span>
+  <div class="ab__head">
+    <div class="ab__num" aria-hidden="true">09.2</div>
+    <div class="ab__headtext">
+      <h2 class="ab__title">Конструктор объявлений</h2>
+      <p class="ab__lead">Заполните данные подписи один раз — они подставятся в оба шаблона /gnews. Ничего не отправляется: текст собирается прямо на странице.</p>
     </div>
-  </form>
-
-  <div class="ann-list" id="annList">
-
-    <article class="ann-card">
-      <h3 class="ann-card__title">Набор / приглашение на собеседование</h3>
-      <div class="ann-card__body" data-ann-body></div>
-      <div class="ann-card__foot">
-        <button type="button" class="ann-btn ann-btn--ghost" data-ann-copy>Копировать</button>
-      </div>
-      <template data-ann-src>/gnews Уважаемые жители штата! Открыт набор в Правительство San-Andreas на ключевые позиции: Секретная служба (USSS), Офис Генерального прокурора и Адвокатура, а также в Секретариат и Министерство Культуры. Требования: проживание в штате от 2 лет, действующая медицинская карта и водительские права категории Drive:D. Военный билет не обязателен. Собеседования проходят в холле Капитолия. Вас ждут стабильный доход, премии, дружный коллектив и карьерный рост. С уважением, {{position}} {{dept}} {{name}}!</template>
-    </article>
-
-    <article class="ann-card">
-      <h3 class="ann-card__title">День открытых дверей</h3>
-      <div class="ann-card__body" data-ann-body></div>
-      <div class="ann-card__foot">
-        <button type="button" class="ann-btn ann-btn--ghost" data-ann-copy>Копировать</button>
-      </div>
-      <template data-ann-src>/gnews Уважаемые жители штата, в данный момент проходит день открытых дверей в мэрии. Только сегодня вы можете вступить к нам не проходя стажировку, получив высокие ранги в такие отделы как: Секретная служба (USSS), Офис Генерального прокурора и Адвокатура, а также в Секретариат и Министерство Культуры. Требования: проживание в штате от 2 лет, действующая медицинская карта и водительские права категории Drive:D. Мы предлагаем высокий доход, премии, дружный коллектив, мероприятия и карьерный рост. С уважением, {{position}} {{dept}} {{name}}!</template>
-    </article>
+    <span class="ab__chip">/gnews</span>
   </div>
-</section>
 
+  <div class="ab__grid">
 
+    <section class="ab__panel" aria-labelledby="abFormTitle">
+      <h3 class="ab__h" id="abFormTitle">Данные подписи</h3>
+
+      <div class="ab__fields">
+        <label class="ab-field ab-field--wide">
+          <span>ФИО</span>
+          <input id="abName" type="text" placeholder="Иван Иванов" autocomplete="off">
+        </label>
+
+        <label class="ab-field">
+          <span>Отдел или должность</span>
+          <input id="abPosition" type="text" placeholder="Агент USSS" autocomplete="off">
+        </label>
+
+        <label class="ab-field">
+          <span>Подразделения</span>
+          <select id="abDept">
+            <option value=",">— выберите —</option>
+            <option value="DSA">DSA</option>
+            <option value="CAT">CAT</option>
+            <option value="USMS">USMS</option>
+            <option value="Директор USSS">Директор USSS</option>
+            <option value="Министр безопасности">Министр безопасности</option>
+            <option value="Кадровая служба USSS">Кадровая служба USSS</option>
+            <option value="Министр культуры">Министр культуры</option>
+            <option value="Министр финансов">Министр финансов</option>
+            <option value="Министр здравоохранения">Министр здравоохранения</option>
+            <option value="Глава Аппарата">Глава Аппарата</option>
+            <option value="Глава Коллегии Адвокатов">Глава Коллегии Адвокатов</option>
+            <option value="Округ Лос-Сантос">Округ Лос-Сантос</option>
+            <option value="Округ Блейн">Округ Блейн</option>
+          </select>
+        </label>
+
+        <label class="ab-field">
+          <span>Ранг</span>
+          <input id="abRank" type="text" placeholder="Agent" autocomplete="off">
+        </label>
+
+        <label class="ab-field">
+          <span>Позывной</span>
+          <input id="abCall" type="text" placeholder="A-01" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="ab__actions">
+        <button type="button" class="ab-btn ab-btn--gold" id="abSave">Сохранить</button>
+        <button type="button" class="ab-btn ab-btn--ghost" id="abClear">Очистить</button>
+        <span class="ab__status" id="abStatus" role="status" aria-live="polite"></span>
+      </div>
+      <p class="ab__note">Данные сохраняются только в этом браузере.</p>
+    </section>
+
+    <section class="ab__panel" aria-labelledby="abOutTitle">
+      <div class="ab__out-head">
+        <h3 class="ab__h" id="abOutTitle">Готовые объявления</h3>
+        <span class="ab__hint">подставьте данные и копируйте</span>
+      </div>
+
+      <article class="ab-card" data-tpl="set">
+        <div class="ab-card__top">
+          <span class="ab-card__tag">01 · Набор / приглашение</span>
+          <button type="button" class="ab-card__copy" data-copy="set">Копировать</button>
+        </div>
+        <div class="ab-card__text" id="abTplSet"></div>
+      </article>
+
+      <article class="ab-card" data-tpl="open">
+        <div class="ab-card__top">
+          <span class="ab-card__tag">02 · День открытых дверей</span>
+          <button type="button" class="ab-card__copy" data-copy="open">Копировать</button>
+        </div>
+        <div class="ab-card__text" id="abTplOpen"></div>
+      </article>
+    </section>
+
+  </div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('ab');
+  if (!root) return;
+
+  var KEY = 'usss_ab_09_2_v1';
+
+  function $(sel) { return root.querySelector(sel); }
+
+  var fields = {
+    name: $('#abName'),
+    position: $('#abPosition'),
+    dept: $('#abDept'),
+    rank: $('#abRank'),
+    call: $('#abCall')
+  };
+
+  var TPL = {
+    set: '/gnews Уважаемые жители штата! Открыт набор в Правительство San-Andreas на ключевые позиции: Секретная служба (USSS), Офис Генерального прокурора и Адвокатура, а также в Секретариат и Министерство Культуры. ' +
+         'Требования: проживание в штате от 2 лет, действующая медицинская карта и водительские права категории Drive:D. Военный билет не обязателен. Собеседования проходят в холле Капитолия. ' +
+         'Вас ждут стабильный доход, премии, дружный коллектив и карьерный рост. С уважением, {{position}} {{dept}} {{name}}!',
+    open: '/gnews Уважаемые жители штата, в данный момент проходит день открытых дверей в мэрии. Только сегодня вы можете вступить к нам не проходя стажировку, получив высокие ранги в такие отделы как: Секретная служба (USSS), Офис Генерального прокурора и Адвокатура, а также в Секретариат и Министерство Культуры. ' +
+          'Требования: проживание в штате от 2 лет, действующая медицинская карта и водительские права категории Drive:D. ' +
+          'Мы предлагаем высокий доход, премии, дружный коллектив, мероприятия и карьерный рост. С уважением, {{position}} {{dept}} {{name}}!'
+  };
+
+  var outSet = $('#abTplSet');
+  var outOpen = $('#abTplOpen');
+  var statusEl = $('#abStatus');
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function values() {
+    return {
+      name: fields.name.value.trim(),
+      position: fields.position.value.trim(),
+      dept: fields.dept.value,
+      rank: fields.rank.value.trim(),
+      call: fields.call.value.trim()
+    };
+  }
+
+  function renderOne(node, text, v) {
+    node.innerHTML = text.replace(/\{\{\s*(name|position|dept|rank|call)\s*\}\}/g, function (m, k) {
+      var val = v[k];
+      if (!val) return '<span class="ab-ph">' + m + '</span>';
+      return '<span class="ab-val">' + esc(val) + '</span>';
+    });
+  }
+
+  function render() {
+    var v = values();
+    renderOne(outSet, TPL.set, v);
+    renderOne(outOpen, TPL.open, v);
+  }
+
+  function plain(text, v) {
+    return text.replace(/\{\{\s*(name|position|dept|rank|call)\s*\}\}/g, function (m, k) {
+      return v[k] ? v[k] : m;
+    });
+  }
+
+  var statusTimer = null;
+  function setStatus(msg, ok) {
+    statusEl.textContent = msg || '';
+    statusEl.style.color = ok === false ? '#e8a59c' : '#8fd3a3';
+    clearTimeout(statusTimer);
+    if (msg) {
+      statusTimer = setTimeout(function () { statusEl.textContent = ''; }, 2600);
+    }
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(values()));
+      setStatus('Сохранено в этом браузере');
+    } catch (e) {
+      setStatus('Не удалось сохранить: браузер блокирует localStorage', false);
+    }
+  }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var v = JSON.parse(raw);
+      fields.name.value = v.name || '';
+      fields.position.value = v.position || '';
+      fields.dept.value = v.dept || '';
+      fields.rank.value = v.rank || '';
+      fields.call.value = v.call || '';
+    } catch (e) {}
+  }
+
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function copyText(text, btn) {
+    function done() {
+      var old = btn.textContent;
+      btn.textContent = 'Скопировано';
+      btn.classList.add('is-done');
+      setTimeout(function () {
+        btn.textContent = old;
+        btn.classList.remove('is-done');
+      }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  Object.keys(fields).forEach(function (k) {
+    fields[k].addEventListener('input', render);
+  });
+  fields.dept.addEventListener('change', render);
+
+  $('#abSave').addEventListener('click', save);
+
+  $('#abClear').addEventListener('click', function () {
+    Object.keys(fields).forEach(function (k) { fields[k].value = ''; });
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    render();
+    setStatus('Поля очищены');
+  });
+
+  root.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-copy');
+      copyText(plain(TPL[key], values()), btn);
+    });
+  });
+
+  load();
+  render();
+})();
+</script>
 
   </div>
 </section>
@@ -4417,5 +4765,133 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 <!-- =============== /МУЛЬТИПРОФИЛИ =============== -->
+<!-- =============== /Выбор шаблонов =============== -->
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'usss_wave_gender';
+
+  var FEMALE = {
+    '/dep to ALL: Не услышал ответ. Занял гос. волну с 02:00 до 02:15.':
+      '/dep to ALL: Не услышал ответ. Заняла гос. волну с 02:00 до 02:15.',
+    '/dep to ALL: Занял гос. волну с 02:00 до 02:15':
+      '/dep to ALL: Заняла гос. волну с 02:00 до 02:15',
+    '/dep to ALL: Освободил гос. волну':
+      '/dep to ALL: Освободила гос. волну'
+  };
+
+  function norm(s) {
+    return String(s || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function isField(el) {
+    return el.tagName === 'TEXTAREA' || el.tagName === 'INPUT';
+  }
+
+  function readText(el) {
+    return isField(el) ? el.value : el.textContent;
+  }
+
+  function writeText(el, text) {
+    if (isField(el)) el.value = text;
+    else el.textContent = text;
+  }
+
+  // Находим три карточки с шаблонами по точному мужскому тексту
+  var targets = [];
+  Array.prototype.forEach.call(document.querySelectorAll('body *'), function (el) {
+    if (el.children.length) return;
+    var key = norm(readText(el));
+    if (!Object.prototype.hasOwnProperty.call(FEMALE, key)) return;
+    el.classList.add('js-wave-gender');
+    el.setAttribute('data-male', key);
+    el.setAttribute('data-female', FEMALE[key]);
+    targets.push(el);
+  });
+
+  if (targets.length) {
+    console.log('Шаблонов гос. волны найдено:', targets.length);
+  } else {
+    console.warn('Шаблоны гос. волны не найдены — проверьте тексты карточек');
+  }
+
+  function applyGender(gender) {
+    targets.forEach(function (el) {
+      var text = gender === 'f'
+        ? el.getAttribute('data-female')
+        : el.getAttribute('data-male');
+      writeText(el, text);
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-wave-gender]'), function (btn) {
+      var on = btn.getAttribute('data-wave-gender') === gender;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    try { localStorage.setItem(STORAGE_KEY, gender); } catch (e) {}
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  // Клик по переключателю
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-wave-gender]');
+    if (!btn) return;
+    applyGender(btn.getAttribute('data-wave-gender'));
+  });
+
+  // Кнопка «Копировать» рядом с подменяемым шаблоном копирует актуальный вариант
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('button, a, [role="button"], .btn, .copy-btn');
+    if (!btn) return;
+
+    var label = norm(btn.textContent) + ' ' + norm(btn.getAttribute('title'));
+    if (!/копир/i.test(label)) return;
+
+    var node = btn.parentElement;
+    var target = null;
+    for (var i = 0; i < 8 && node; i++, node = node.parentElement) {
+      target = node.querySelector('.js-wave-gender');
+      if (target) break;
+    }
+    if (!target) return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    copyText(norm(readText(target)));
+
+    var original = btn.textContent;
+    btn.textContent = 'Скопировано';
+    setTimeout(function () { btn.textContent = original; }, 1200);
+  }, true);
+
+  // Восстанавливаем выбор после перезагрузки страницы
+  var saved = 'm';
+  try {
+    saved = localStorage.getItem(STORAGE_KEY) === 'f' ? 'f' : 'm';
+  } catch (e) {}
+  applyGender(saved);
+})();
+</script>
 </body>
 </html>
